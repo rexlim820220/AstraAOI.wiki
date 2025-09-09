@@ -1,4 +1,10 @@
-- >
-      curl --header "JOB-TOKEN: $CI_JOB_TOKEN"
-      --upload-file "$PACKAGE_OUTPUT_DIR/$NUGET_PACKAGE_NAME.$NUGET_VERSION.nupkg"
-      "$CI_API_V4_URL/projects/$CI_PROJECT_ID/packages/nuget/index"
+```
+Running with gitlab-runner 18.3.0 (9ba718cd)
+  on aoi 5K9shNZML, system ID: s_633e72b84e1f
+Preparing the "shell" executor
+00:00
+Using Shell (pwsh) executor...
+Preparing environment
+00:00
+ERROR: Job failed (system failure): prepare environment: failed to start process: starting OS command: exec: "pwsh": executable file not found in %PATH%. Check https://docs.gitlab.com/runner/shells/#shell-profile-loading for more information
+```
