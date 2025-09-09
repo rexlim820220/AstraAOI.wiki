@@ -1,19 +1,50 @@
 ```
-PS D:\astra_aoi\AstraAOI> dotnet build
-  正在判斷要還原的專案...
-  所有專案都在最新狀態，可進行還原。
-C:\Program Files\dotnet\sdk\8.0.413\Sdks\Microsoft.NET.Sdk\targets\Microsoft.NET.Sdk.DefaultItems.targets(141,5): error
- NETSDK1136: 使用 Windows Forms 或 WPF，或是參考使用上述兩者的專案或套件時，目標平台必須設定為 Windows (通常透過在 TargetFramework 屬性中包含 '-windows' 來進行)。 [
-D:\astra_aoi\AstraAOI\AstraAOI.csproj]
+PS D:\astra_aoi> git diff AstraAOI/AstraAOI.csproj  CameraControl/BaslerAdapter.cs
+diff --git a/AstraAOI/AstraAOI.csproj b/AstraAOI/AstraAOI.csproj
+index f9a9da9..5e69040 100644
+--- a/AstraAOI/AstraAOI.csproj
++++ b/AstraAOI/AstraAOI.csproj
+@@ -2,15 +2,24 @@
 
-建置失敗。
+   <PropertyGroup>
+     <OutputType>Exe</OutputType>
+-    <TargetFramework>net9.0</TargetFramework>
++    <TargetFramework>net8.0-windows</TargetFramework>
++       <PlatformTarget>x64</PlatformTarget>
++       <UseWindowsForms>true</UseWindowsForms>
+     <ImplicitUsings>enable</ImplicitUsings>
+     <Nullable>enable</Nullable>
++       <ImplicitUsings>enable</ImplicitUsings>
+   </PropertyGroup>
 
-C:\Program Files\dotnet\sdk\8.0.413\Sdks\Microsoft.NET.Sdk\targets\Microsoft.NET.Sdk.DefaultItems.targets(141,5): error
- NETSDK1136: 使用 Windows Forms 或 WPF，或是參考使用上述兩者的專案或套件時，目標平台必須設定為 Windows (通常透過在 TargetFramework 屬性中包含 '-windows' 來進行)。 [
-D:\astra_aoi\AstraAOI\AstraAOI.csproj]
-    0 個警告
-    1 個錯誤
+   <ItemGroup>
+     <Reference Include="Basler.Pylon">
+-      <HintPath>/opt/pylon7/lib64/Basler.Pylon.dll</HintPath>
++      <HintPath>C:\Users\Pisces_Zhang\source\repos\AXM25\AXM_AssemMachine\AXM_AssemMachine\bin\Debug\Basler.Pylon.dll</HintPath>
+     </Reference>
++       <Compile Include="..\CameraControl\BaslerAdapter.cs" />
++    <Compile Include="..\CameraControl\ICameraController.cs" />
++  </ItemGroup>
++
++  <ItemGroup>
++    <PackageReference Include="System.Drawing.Common" Version="9.0.8" />
+   </ItemGroup>
 
-經過時間 00:00:00.86
-PS D:\astra_aoi\AstraAOI>
+ </Project>
+diff --git a/CameraControl/BaslerAdapter.cs b/CameraControl/BaslerAdapter.cs
+index 507abbb..2901893 100644
+--- a/CameraControl/BaslerAdapter.cs
++++ b/CameraControl/BaslerAdapter.cs
+@@ -1,9 +1,10 @@
+ // BaslerAdapter.cs
+ using Basler.Pylon;
++using System.Drawing;
+
+ public class BaslerAdapter : ICameraController
+ {
+-    private Camera _camera;
++    private Camera? _camera;
+
+     public void Open()
+     {
 ```
