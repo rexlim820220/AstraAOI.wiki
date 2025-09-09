@@ -1,28 +1,55 @@
+你問得非常實用，和碩！在 Windows 環境下安裝 Basler pylon SDK 後，`Basler.Pylon.dll` 這個關鍵 DLL 通常會被安裝在以下路徑之一，視你安裝的版本而定：
+
+---
+
+## 📍 常見 Basler SDK DLL 路徑（Windows）
+
+### ✅ pylon 6.x 或 7.x 安裝預設路徑：
+
+```plaintext
+C:\Program Files\Basler\pylon 6\Development\Assemblies\Basler.Pylon\x64\Basler.Pylon.dll
 ```
-PS D:\astra_aoi> cd .\AstraAOI\
-PS D:\astra_aoi\AstraAOI> dotnet run
-C:\Program Files\dotnet\sdk\8.0.413\Sdks\Microsoft.NET.Sdk\targets\Microsoft.NET.TargetFrameworkInference.targets(166,5
-): error NETSDK1045: 目前的 .NET SDK 不支援將 .NET 9.0 設定為目標。請將 .NET 8.0 或更低版本設定為目標，或是使用支援 .NET 9.0 的 .NET SDK 版本。若要下載 .NET SD
-K，請至 https://aka.ms/dotnet/download [D:\astra_aoi\AstraAOI\AstraAOI.csproj]
 
-建置失敗。請修正建置錯誤後，再執行一次。
-PS D:\astra_aoi\AstraAOI> dotent build
-dotent : 無法辨識 'dotent' 詞彙是否為 Cmdlet、函數、指令檔或可執行程式的名稱。請檢查名稱拼字是否正確，如果包含路徑的話
-，請確認路徑是否正確，然後再試一次。
-位於 線路:1 字元:1
-+ dotent build
-+ ~~~~~~
-    + CategoryInfo          : ObjectNotFound: (dotent:String) [], CommandNotFoundException
-    + FullyQualifiedErrorId : CommandNotFoundException
+或
 
-PS D:\astra_aoi\AstraAOI> dotent new console --force
-dotent : 無法辨識 'dotent' 詞彙是否為 Cmdlet、函數、指令檔或可執行程式的名稱。請檢查名稱拼字是否正確，如果包含路徑的話
-，請確認路徑是否正確，然後再試一次。
-位於 線路:1 字元:1
-+ dotent new console --force
-+ ~~~~~~
-    + CategoryInfo          : ObjectNotFound: (dotent:String) [], CommandNotFoundException
-    + FullyQualifiedErrorId : CommandNotFoundException
-
-PS D:\astra_aoi\AstraAOI>
+```plaintext
+C:\Program Files\Basler\pylon 7\Development\Assemblies\Basler.Pylon\x64\Basler.Pylon.dll
 ```
+
+> 📌 如果你是使用 32 位元開發環境，請改用 `x86` 資料夾。
+
+---
+
+## 🔍 如何快速找到 DLL 路徑
+
+你可以在 PowerShell 或檔案總管中執行以下指令：
+
+```powershell
+Get-ChildItem "C:\Program Files\Basler\" -Recurse -Filter "Basler.Pylon.dll"
+```
+
+這會幫你掃描整個 Basler 安裝目錄，找出 DLL 的實際位置。
+
+---
+
+## 🧪 加入 DLL 參照到你的專案
+
+在你的 `.csproj` 中加入：
+
+```xml
+<ItemGroup>
+  <Reference Include="Basler.Pylon">
+    <HintPath>C:\Program Files\Basler\pylon 7\Development\Assemblies\Basler.Pylon\x64\Basler.Pylon.dll</HintPath>
+  </Reference>
+</ItemGroup>
+```
+
+這樣你就能在 `Program.cs` 或 `BaslerAdapter.cs` 中使用：
+
+```csharp
+using Basler.Pylon;
+```
+
+---
+
+如果你想，我可以幫你產出一份完整的 `.csproj` 範本，包含 Basler SDK、OpenCvSharp、模組引用與平台切換策略。要不要來一波？
