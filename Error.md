@@ -1,23 +1,52 @@
-<html>
-<body>
-<!--StartFragment--><h1 class="page-title gl-font-size-h-display gl-display-flex gl-align-items-center" style="box-sizing: border-box; font-variant-ligatures: none; margin: 0.75rem 0px; font-weight: 600; line-height: 1.3; color: rgb(51, 50, 56); font-size: 1.75rem; display: flex; align-items: center; font-family: &quot;GitLab Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Noto Sans&quot;, Ubuntu, Cantarell, &quot;Helvetica Neue&quot;, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;, &quot;Noto Color Emoji&quot;; font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Runner #2<div class="gl-ml-2" style="box-sizing: border-box; font-variant-ligatures: none; margin-left: 0.25rem;"><span class="gl-badge badge badge-pill badge-info md" style="box-sizing: border-box; font-variant-ligatures: none; display: inline-flex; padding: 0.25rem 0.5rem; font-size: 0.75rem; font-weight: 400; line-height: 1rem; text-align: center; white-space: nowrap; vertical-align: baseline; border-radius: 10rem; transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out; color: rgb(11, 92, 173); background-color: rgb(203, 226, 249); align-items: center; overflow-wrap: break-word;">project</span></div></h1><div class="table-holder" style="box-sizing: border-box; font-variant-ligatures: none; margin: 0px; overflow: auto; color: rgb(51, 50, 56); font-family: &quot;GitLab Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Noto Sans&quot;, Ubuntu, Cantarell, &quot;Helvetica Neue&quot;, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;, &quot;Noto Color Emoji&quot;; font-size: 14px; font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
-Property Name | Value
--- | --
-Active | Yes
-Protected | No
-Can run untagged jobs | No
-Locked to this project | No
-Tags | aoi local windows
-Name |  
-Version | 18.3.0
-IP Address | 10.194.88.37
-Revision | 9ba718cd
-Platform | windows
-Architecture | amd64
-Description | Local Windows Runner for AstriAOi project
-Maximum job timeout | 10m
-Last contact | 3 minutes ago
+```
+[0KRunning with gitlab-runner 18.3.0 (9ba718cd)[0;m
+[0K  on aoi 5K9shNZML, system ID: s_633e72b84e1f[0;m
+section_start:1757402124:prepare_executor
+[0K[0K[36;1mPreparing the "shell" executor[0;m[0;m
+[0KUsing Shell (powershell) executor...[0;m
+section_end:1757402124:prepare_executor
+[0Ksection_start:1757402124:prepare_script
+[0K[0K[36;1mPreparing environment[0;m[0;m
+Running on P224000279-NB...
+section_end:1757402124:prepare_script
+[0Ksection_start:1757402124:get_sources
+[0K[0K[36;1mGetting source from Git repository[0;m[0;m
+[32;1mGitaly correlation ID: 01K4PNE5Z3H6PA8ZF6F8VRFHQQ[0;m
+[32;1mFetching changes with git depth set to 20...[0;m
+Reinitialized existing Git repository in C:/GitLab-Runner/builds/5K9shNZML/0/Pisces_Zhang/astra_aoi/.git/
+[32;1mChecking out 82406b5a as detached HEAD (ref is main)...[0;m
+Removing AstraAOI/obj/
+git-lfs/3.7.0 (GitHub; windows amd64; go 1.24.4; git 92dddf56)
 
-</div><!--EndFragment-->
-</body>
-</html>
+[32;1mSkipping Git submodules setup[0;m
+section_end:1757402128:get_sources
+[0Ksection_start:1757402128:step_script
+[0K[0K[36;1mExecuting "step_script" stage of the job script[0;m[0;m
+[32;1m$ echo "Building and packaging AstraAOI"[0;m
+Building and packaging AstraAOI
+[32;1m$ dotnet restore AstraAOI/AstraAOI.csproj[0;m
+  正在判斷要還原的專案...
+  已還原 C:\GitLab-Runner\builds\5K9shNZML\0\Pisces_Zhang\astra_aoi\AstraAOI\AstraAOI.csproj (311 毫秒 內)。
+[32;1m$ dotnet build AstraAOI/AstraAOI.csproj --configuration Release[0;m
+  正在判斷要還原的專案...
+  所有專案都在最新狀態，可進行還原。
+C:\GitLab-Runner\builds\5K9shNZML\0\Pisces_Zhang\astra_aoi\CameraControl\BaslerAdapter.cs(20,69): error CS0103: 名稱 'PixelFormat' 不存在於目前的內容中 [C:\GitLab-Runner\builds\5K9shNZML\0\Pisces_Zhang\astra_aoi\AstraAOI\AstraAOI.csproj]
+C:\GitLab-Runner\builds\5K9shNZML\0\Pisces_Zhang\astra_aoi\CameraControl\BaslerAdapter.cs(17,22): warning CS8602: 可能 null 參考的取值 (dereference)。 [C:\GitLab-Runner\builds\5K9shNZML\0\Pisces_Zhang\astra_aoi\AstraAOI\AstraAOI.csproj]
+C:\GitLab-Runner\builds\5K9shNZML\0\Pisces_Zhang\astra_aoi\CameraControl\BaslerAdapter.cs(27,9): warning CS8602: 可能 null 參考的取值 (dereference)。 [C:\GitLab-Runner\builds\5K9shNZML\0\Pisces_Zhang\astra_aoi\AstraAOI\AstraAOI.csproj]
+
+建置失敗。
+
+C:\GitLab-Runner\builds\5K9shNZML\0\Pisces_Zhang\astra_aoi\CameraControl\BaslerAdapter.cs(17,22): warning CS8602: 可能 null 參考的取值 (dereference)。 [C:\GitLab-Runner\builds\5K9shNZML\0\Pisces_Zhang\astra_aoi\AstraAOI\AstraAOI.csproj]
+C:\GitLab-Runner\builds\5K9shNZML\0\Pisces_Zhang\astra_aoi\CameraControl\BaslerAdapter.cs(27,9): warning CS8602: 可能 null 參考的取值 (dereference)。 [C:\GitLab-Runner\builds\5K9shNZML\0\Pisces_Zhang\astra_aoi\AstraAOI\AstraAOI.csproj]
+C:\GitLab-Runner\builds\5K9shNZML\0\Pisces_Zhang\astra_aoi\CameraControl\BaslerAdapter.cs(20,69): error CS0103: 名稱 'PixelFormat' 不存在於目前的內容中 [C:\GitLab-Runner\builds\5K9shNZML\0\Pisces_Zhang\astra_aoi\AstraAOI\AstraAOI.csproj]
+    2 個警告
+    1 個錯誤
+
+經過時間 00:00:04.55
+section_end:1757402134:step_script
+[0Ksection_start:1757402134:cleanup_file_variables
+[0K[0K[36;1mCleaning up project directory and file based variables[0;m[0;m
+section_end:1757402135:cleanup_file_variables
+[0K[31;1mERROR: Job failed: exit status 1
+[0;m
+```
