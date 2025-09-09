@@ -25,4 +25,39 @@ Unhandled exception. System.Runtime.InteropServices.SEHException (0x80004005): E
 因為下午要搭飛機，時間有點趕，想說早上早點來把事情做完。我打算 7:30 就到公司，然後 11:30 離開。這樣一樣有做滿上午四小時，不曉得這樣可以嗎？
 
 等我確定了再送假單給你，謝謝囉！
+
+PS D:\astra_aoi\AstraAOI> dotnet build
+The command could not be loaded, possibly because:
+  * You intended to execute a .NET application:
+      The application 'build' does not exist.
+  * You intended to execute a .NET SDK command:
+      A compatible .NET SDK was not found.
+
+Requested SDK version: 7.0.400
+global.json file: D:\astra_aoi\global.json
+
+Installed SDKs:
+8.0.413 [C:\Program Files\dotnet\sdk]
+
+Install the [7.0.400] .NET SDK or update [D:\astra_aoi\global.json] to match an installed SDK.
+
+Learn about SDK resolution:
+https://aka.ms/dotnet/sdk-not-found
+PS D:\astra_aoi\AstraAOI> dotnet run
+The command could not be loaded, possibly because:
+  * You intended to execute a .NET application:
+      The application 'run' does not exist.
+  * You intended to execute a .NET SDK command:
+      A compatible .NET SDK was not found.
+
+Requested SDK version: 7.0.400
+global.json file: D:\astra_aoi\global.json
+
+Installed SDKs:
+8.0.413 [C:\Program Files\dotnet\sdk]
+
+Install the [7.0.400] .NET SDK or update [D:\astra_aoi\global.json] to match an installed SDK.
+
+Learn about SDK resolution:
+https://aka.ms/dotnet/sdk-not-found
 ```
