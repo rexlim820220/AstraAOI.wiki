@@ -1,113 +1,41 @@
 Welcome to the AstraAOI wiki!
 
-你這次的發現非常關鍵，和碩。你看到的是 Windows 的「開始選單捷徑」，它們只是 `.lnk` 檔案，指向真正的執行檔位置。這代表 Pylon Viewer 確實有安裝，但你還沒找到它的實體安裝路徑。
+這兩個警告 `CS8602` 是 C# 的 **nullable reference types** 功能在提醒你：你正在對可能為 `null` 的物件進行存取（dereference），這可能在執行時造成 `NullReferenceException`。讓我幫你精準指出是哪兩行：
 
 ---
 
-## ✅ 下一步：找出 Pylon SDK 的實際安裝位置
+## ⚠️ 問題行分析
 
-### 🛠 方法一：從捷徑反查目標路徑
+### 🔸 第 22 行：`_camera.StreamGrabber.GrabOne(5000);`
 
-你可以用 PowerShell 讀取 `.lnk` 檔案的目標位置：
-
-```powershell
-$shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut("C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Basler\pylon Viewer.lnk")
-$shortcut.TargetPath
+```csharp
+var result = _camera.StreamGrabber.GrabOne(5000);
 ```
 
-這會顯示 Pylon Viewer 的實際執行檔位置，例如：
-
-```plaintext
-C:\Basler\pylon 7\Bin\pylonViewer.exe
-```
-
-從這個路徑你就能推斷 SDK 安裝在哪裡。
+這裡 `_camera` 是 nullable（因為你宣告為 `Camera?`），但你沒有先檢查 `_camera != null`，就直接存取它的 `StreamGrabber` 屬性。
 
 ---
 
-### 🛠 方法二：使用 `where` 指令找 DLL 或 EXE
+### 🔸 第 32 行：`_camera.Close();`
 
-```powershell
-where /R "C:\" Basler.Pylon.dll
+```csharp
+_camera.Close();
 ```
 
-這會在整個 C 槽搜尋 DLL，幫你定位 SDK 的 Runtime 或 Development 資料夾。
+同樣地，這裡你直接呼叫 `_camera.Close()`，但 `_camera` 仍然可能為 `null`，尤其如果 `Open()` 尚未被呼叫。
 
 ---
 
-### 🛠 方法三：使用登錄檔查詢 SDK 安裝路徑
+## ✅ 解法建議
 
-打開 PowerShell，執行：
+你可以在這兩個方法中加入 null 檢查，或使用 null 條件運算子 `?.`：
 
-```powershell
-Get-ItemProperty -Path "HKLM:\SOFTWARE\Basler\pylon"
-```
+### ✅ 方法一：加入明確的 null 檢查
 
-或（如果是 32-bit 安裝）：
-
-```powershell
-Get-ItemProperty -Path "HKLM:\SOFTWARE\WOW6432Node\Basler\pylon"
-```
-
-這會顯示安裝路徑、版本等資訊。
-
----
-
-## ✅ 找到路徑後你可以做什麼
-
-1. 確認是否有以下 DLL：
-
-   - `Basler.Pylon.dll`
-   - `PylonC.dll`
-   - `PylonC.NET.dll`
-
-2. 將該資料夾加入系統環境變數 `PATH`
-
-3. 在 `.csproj` 中設定正確的 `HintPath`：
-
-   ```xml
-   <Reference Include="Basler.Pylon">
-     <HintPath>C:\Basler\pylon 7\Runtime\x64\Basler.Pylon.dll</HintPath>
-   </Reference>
-   ```
-
-```
-PS D:\astra_aoi\AstraAOI> dotnet build
-  正在判斷要還原的專案...
-  所有專案都在最新狀態，可進行還原。
-D:\astra_aoi\AstraAOI\CameraControl\BaslerAdapter.cs(22,22): warning CS8602: 可能 null 參考的取值 (dereference)。 [D:\astra_aoi\AstraAOI\AstraAOI.csproj]
-D:\astra_aoi\AstraAOI\CameraControl\BaslerAdapter.cs(32,9): warning CS8602: 可能 null 參考的取值 (dereference)。 [D:\astra_aoi\AstraAOI\AstraAOI.csproj]
-  AstraAOI -> D:\astra_aoi\AstraAOI\bin\Debug\net8.0-windows\AstraAOI.dll
-
-建置成功。
-
-D:\astra_aoi\AstraAOI\CameraControl\BaslerAdapter.cs(22,22): warning CS8602: 可能 null 參考的取值 (dereference)。 [D:\astra_aoi\AstraAOI\AstraAOI.csproj]
-D:\astra_aoi\AstraAOI\CameraControl\BaslerAdapter.cs(32,9): warning CS8602: 可能 null 參考的取值 (dereference)。 [D:\astra_aoi\AstraAOI\AstraAOI.csproj]
-    2 個警告
-    0 個錯誤
-
-經過時間 00:00:04.50
-
-// BaslerAdapter.cs
-using Basler.Pylon;
-using System.Drawing.Imaging;
-
-namespace AstraAOI.CameraControl;
-
-public class BaslerAdapter : ICameraController
+```csharp
+public void CaptureImage(string savePath)
 {
-    private Camera? _camera;
-
-    public void Open()
-    {
-        _camera = new Camera();
-        if (_camera != null)
-        {
-            _camera.Open();
-        }
-    }
-
-    public void CaptureImage(string savePath)
+    if (_camera != null)
     {
         var result = _camera.StreamGrabber.GrabOne(5000);
         if (result.GrabSucceeded)
@@ -116,11 +44,47 @@ public class BaslerAdapter : ICameraController
             bitmap.Save(savePath);
         }
     }
+}
+```
 
-    public void Close()
+```csharp
+public void Close()
+{
+    if (_camera != null)
     {
         _camera.Close();
     }
 }
-
 ```
+
+---
+
+### ✅ 方法二：使用 null 條件運算子（較簡潔）
+
+```csharp
+var result = _camera?.StreamGrabber.GrabOne(5000);
+if (result?.GrabSucceeded == true)
+{
+    Bitmap bitmap = new Bitmap(result.Width, result.Height, PixelFormat.Format24bppRgb);
+    bitmap.Save(savePath);
+}
+```
+
+```csharp
+_camera?.Close();
+```
+
+---
+
+## 📝 建議的 Git commit 訊息（若你修正了這兩行）
+
+```plaintext
+fix(camera): resolve CS8602 nullable dereference warnings in BaslerAdapter
+
+- Added null checks for _camera before accessing StreamGrabber and Close()
+- Ensured safe access to camera instance to prevent runtime exceptions
+```
+
+---
+
+如果你想，我可以幫你設計一份 `CameraControl/BaslerAdapterTests.cs`，用 mock 或 stub 模擬 `_camera` 行為，確保這些邏輯在單元測試中也能安全通過。要不要來一波？
