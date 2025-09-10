@@ -69,17 +69,17 @@ Get-ItemProperty -Path "HKLM:\SOFTWARE\WOW6432Node\Basler\pylon"
    <Reference Include="Basler.Pylon">
      <HintPath>C:\Basler\pylon 7\Runtime\x64\Basler.Pylon.dll</HintPath>
    </Reference>
-
-PS C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Basler> $shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut("C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Basler\pylon Viewer.lnk")
-PS C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Basler> $shortcut.TargetPath
-C:\EpsonRC70\vision\install\GigE\Applications\x64\bin\pylonviewer.exe
-PS C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Basler> Get-ItemProperty -Path "HKLM:\SOFTWARE\Basler\pylon"
-
-
-InstallationFolder : C:\epsonrc70\vision\install\GigE\
-PSPath             : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Basler\pylon
-PSParentPath       : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Basler
-PSChildName        : pylon
-PSDrive            : HKLM
-PSProvider         : Microsoft.PowerShell.Core\Registry
    ```
+
+```
+AstraAOI/
+└── AstraAOI/
+    ├── ImageProcessing/           # 影像前處理模組（OpenCV、濾波、ROI）
+    ├── DefectDetection/           # 瑕疵分析模組（模板比對、輪廓分析）
+    ├── Classification/            # 結果判斷模組（OK / NG / 疑似）
+    ├── UI/                        # 使用者介面（WinForms / WPF）
+    ├── Logging/                   # 資料儲存與紀錄（Log、JSON、MQTT）
+    ├── AutoProcessIntegration/    # 與 AutoProcess 模組整合（流程節點）
+    ├── Resources/                 # 多語系與影像資源
+    └── Tests/                     # 單元測試與模擬測試
+```
