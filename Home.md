@@ -72,14 +72,55 @@ Get-ItemProperty -Path "HKLM:\SOFTWARE\WOW6432Node\Basler\pylon"
    ```
 
 ```
-AstraAOI/
-└── AstraAOI/
-    ├── ImageProcessing/           # 影像前處理模組（OpenCV、濾波、ROI）
-    ├── DefectDetection/           # 瑕疵分析模組（模板比對、輪廓分析）
-    ├── Classification/            # 結果判斷模組（OK / NG / 疑似）
-    ├── UI/                        # 使用者介面（WinForms / WPF）
-    ├── Logging/                   # 資料儲存與紀錄（Log、JSON、MQTT）
-    ├── AutoProcessIntegration/    # 與 AutoProcess 模組整合（流程節點）
-    ├── Resources/                 # 多語系與影像資源
-    └── Tests/                     # 單元測試與模擬測試
+PS D:\astra_aoi\AstraAOI> dotnet build
+  正在判斷要還原的專案...
+  所有專案都在最新狀態，可進行還原。
+D:\astra_aoi\AstraAOI\CameraControl\BaslerAdapter.cs(22,22): warning CS8602: 可能 null 參考的取值 (dereference)。 [D:\astra_aoi\AstraAOI\AstraAOI.csproj]
+D:\astra_aoi\AstraAOI\CameraControl\BaslerAdapter.cs(32,9): warning CS8602: 可能 null 參考的取值 (dereference)。 [D:\astra_aoi\AstraAOI\AstraAOI.csproj]
+  AstraAOI -> D:\astra_aoi\AstraAOI\bin\Debug\net8.0-windows\AstraAOI.dll
+
+建置成功。
+
+D:\astra_aoi\AstraAOI\CameraControl\BaslerAdapter.cs(22,22): warning CS8602: 可能 null 參考的取值 (dereference)。 [D:\astra_aoi\AstraAOI\AstraAOI.csproj]
+D:\astra_aoi\AstraAOI\CameraControl\BaslerAdapter.cs(32,9): warning CS8602: 可能 null 參考的取值 (dereference)。 [D:\astra_aoi\AstraAOI\AstraAOI.csproj]
+    2 個警告
+    0 個錯誤
+
+經過時間 00:00:04.50
+
+// BaslerAdapter.cs
+using Basler.Pylon;
+using System.Drawing.Imaging;
+
+namespace AstraAOI.CameraControl;
+
+public class BaslerAdapter : ICameraController
+{
+    private Camera? _camera;
+
+    public void Open()
+    {
+        _camera = new Camera();
+        if (_camera != null)
+        {
+            _camera.Open();
+        }
+    }
+
+    public void CaptureImage(string savePath)
+    {
+        var result = _camera.StreamGrabber.GrabOne(5000);
+        if (result.GrabSucceeded)
+        {
+            Bitmap bitmap = new Bitmap(result.Width, result.Height, PixelFormat.Format24bppRgb);
+            bitmap.Save(savePath);
+        }
+    }
+
+    public void Close()
+    {
+        _camera.Close();
+    }
+}
+
 ```
