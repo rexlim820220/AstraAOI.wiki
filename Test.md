@@ -349,3 +349,5 @@
   - 請確認是否需要 GUI（例如 Windows Forms 或 WPF）。如果需要，我可以提供更詳細的 `Program.cs` 和表單程式碼範例。
   - 提供 `AstraAOI.csproj` 和 `BaslerAdapterTests.cs` 的內容，我可以幫您進一步修正依賴和測試配置。
   - 如果仍有建置錯誤，請分享完整的錯誤訊息（例如 `dotnet build` 或 Visual Studio 輸出視窗）。
+
+<img width="1152" height="265" alt="{3D87723D-B516-447C-A86F-B0A967A4DBCE}" src="https://github.com/user-attachments/assets/f900097d-f8f2-46df-96d6-02841387f3b0" />
