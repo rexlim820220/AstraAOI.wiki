@@ -2,21 +2,18 @@
 PS D:\astra_aoi\AstraAOI> dotnet build
   正在判斷要還原的專案...
   所有專案都在最新狀態，可進行還原。
-C:\Program Files\dotnet\sdk\8.0.413\Sdks\Microsoft.NET.Sdk\targets\Microsoft.NET.Sdk.DefaultItems.Shared.targets(190,5)
-: error NETSDK1022: 包含 'Compile' 個重複的項目。根據預設，.NET SDK 會包含來自您專案目錄的 'Compile' 個項目。您可以從專 案檔移除這些項目，或若想要在專案檔中明確地納入這些項目，也可以將 '
-EnableDefaultCompileItems' 屬性設定為 'false'。如需詳細資訊，請參閱 https://aka.ms/sdkimplicititems。重複的項目為: 'CameraControl\BaslerAdapte
-r.cs'; 'CameraControl\ICameraController.cs' [D:\astra_aoi\AstraAOI\AstraAOI.csproj]
+D:\astra_aoi\AstraAOI\Program.cs(2,7): error CS0246: 找不到類型或命名空間名稱 'AstraAOI' (是否遺漏了 using 指示詞或組件
+參考?) [D:\astra_aoi\Astr
+aAOI\AstraAOI.csproj]
 
 建置失敗。
 
-C:\Program Files\dotnet\sdk\8.0.413\Sdks\Microsoft.NET.Sdk\targets\Microsoft.NET.Sdk.DefaultItems.Shared.targets(190,5)
-: error NETSDK1022: 包含 'Compile' 個重複的項目。根據預設，.NET SDK 會包含來自您專案目錄的 'Compile' 個項目。您可以從專 案檔移除這些項目，或若想要在專案檔中明確地納入這些項目，也可以將 '
-EnableDefaultCompileItems' 屬性設定為 'false'。如需詳細資訊，請參閱 https://aka.ms/sdkimplicititems。重複的項目為: 'CameraControl\BaslerAdapte
-r.cs'; 'CameraControl\ICameraController.cs' [D:\astra_aoi\AstraAOI\AstraAOI.csproj]
+D:\astra_aoi\AstraAOI\Program.cs(2,7): error CS0246: 找不到類型或命名空間名稱 'AstraAOI' (是否遺漏了 using 指示詞或組件 參考?) [D:\astra_aoi\Astr
+aAOI\AstraAOI.csproj]
     0 個警告
     1 個錯誤
 
-經過時間 00:00:01.22
+經過時間 00:00:04.73
 PS D:\astra_aoi\AstraAOI>
 ```
 ---
