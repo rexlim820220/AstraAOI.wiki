@@ -352,7 +352,13 @@
 
 <img width="1152" height="265" alt="{3D87723D-B516-447C-A86F-B0A967A4DBCE}" src="https://github.com/user-attachments/assets/f900097d-f8f2-46df-96d6-02841387f3b0" />
 
-嘿，哥，我這邊遇到一個蠻卡的狀況想跟你報告一下。我在 Windows 上安裝了 Basler Pylon 8.1.0，目的是要開發一個 C# 的相機控制程式，理論上應該可以引用 Basler.Pylon.dll 這個 .NET 的函式庫來操作相機。不過我安裝完之後，無論是用搜尋、檢查安裝路徑，甚至重新安裝幾次，都找不到這個 DLL。我也試著從 Basler 官網下載不同版本的 SDK，結果發現他們的安裝包裡根本沒有明確標示是否包含 .NET 的開發元件，而且官方文件也沒有針對這部分提供清楚的指引。簡單來說，我現在卡在一個很尷尬的點：我想用 C# 開發，但缺少關鍵的 DLL，導致專案無法編譯，也無法進一步測試。這部分可能會影響我們的開發進度，後續可能需要考慮改用其他 SDK 或是調整開發平台。
+# ThirdParty 資料夾的建置位置與引用方式
+
+你現在的專案是以解決方案為根目錄，底下有主目錄 AstraAOI 與多個 class library。為了讓多個模組都能共用同一份外部 DLL，我建議你把 ThirdParty 放在「解決方案根目錄」與 .sln 同層級。這樣路徑清楚、可被所有子專案引用，未來也好維護與替換。
+
+---
+
+## 建議的位置與結構
 
 ```
 D:.
@@ -362,41 +368,144 @@ D:.
 │  global.json
 │  README.md
 │
+├─ThirdParty
+│  └─Basler
+│      ├─x64
+│      │  ├─Basler.Pylon.dll
+│      │  ├─PylonC.dll
+│      │  ├─PylonC.NET.dll
+│      │  └─PylonC.NETSupportLibrary.dll
+│      └─notes.txt   # 紀錄來源、版本、取得日期
+│
 └─AstraAOI
-    │  AstraAOI.csproj
-    │  Program.cs
-    │
-    ├─AutoProcessIntegration
-    │      AutoProcessIntegration.csproj
-    │      Class1.cs
-    │
-    ├─CameraControl
-    │      BaslerAdapter.cs
-    │      ICameraController.cs
-    │
-    ├─Classification
-    │      Class1.cs
-    │      Classification.csproj
-    │
-    ├─DefectDetection
-    │      Class1.cs
-    │      DefectDetection.csproj
-    │
-    ├─ImageProcessing
-    │      Class1.cs
-    │      ImageProcessing.csproj
-    │
-    ├─Logging
-    │      Class1.cs
-    │      Logging.csproj
-    │
-    ├─Resources
-    │      Class1.cs
-    │      Resources.csproj
-    │
-    └─Tests
-            BaslerAdapterTests.cs
-            TestProject.csproj
-            Tests.csproj
-            UnitTest1.cs
+   ...（你的現有結構）
 ```
+
+- **理由:**  
+  - **共用性:** 所有子專案都能用相對路徑引用，避免重複拷貝。  
+  - **清晰度:** 外部依賴與原始碼分離，替換/升級時風險小。  
+  - **可擴充:** 未來可在 ThirdParty 下增其他廠商（e.g., OpenCV, NI, Keyence）。
+
+---
+
+## 在 AstraAOI.csproj 中的引用設定
+
+你的主程式目前在 D:\astra_aoi\AstraAOI\AstraAOI.csproj。從該路徑回到根目錄需要「..」，因此引用路徑如下：
+
+```xml
+<ItemGroup>
+  <Reference Include="Basler.Pylon">
+    <HintPath>..\ThirdParty\Basler\x64\Basler.Pylon.dll</HintPath>
+    <Private>true</Private> <!-- CopyLocal: 複製到輸出資料夾 -->
+  </Reference>
+</ItemGroup>
+```
+
+- **HintPath:** 指向解決方案根的 ThirdParty。  
+- **Private:** 確保建置時 DLL 會被複製到 bin\… 旁。
+
+---
+
+## 複製原生依賴到輸出目錄
+
+Basler.Pylon.dll 在執行時還需要原生相依（PylonC.dll 等）與 EXE 同目錄。最簡單做法是把它們標成 Content 並複製到輸出：
+
+```xml
+<ItemGroup>
+  <None Include="..\ThirdParty\Basler\x64\PylonC.dll">
+    <Link>PylonC.dll</Link>
+    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+  </None>
+  <None Include="..\ThirdParty\Basler\x64\PylonC.NET.dll">
+    <Link>PylonC.NET.dll</Link>
+    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+  </None>
+  <None Include="..\ThirdParty\Basler\x64\PylonC.NETSupportLibrary.dll">
+    <Link>PylonC.NETSupportLibrary.dll</Link>
+    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+  </None>
+</ItemGroup>
+```
+
+- **Link:** 讓它們在專案中顯示為根檔案，實體仍在 ThirdParty。  
+- **CopyToOutputDirectory:** 確保執行時找得到原生 DLL。
+
+如有其他需要（GenTL、DirectShow/TWAIN），同樣加入。
+
+---
+
+## 如果你偏好放在 AstraAOI 底下
+
+也可以放在 AstraAOI/ThirdParty，結構如下：
+
+```
+D:\astra_aoi\AstraAOI\ThirdParty\Basler\x64\...
+```
+
+此時 HintPath 改為：
+
+```xml
+<HintPath>ThirdParty\Basler\x64\Basler.Pylon.dll</HintPath>
+```
+
+- **優點:** 掛靠主程式資料夾，打包容易。  
+- **缺點:** 其他 class library 若需直接引用，路徑就不一致，維護成本高。  
+- 因你是多專案架構，我仍建議「解決方案根目錄」放置。
+
+---
+
+## .gitignore 與版本標註
+
+- **是否納入版本控制：**
+  - 若你的 CI/CD 或同事環境也缺官方 SDK，建議「暫時納入」以確保可建置。
+  - 未來改回官方安裝後，再移除 ThirdParty 並改用系統路徑。
+- **.gitignore 建議：**
+  - 不要忽略 ThirdParty（暫時），但可忽略大型未用的套件或壓縮檔。
+- **notes.txt 建議內容：**
+  - 來源專案路徑、檔案版本、Hash（確保一致性）、取得日期、相依清單。
+
+---
+
+## 對其他子專案的引用策略
+
+- **原則:** 只有需要直接呼叫 Basler API 的專案才引用 DLL。  
+- **建議:** 由 CameraControl 模組（或主程式）統一持有對 Basler 的引用，其他模組透過介面 ICameraController 解耦，避免擴散相依。
+
+---
+
+## 常見陷阱與檢查
+
+- **平台目標:** 專案設定成 x64，避免 Any CPU 導致找不到原生 DLL。  
+- **PATH 汙染:** 不依賴系統 PATH，全部以「複製到輸出」保證本地可執行。  
+- **版本不一致:** 所有 Basler DLL 應成套，混用不同專案來源易出現 DllNotFoundException 或 EntryPointNotFoundException。  
+- **CI 上的路徑:** 在 CI 中同樣會有 ThirdParty，因此不需要額外安裝 Basler。
+
+---
+
+## 建立資料夾與拷貝的快速指令
+
+```powershell
+# 在解決方案根目錄執行
+cd D:\astra_aoi
+mkdir ThirdParty\Basler\x64
+
+# 將找到的 DLL 拷貝到共用資料夾（請選一組來源，保持一致）
+copy "D:\TY_AXM25_DOE\TY_AXM25_DOE\bin\Debug\Basler.Pylon.dll" ".\ThirdParty\Basler\x64\"
+copy "D:\TY_AXM25_DOE\TY_AXM25_DOE\bin\Debug\PylonC*.dll" ".\ThirdParty\Basler\x64\"
+```
+
+---
+
+## 建議的 Git commit 訊息
+
+```plaintext
+chore(third-party): add Basler runtime DLLs under solution-level ThirdParty with consistent references
+
+- Added ThirdParty/Basler/x64 with Basler.Pylon and native dependencies
+- Updated AstraAOI.csproj to reference HintPath and copy native DLLs
+- Documented source and version in ThirdParty/Basler/notes.txt
+```
+
+---
+
+如果你要，我可以直接給你一份完整的 AstraAOI.csproj 片段，合併 Reference、Content 複製與 x64 平台設定，貼上就能建置。你要用「解決方案根 ThirdParty」還是「AstraAOI/ThirdParty」版本？告诉我你選哪個，我立刻生成對應檔案內容。
