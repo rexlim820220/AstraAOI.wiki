@@ -355,197 +355,48 @@
 嘿，哥，我這邊遇到一個蠻卡的狀況想跟你報告一下。我在 Windows 上安裝了 Basler Pylon 8.1.0，目的是要開發一個 C# 的相機控制程式，理論上應該可以引用 Basler.Pylon.dll 這個 .NET 的函式庫來操作相機。不過我安裝完之後，無論是用搜尋、檢查安裝路徑，甚至重新安裝幾次，都找不到這個 DLL。我也試著從 Basler 官網下載不同版本的 SDK，結果發現他們的安裝包裡根本沒有明確標示是否包含 .NET 的開發元件，而且官方文件也沒有針對這部分提供清楚的指引。簡單來說，我現在卡在一個很尷尬的點：我想用 C# 開發，但缺少關鍵的 DLL，導致專案無法編譯，也無法進一步測試。這部分可能會影響我們的開發進度，後續可能需要考慮改用其他 SDK 或是調整開發平台。
 
 ```
-PS D:\TY_AXM25_DOE> Get-ChildItem "D:\" -Recurse -Include Basler.Pylon.dll
-
-
-    目錄: D:\BU18Screw_20250904 1\BU18Screw\BU18Screw\bin\Debug
-
-
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
--a----       2023/4/25  下午 02:26        1760168 Basler.Pylon.dll
-
-
-    目錄: D:\BU18Screw_20250904 1\BU18Screw\BU18Screw\SharedLibraries\mtd-share-lib-mtdcv\bin\VirtualIO
-
-
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
--a----       2023/4/25  下午 02:26        1760168 Basler.Pylon.dll
-
-
-    目錄: D:\BU18Screw_20250904 1\BU18Screw\BU18Screw\SharedLibraries\mtd-share-lib-mtdcv\lib
-
-
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
--a----       2023/4/25  下午 02:26        1760168 Basler.Pylon.dll
-
-
-    目錄: D:\BU18Screw_20250904 1\BU18Screw\BU18Screw\SharedLibraries\MtdEditor.Library.VisionAlignment\bin\Release
-
-
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
--a----       2023/4/25  下午 02:26        1760168 Basler.Pylon.dll
-
-
-    目錄: D:\BU18Screw_20250904 1\BU18Screw\SharedLibraries\mtd-share-lib-mtdalignment\bin\VirtualIO
-
-
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
--a----       2023/4/25  下午 02:26        1760168 Basler.Pylon.dll
-
-
-    目錄: D:\BU18Screw_20250904 1\BU18Screw\SharedLibraries\mtd-share-lib-mtdalignment2\bin\VirtualIO
-
-
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
--a----       2023/4/25  下午 02:26        1760168 Basler.Pylon.dll
-
-
-    目錄: D:\BU18Screw_20250904 1\BU18Screw\SharedLibraries\mtd-share-lib-mtdcv\bin\Debug
-
-
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
--a----       2023/4/25  下午 02:26        1760168 Basler.Pylon.dll
-
-
-    目錄: D:\BU18Screw_20250904 1\BU18Screw\SharedLibraries\mtd-share-lib-mtdcv\bin\VirtualIO
-
-
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
--a----       2023/4/25  下午 02:26        1760168 Basler.Pylon.dll
-
-
-    目錄: D:\BU18Screw_20250904 1\BU18Screw\SharedLibraries\mtd-share-lib-mtdcv\lib
-
-
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
--a----       2023/4/25  下午 02:26        1760168 Basler.Pylon.dll
-
-
-    目錄: D:\BU18Screw_20250904 1\BU18Screw\SharedLibraries\MtdEditor.Library.VisionAlignment\bin\Debug
-
-
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
--a----       2023/4/25  下午 02:26        1760168 Basler.Pylon.dll
-
-
-    目錄: D:\BU18Screw_20250904 1\BU18Screw\SharedLibraries\MtdEditor.Library.VisionAlignment\bin\Release
-
-
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
--a----       2023/4/25  下午 02:26        1760168 Basler.Pylon.dll
-
-
-    目錄: D:\PMX_AssemMachine3\PMX_AssemMachine3\bin\Debug
-
-
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
--a----       2023/3/27  下午 03:36        1760168 Basler.Pylon.dll
-
-
-    目錄: D:\PMX_AssemMachine3\ShareLibraries\mtd-share-lib-mtdalignment\bin\Debug
-
-
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
--a----        2025/2/6  上午 11:45        1760168 Basler.Pylon.dll
-
-
-    目錄: D:\PMX_AssemMachine3\ShareLibraries\mtd-share-lib-mtdalignment2\bin\Debug
-
-
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
--a----        2025/2/6  上午 11:45        1760168 Basler.Pylon.dll
-
-
-    目錄: D:\PMX_AssemMachine3\ShareLibraries\mtd-share-lib-mtdcv\bin\Debug
-
-
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
--a----       2023/3/27  下午 03:36        1760168 Basler.Pylon.dll
-
-
-    目錄: D:\PMX_AssemMachine3\ShareLibraries\mtd-share-lib-mtdcv\lib
-
-
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
--a----       2023/3/27  下午 03:36        1760168 Basler.Pylon.dll
-
-
-    目錄: D:\PMX_AssemMachine3\ShareLibraries\MtdEditor.Library.VisionAlignment\bin\Debug
-
-
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
--a----       2023/3/27  下午 03:36        1760168 Basler.Pylon.dll
-
-
-    目錄: D:\PMX_AssemMachine3\ShareLibraries\Test\bin\Debug
-
-
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
--a----       2023/3/27  下午 03:36        1760168 Basler.Pylon.dll
-
-
-    目錄: D:\TY_AXM25_DOE\SharedLibraries\mtd-share-lib-mtdalignment\bin\Debug
-
-
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
--a----       2023/3/27  下午 03:36        1760168 Basler.Pylon.dll
-
-
-    目錄: D:\TY_AXM25_DOE\SharedLibraries\mtd-share-lib-mtdalignment\bin\VirtualIO
-
-
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
--a----       2023/3/27  下午 03:36        1760168 Basler.Pylon.dll
-
-
-    目錄: D:\TY_AXM25_DOE\SharedLibraries\mtd-share-lib-mtdcv\bin\Debug
-
-
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
--a----       2023/3/27  下午 03:36        1760168 Basler.Pylon.dll
-
-
-    目錄: D:\TY_AXM25_DOE\SharedLibraries\mtd-share-lib-mtdcv\bin\VirtualIO
-
-
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
--a----       2023/3/27  下午 03:36        1760168 Basler.Pylon.dll
-
-
-    目錄: D:\TY_AXM25_DOE\SharedLibraries\mtd-share-lib-mtdcv\lib
-
-
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
--a----       2023/3/27  下午 03:36        1760168 Basler.Pylon.dll
-
-
-    目錄: D:\TY_AXM25_DOE\TY_AXM25_DOE\bin\Debug
-
-
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
--a----       2023/3/27  下午 03:36        1760168 Basler.Pylon.dll
+D:.
+│  .gitignore
+│  .gitlab-ci.yml
+│  AstraAOI.sln
+│  global.json
+│  README.md
+│
+└─AstraAOI
+    │  AstraAOI.csproj
+    │  Program.cs
+    │
+    ├─AutoProcessIntegration
+    │      AutoProcessIntegration.csproj
+    │      Class1.cs
+    │
+    ├─CameraControl
+    │      BaslerAdapter.cs
+    │      ICameraController.cs
+    │
+    ├─Classification
+    │      Class1.cs
+    │      Classification.csproj
+    │
+    ├─DefectDetection
+    │      Class1.cs
+    │      DefectDetection.csproj
+    │
+    ├─ImageProcessing
+    │      Class1.cs
+    │      ImageProcessing.csproj
+    │
+    ├─Logging
+    │      Class1.cs
+    │      Logging.csproj
+    │
+    ├─Resources
+    │      Class1.cs
+    │      Resources.csproj
+    │
+    └─Tests
+            BaslerAdapterTests.cs
+            TestProject.csproj
+            Tests.csproj
+            UnitTest1.cs
 ```
