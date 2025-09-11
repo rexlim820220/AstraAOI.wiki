@@ -1,25 +1,41 @@
-這段 git status 顯示了許多 .cs 檔案被修改，而這些檔案的名稱都包含了 Class1.cs。這通常表示你正在重構專案架構，可能是在將預設的類別名稱（Class1）修改為更具描述性的名稱。同時，AstraAOI.csproj 專案檔也發生了變更，這通常是在新增、移除或重新命名檔案時會產生的變動。
+以下是我在目錄: `C:\Program Files\Basler\pylon 6\Runtime\x64` 中安裝的所有dll:
 
-因此，針對這次修改，我會建議以下幾個 Git commit message 範例：
-
-範例 1 (通用且清晰)
-refactor: Restructure project folders and rename default classes
-
-- Renamed default Class1.cs files to more descriptive names in various directories.
-- Updated project file AstraAOI.csproj to reflect the new file structure.
-- This change improves code organization and readability.
-註解： 使用 refactor 作為前綴，清楚地表示這是一次重構。描述中點出了檔案重新命名和專案檔更新這兩個主要變動，並說明了這樣做的目的是為了提升程式碼的可讀性與組織性。
-
-範例 2 (簡短)
-refactor: Rename Class1.cs files and update project structure
-註解： 這是更為精簡的版本，適合快速提交，但資訊較少。
-
-範例 3 (中文版)
-feat: 重構專案架構與檔案命名
-
-- 將各個模組中預設的 Class1.cs 檔案重新命名為更具描述性的名稱。
-- 為了反映檔案結構的變動，一併更新 AstraAOI.csproj 專案檔。
-- 優化了專案的組織結構，提升程式碼可讀性。
-註解： 如果你的團隊習慣使用中文，這個版本也很適合。feat 可以用來表示新增功能，因為重構通常也是為新功能做準備。
-
-選擇最適合你專案規範和團隊習慣的範例即可。通常，範例 1 (英文版) 是最符合 Git 最佳實踐的格式，清晰且包含足夠的細節。
+```
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----       2025/9/11  下午 03:42                pylonCXP
+d-----       2025/9/11  下午 03:41                pylonDataProcessingPlugins
+-a----       2024/5/14  下午 12:28          46080 CLAllSerial_MD_VC141_v3_1_Basler_pylon.dll
+-a----       2024/5/14  下午 12:28         137216 CLProtocol_MD_VC141_v3_1_Basler_pylon.dll
+-a----       2024/5/14  下午 12:28         162304 CLSerCOM.dll
+-a----       2024/5/14  下午 12:28         536576 FirmwareUpdate_MD_VC141_v3_1_Basler_pylon.dll
+-a----       2024/5/14  下午 12:28         111104 GCBase_MD_VC141_v3_1_Basler_pylon.dll
+-a----       2024/5/14  下午 12:28        1034240 GenApi_MD_VC141_v3_1_Basler_pylon.dll
+-a----       2024/5/14  下午 12:28         761344 gxapi_v14.dll
+-a----       2024/5/14  下午 12:28         254976 log4cpp_MD_VC141_v3_1_Basler_pylon.dll
+-a----       2024/5/14  下午 12:28          54784 Log_MD_VC141_v3_1_Basler_pylon.dll
+-a----       2024/5/14  下午 12:28          44544 MathParser_MD_VC141_v3_1_Basler_pylon.dll
+-a----       2024/5/14  下午 12:28         121344 NodeMapData_MD_VC141_v3_1_Basler_pylon.dll
+-a----       2024/5/14  下午 12:28         674816 ProducerGEV.cti
+-a----       2024/5/14  下午 12:28         608768 ProducerU3V.cti
+-a----       2024/5/14  下午 12:28        3606016 PylonBase_v8_0.dll
+-a----       2024/5/14  下午 12:28         287744 PylonCamEmu_v8_0_TL.dll
+-a----       2024/5/14  下午 12:28         303616 PylonCLSer_v8_0_TL.dll
+-a----       2024/5/14  下午 12:28         335360 PylonC_v8_0.dll
+-a----       2024/5/14  下午 12:28        6564120 PylonDataProcessingCore_v2.dll
+-a----       2024/5/14  下午 12:28         332568 PylonDataProcessingGui_v2.dll
+-a----       2024/5/14  下午 12:28        1732376 PylonDataProcessing_v2.dll
+-a----       2024/5/14  下午 12:28           3254 PylonDataProcessing_v2.sig
+-a----       2024/5/14  下午 12:28        1094656 PylonGigEConfigurator.exe
+-a----       2024/5/14  下午 12:28          14962 PylonGigEConfigurator_Readme.md
+-a----       2024/5/14  下午 12:28          13312 PylonGigEConnectionGuard.exe
+-a----       2024/5/14  下午 12:28        1038336 PylonGigE_v8_0_TL.dll
+-a----       2024/5/14  下午 12:28        1206272 PylonGtc_v8_0_TL.dll
+-a----       2024/5/14  下午 12:28         181760 PylonGUI_v8_0.dll
+-a----       2024/5/14  下午 12:28         884224 PylonUsb_v8_0_TL.dll
+-a----       2024/5/14  下午 12:28        8845312 PylonUtilityPcl_v8_0.dll
+-a----       2024/5/14  下午 12:28        1384960 PylonUtility_v8_0.dll
+-a----       2024/5/14  下午 12:28         935936 uxapi_v13.dll
+-a----       2024/5/14  下午 12:28        1799168 uxtopapi_v8_0.dll
+-a----       2024/5/14  下午 12:28         739840 XmlParser_MD_VC141_v3_1_Basler_pylon.dll
+```
