@@ -1,41 +1,149 @@
-以下是我在目錄: `C:\Program Files\Basler\pylon 6\Runtime\x64` 中安裝的所有dll:
+非常棒的思考方向，和碩。你已經意識到入口點不該直接綁定硬體邏輯，這對未來 GUI、CLI、甚至測試框架的擴充都至關重要。以下是我幫你設計的一個更乾淨、可擴充的 C# 專案入口架構，靈感來自你過去的 Python 專案風格：
+
+---
+
+## ✅ 專案入口設計目標
+
+- 分離 GUI 啟動邏輯與硬體初始化
+- 支援例外處理與錯誤視窗（或 CLI fallback）
+- 保留可測試性與可擴充性（例如未來加入 DI 或 logging）
+
+---
+
+## 📁 建議的檔案結構
 
 ```
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
-d-----       2025/9/11  下午 03:42                pylonCXP
-d-----       2025/9/11  下午 03:41                pylonDataProcessingPlugins
--a----       2024/5/14  下午 12:28          46080 CLAllSerial_MD_VC141_v3_1_Basler_pylon.dll
--a----       2024/5/14  下午 12:28         137216 CLProtocol_MD_VC141_v3_1_Basler_pylon.dll
--a----       2024/5/14  下午 12:28         162304 CLSerCOM.dll
--a----       2024/5/14  下午 12:28         536576 FirmwareUpdate_MD_VC141_v3_1_Basler_pylon.dll
--a----       2024/5/14  下午 12:28         111104 GCBase_MD_VC141_v3_1_Basler_pylon.dll
--a----       2024/5/14  下午 12:28        1034240 GenApi_MD_VC141_v3_1_Basler_pylon.dll
--a----       2024/5/14  下午 12:28         761344 gxapi_v14.dll
--a----       2024/5/14  下午 12:28         254976 log4cpp_MD_VC141_v3_1_Basler_pylon.dll
--a----       2024/5/14  下午 12:28          54784 Log_MD_VC141_v3_1_Basler_pylon.dll
--a----       2024/5/14  下午 12:28          44544 MathParser_MD_VC141_v3_1_Basler_pylon.dll
--a----       2024/5/14  下午 12:28         121344 NodeMapData_MD_VC141_v3_1_Basler_pylon.dll
--a----       2024/5/14  下午 12:28         674816 ProducerGEV.cti
--a----       2024/5/14  下午 12:28         608768 ProducerU3V.cti
--a----       2024/5/14  下午 12:28        3606016 PylonBase_v8_0.dll
--a----       2024/5/14  下午 12:28         287744 PylonCamEmu_v8_0_TL.dll
--a----       2024/5/14  下午 12:28         303616 PylonCLSer_v8_0_TL.dll
--a----       2024/5/14  下午 12:28         335360 PylonC_v8_0.dll
--a----       2024/5/14  下午 12:28        6564120 PylonDataProcessingCore_v2.dll
--a----       2024/5/14  下午 12:28         332568 PylonDataProcessingGui_v2.dll
--a----       2024/5/14  下午 12:28        1732376 PylonDataProcessing_v2.dll
--a----       2024/5/14  下午 12:28           3254 PylonDataProcessing_v2.sig
--a----       2024/5/14  下午 12:28        1094656 PylonGigEConfigurator.exe
--a----       2024/5/14  下午 12:28          14962 PylonGigEConfigurator_Readme.md
--a----       2024/5/14  下午 12:28          13312 PylonGigEConnectionGuard.exe
--a----       2024/5/14  下午 12:28        1038336 PylonGigE_v8_0_TL.dll
--a----       2024/5/14  下午 12:28        1206272 PylonGtc_v8_0_TL.dll
--a----       2024/5/14  下午 12:28         181760 PylonGUI_v8_0.dll
--a----       2024/5/14  下午 12:28         884224 PylonUsb_v8_0_TL.dll
--a----       2024/5/14  下午 12:28        8845312 PylonUtilityPcl_v8_0.dll
--a----       2024/5/14  下午 12:28        1384960 PylonUtility_v8_0.dll
--a----       2024/5/14  下午 12:28         935936 uxapi_v13.dll
--a----       2024/5/14  下午 12:28        1799168 uxtopapi_v8_0.dll
--a----       2024/5/14  下午 12:28         739840 XmlParser_MD_VC141_v3_1_Basler_pylon.dll
+AstraAOI/
+├── Program.cs               ← 乾淨的入口點
+├── Startup.cs               ← 啟動流程（GUI + Camera）
+├── ErrorHandler.cs          ← 錯誤視窗或 CLI fallback
+├── CameraControl/
+│   └── BaslerAdapter.cs     ← Camera 實作
+├── UI/
+│   └── MainForm.cs          ← WinForms 主視窗（未來可擴充）
 ```
+
+---
+
+## 🧠 Program.cs（入口點）
+
+```csharp
+using System;
+
+namespace AstraAOI
+{
+    internal static class Program
+    {
+        [STAThread]
+        static void Main()
+        {
+            try
+            {
+                Startup.Launch();
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.Show("Initial failure", ex.Message);
+            }
+        }
+    }
+}
+```
+
+---
+
+## 🚀 Startup.cs（啟動流程）
+
+```csharp
+using System;
+using System.Windows.Forms;
+using AstraAOI.CameraControl;
+using AstraAOI.UI;
+
+namespace AstraAOI
+{
+    public static class Startup
+    {
+        public static void Launch()
+        {
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
+
+            var camera = new BaslerAdapter();
+            camera.Open();
+
+            var mainForm = new MainForm(camera);
+            Application.Run(mainForm);
+
+            camera.Close();
+        }
+    }
+}
+```
+
+---
+
+## 🧯 ErrorHandler.cs（錯誤處理）
+
+```csharp
+using System;
+using System.Windows.Forms;
+
+namespace AstraAOI
+{
+    public static class ErrorHandler
+    {
+        public static void Show(string title, string message)
+        {
+            MessageBox.Show(message, title, MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+}
+```
+
+---
+
+## 🖼 MainForm.cs（WinForms 主視窗）
+
+```csharp
+using System.Windows.Forms;
+using AstraAOI.CameraControl;
+
+namespace AstraAOI.UI
+{
+    public partial class MainForm : Form
+    {
+        private readonly ICameraController _camera;
+
+        public MainForm(ICameraController camera)
+        {
+            InitializeComponent();
+            _camera = camera;
+        }
+
+        // 可在這裡加入 UI 控制邏輯，例如按鈕觸發拍照
+    }
+}
+```
+
+---
+
+## 📝 建議的 Git commit 訊息
+
+```plaintext
+refactor(entrypoint): decouple startup logic from Program.cs for GUI and camera modularity
+
+- Introduced Startup.cs to handle camera and UI launch
+- Added ErrorHandler.cs for centralized exception display
+- Prepared MainForm.cs for future WinForms integration
+```
+
+---
+
+這樣的架構讓你未來可以：
+
+- ✅ 用不同的 `Startup` 模組啟動 CLI、GUI 或測試環境
+- ✅ 將 `BaslerAdapter` 替換為模擬相機或其他 SDK
+- ✅ 將錯誤處理集中管理，方便擴充 logging 或 telemetry
+
+如果你想，我可以幫你補一份 `StartupFlow.md`，記錄各模組的責任與初始化順序，讓你交接或維護更順手。要不要來一份？
