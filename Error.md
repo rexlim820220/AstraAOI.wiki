@@ -1,30 +1,39 @@
-申請解除安裝 .NET SDK 8.0 / 3.0 並安裝 .NET SDK 5.0 之請求與說明**
+```
+PS C:\Program Files\Basler\pylon 6\Runtime\x64> ls
 
-敬啟者：
 
-本人於近期進行 AstraAOI 專案開發時，因未事先確認 .NET SDK 與 Visual Studio 2019 的相容性，誤安裝了不支援之版本（.NET SDK 8.0.404），導致專案無法建置，並多次向 MIS 部門申請安裝與授權，造成不便，深感抱歉。
+    目錄: C:\Program Files\Basler\pylon 6\Runtime\x64
 
-經查證後確認如下：
 
-- Visual Studio 2019（MSBuild 16.11.6）不支援 .NET SDK 8.0.x 系列
-- 目前環境亦存在過期版本 .NET SDK 3.0.103，已無使用需求
-- 為確保開發穩定性與相容性，擬改用 **.NET SDK 5.0** 進行後續開發
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----       2025/9/11  下午 02:52                pylonCXP
+-a----      2021/10/22  下午 04:39          52648 CLAllSerial_MD_VC141_v3_1_Basler_pylon.dll
+-a----      2021/10/22  下午 04:39         143784 CLProtocol_MD_VC141_v3_1_Basler_pylon.dll
+-a----      2021/10/22  下午 04:39         168872 CLSerCOM.dll
+-a----      2021/10/22  下午 04:39         543144 FirmwareUpdate_MD_VC141_v3_1_Basler_pylon.dll
+-a----      2021/10/22  下午 04:39         117672 GCBase_MD_VC141_v3_1_Basler_pylon.dll
+-a----      2021/10/22  下午 04:39        1040808 GenApi_MD_VC141_v3_1_Basler_pylon.dll
+-a----      2021/10/22  下午 04:38         741288 gxapi_v14.dll
+-a----      2021/10/22  下午 04:39         261544 log4cpp_MD_VC141_v3_1_Basler_pylon.dll
+-a----      2021/10/22  下午 04:39          61352 Log_MD_VC141_v3_1_Basler_pylon.dll
+-a----      2021/10/22  下午 04:39          51112 MathParser_MD_VC141_v3_1_Basler_pylon.dll
+-a----      2021/10/22  下午 04:39         127912 NodeMapData_MD_VC141_v3_1_Basler_pylon.dll
+-a----      2021/10/22  下午 04:40         678824 ProducerGEV.cti
+-a----      2021/10/22  下午 04:40         601000 ProducerU3V.cti
+-a----      2021/10/22  下午 04:38        3301800 PylonBase_v6_3.dll
+-a----      2021/10/22  下午 04:38         396712 PylonCamEmu_v6_3_TL.dll
+-a----      2021/10/22  下午 04:38         383912 PylonCLSer_v6_3_TL.dll
+-a----      2021/10/22  下午 04:38         394664 PylonC_v6_3.dll
+-a----      2021/10/22  下午 04:38         374184 PylonFirmwareUpdater.exe
+-a----      2021/10/22  下午 04:38        1142696 PylonGigE_v6_3_TL.dll
+-a----      2021/10/22  下午 04:38        1266600 PylonGtc_v6_3_TL.dll
+-a----      2021/10/22  下午 04:38         187816 PylonGUI_v6_3.dll
+-a----      2021/10/22  下午 04:38         995752 PylonUsb_v6_3_TL.dll
+-a----      2021/10/22  下午 04:38        1530792 PylonUtility_v6_3.dll
+-a----      2021/10/22  下午 04:38         980392 uxapi_v13.dll
+-a----      2021/10/22  下午 04:38        2137000 uxtopapi_v6_3.dll
+-a----      2021/10/22  下午 04:39         746408 XmlParser_MD_VC141_v3_1_Basler_pylon.dll
 
-茲此提出以下申請，懇請 MIS 協助派送授權並執行：
 
-1. ✅ 解除安裝以下 SDK：
-   - .NET SDK 8.0.404
-   - .NET SDK 3.0.103
-
-2. ✅ 安裝以下 SDK：
-   - .NET SDK 5.0（Windows x64 Installer）
-
-本人已確認專案架構與相依套件皆可於 .NET 5.0 環境下正常運作，並將於安裝完成後進行環境驗證與建置測試，確保系統穩定。
-
-再次感謝 MIS 部門的協助與包容，並對前期作業疏漏致上誠摯歉意。若需進一步技術說明或驗證流程，敬請告知。
-
-敬祝  
-工作順利，事事順心
-
-和碩  
-2025年9月11日
+```
