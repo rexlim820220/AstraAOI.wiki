@@ -48,4 +48,5 @@ class Program
 
 ```
 
-<img width="965" height="500" alt="image" src="https://github.com/user-attachments/assets/6b2041c1-9cc5-4c04-a254-4515e035487e" />
+D:\astra_aoi\AstraAOI\AstraAOI.csproj : error  : 無法開啟專案檔。 .NET SDK 的版本 8.0.413 至少需要版本為 17.8.3 的 MSBuild。目前可用的 MSBuild 版本為 16.11.6.22506。請將 global.json 中指定的 .NET SDK 變更為較舊的版本，以符合目前可用的 MSBuild 版本。
+
