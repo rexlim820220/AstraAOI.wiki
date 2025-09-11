@@ -1,48 +1,60 @@
 我遇到以下問題了:
-
-https://pan.baidu.com/s/13yhelnxAN1zEXCnrjal99w?pwd=1111
-
 ```
-PS D:\astra_aoi\AstraAOI> dotnet restore
-  正在判斷要還原的專案...
-  所有專案都在最新狀態，可進行還原。
-PS D:\astra_aoi\AstraAOI> dotnet build
-  正在判斷要還原的專案...
-  所有專案都在最新狀態，可進行還原。
-D:\astra_aoi\AstraAOI\Program.cs(6,17): error CS0017: 程式已定義了一個以上的進入點。請以 /main 進行編譯，以指定包含進入點的類型。 [D:\astra_aoi\AstraAOI\AstraAOI.csproj]
+Compiler Error CS1514
+09/15/2021
+{ expected
 
-建置失敗。
+The compiler expected an opening curly brace ({) that was not found.
 
-D:\astra_aoi\AstraAOI\Program.cs(6,17): error CS0017: 程式已定義了一個以上的進入點。請以 /main 進行編譯，以指定包含進入點的類型。 [D:\astra_aoi\AstraAOI\AstraAOI.csproj]
-    0 個警告
-    1 個錯誤
+The following sample generates CS1514:
 
-經過時間 00:00:04.02
-PS D:\astra_aoi\AstraAOI>
+C#
+
+Copy
+// CS1514.cs  
+namespace x  
 ```
 
-其中，`D:\astra_aoi\AstraAOI\Program.cs`的內容是:
+其中，`D:\astra_aoi\AstraAOI\CameraControl\BaslerAdapter.cs`的內容是:
 ```
+// BaslerAdapter.cs
 using Basler.Pylon;
-using AstraAOI.CameraControl;
+using System.Drawing.Imaging;
 
-class Program
+namespace AstraAOI.CameraControl;
+
+public class BaslerAdapter : ICameraController
 {
-    static void Main()
+    private Camera? _camera;
+
+    public void Open()
     {
-        Camera camera = new Camera();
-        camera.Open();
-        camera.Parameters[PLCameraInstance.MaxNumBuffer].SetValue(5);
-        camera.StreamGrabber.Start(1, GrabStrategy.OneByOne, GrabLoop.ProvidedByStreamGrabber);
-
-        IGrabResult result = camera.StreamGrabber.RetrieveResult(5000, TimeoutHandling.ThrowException);
-        if (result.GrabSucceeded)
+        _camera = new Camera();
+        if (_camera != null)
         {
-            Console.WriteLine($"Image Size: {result.Width} x {result.Height}");
+            _camera.Open();
         }
+    }
 
-        result.Dispose();
-        camera.Close();
+    public void CaptureImage(string savePath)
+    {
+        if (_camera != null)
+        {
+            var result = _camera.StreamGrabber.GrabOne(5000);
+            if (result.GrabSucceeded)
+            {
+                Bitmap bitmap = new Bitmap(result.Width, result.Height, PixelFormat.Format24bppRgb);
+                bitmap.Save(savePath);
+            }
+        }
+    }
+
+    public void Close()
+    {
+        if (_camera != null)
+        {
+            _camera.Close();
+        }
     }
 }
 
