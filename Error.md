@@ -1,23 +1,11 @@
 ```
-PS D:\astra_aoi> git status
-On branch develop
-Changes not staged for commit:
-  (use "git add <file>..." to update what will be committed)
-  (use "git restore <file>..." to discard changes in working directory)
-        modified:   AstraAOI/AstraAOI.csproj
-        modified:   AstraAOI/Program.cs
+feat(entrypoint): restructure project startup and error handling modules
 
-Untracked files:
-  (use "git add <file>..." to include in what will be committed)
-        .vs/
-        AstraAOI/AstraAOI.csproj.user
-        AstraAOI/ErrorHandler.cs
-        AstraAOI/Startup.cs
-        AstraAOI/UI/
-        AstraAOI/bin/
-        AstraAOI/obj/
-        global.json
+- Added Startup.cs to decouple GUI and camera initialization
+- Introduced ErrorHandler.cs for centralized exception display
+- Updated Program.cs with clean entrypoint and [STAThread] attribute
+- Created UI/ folder for future WinForms integration
+- Locked SDK version via global.json
+- Updated .csproj with correct StartupObject and DLL references
 
-no changes added to commit (use "git add" and/or "git commit -a")
-PS D:\astra_aoi>
 ```
