@@ -1,3 +1,13 @@
-PS D:\astra_aoi\AstraAOI> dotnet --list-sdks
-3.0.103 [C:\Program Files\dotnet\sdk]
-8.0.404 [C:\Program Files\dotnet\sdk]
+親愛的 MIS 大哥您好：
+
+這段期間因為我在開發環境設定上未能事先查明 .NET SDK 與 Visual Studio 的相容性，導致多次向您申請安裝與解除安裝授權，造成不必要的麻煩與額外負擔，真的非常抱歉。
+
+原本預期使用 .NET SDK 8.0 進行開發，但後來確認 Visual Studio 2019 的 MSBuild 版本無法支援該 SDK，導致專案無法建置成功。經過重新評估後，我已決定改用 .NET SDK 5.0，以確保與現有開發工具的相容性並穩定進行後續作業。
+
+懇請您協助派送授權，讓我能完成以下操作：
+
+解除安裝目前的 .NET SDK 8.0
+
+安裝 .NET SDK 5.0（Windows x64 Installer）
+
+我會在安裝完成後再次確認環境穩定，並避免類似情況再次發生。感謝您一直以來的協助與包容，也謝謝您在繁忙之中抽空處理這些技術支援事宜。
