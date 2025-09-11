@@ -1,5 +1,7 @@
 我遇到以下問題了:
 
+https://pan.baidu.com/s/13yhelnxAN1zEXCnrjal99w?pwd=1111
+
 ```
 PS D:\astra_aoi\AstraAOI> dotnet restore
   正在判斷要還原的專案...
