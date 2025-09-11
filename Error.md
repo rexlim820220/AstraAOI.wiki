@@ -47,3 +47,5 @@ class Program
 }
 
 ```
+
+<img width="965" height="500" alt="image" src="https://github.com/user-attachments/assets/6b2041c1-9cc5-4c04-a254-4515e035487e" />
