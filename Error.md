@@ -1,6 +1,9 @@
 <html><head></head><body><p>我們來一針見血地解決這個問題，和碩。你已經排除掉 DLL 架構錯誤、成功啟動 GUI、也能初始化 Basler SDK，但在 <code>GrabOne()</code> 時卻拿到 <code>null</code> 的 <code>IGrabResult</code>。這表示：</p>
 <blockquote>
 <p>✅ <strong>模擬相機已被 SDK 掃到，但尚未啟動影像串流或未配置正確的模擬輸出源。</strong></p>
+
+<img width="1279" height="762" alt="{F7854790-B18F-4278-B2F2-8F44900DC2F9}" src="https://github.com/user-attachments/assets/9bd72af0-716f-4648-b460-3a88dc3750bd" />
+
 </blockquote>
 <hr>
 <h2>🔍 根本原因：Basler 模擬相機預設不會自動產生影像</h2>
