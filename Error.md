@@ -7,7 +7,45 @@
 </blockquote>
 <hr>
 <h2>🔍 根本原因：Basler 模擬相機預設不會自動產生影像</h2>
-<p>模擬相機在 pylon Viewer 中雖然能被掃到，但它不會像真實相機那樣自動提供影像資料。你必須在 pylon Viewer 中：</p>
+<p>Trigger Selector
+
+Trigger Mode
+
+Trigger Source
+
+Trigger Activation
+
+Generate Software
+
+Trigger
+
+Trigger Delay [us]
+
+Enable Acquisition Frame Rate
+
+Acquisition Frame Rate [Hz]
+
+Resulting Frame Rate (Abs)
+
+Acquisition Status Selector
+
+Frame Start
+
+Off
+
+Software
+
+Rising Edge
+
+Execute
+
+0.0
+
+100.0
+
+100.0
+
+Frame Trigger Wait</p>
 <h3>✅ 指定模擬影像來源（例如 BMP、JPG、或內建測試圖）</h3>
 <hr>
 <h2>✅ 你需要做的設定步驟（在 pylon Viewer 中）</h2>
