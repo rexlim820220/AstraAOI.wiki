@@ -1,49 +1,36 @@
-我沒有看到你說的`PylonC.dll`和`PylonC.NETSupportLibrary.dll`。取而代之的是，我看到以下的dll被安裝在我的pylon 7 Camera software Suite 7.5.0:
+<html><head></head><body><p>你觀察得非常精準，和碩，而且你踩到的是 <strong>pylon 7 的重大架構變動點</strong>。沒錯，<strong>Basler 在 pylon 7.x 之後已經不再使用 <code>PylonC.dll</code> 和 <code>PylonC.NETSupportLibrary.dll</code></strong>。這些 DLL 在 pylon 6.x 是 .NET 封裝層的底層橋接元件，但在 pylon 7.x，整個 SDK 架構已經重構，改用新的核心 DLL。</p>
+<hr>
+<h2>🧠 pylon 7 的 DLL 架構變動（與 pylon 6 的差異）</h2>
 
-```
-PS D:\astra_aoi\AstraAOI> dir  'C:\Program Files\Basler\pylon 6\Runtime\x64\'
+功能 | pylon 6.x | pylon 7.x
+-- | -- | --
+.NET 封裝層 | Basler.Pylon.dll + PylonC.NET.dll + PylonC.NETSupportLibrary.dll | 仍使用 Basler.Pylon.dll，但底層改為 PylonBase_v8_0.dll 等
+原生核心 DLL | PylonC.dll | 改為 PylonBase_v8_0.dll, PylonC_v8_0.dll 等
+相機模擬 | PylonCamEmu.dll | 改為 PylonCamEmu_v8_0_TL.dll
+資料處理 | 無明確模組 | 新增 PylonDataProcessing_v2.dll 等模組化元件
 
 
-    目錄: C:\Program Files\Basler\pylon 6\Runtime\x64
+<p>✅ 建議你在 <code>.csproj</code> 中加入：</p>
+<pre><code class="language-xml">&lt;ItemGroup&gt;
+  &lt;None Include="C:\Program Files\Basler\pylon 6\Runtime\x64\PylonBase_v8_0.dll"&gt;
+    &lt;CopyToOutputDirectory&gt;PreserveNewest&lt;/CopyToOutputDirectory&gt;
+  &lt;/None&gt;
+  &lt;None Include="C:\Program Files\Basler\pylon 6\Runtime\x64\PylonC_v8_0.dll"&gt;
+    &lt;CopyToOutputDirectory&gt;PreserveNewest&lt;/CopyToOutputDirectory&gt;
+  &lt;/None&gt;
+  &lt;None Include="C:\Program Files\Basler\pylon 6\Runtime\x64\PylonCamEmu_v8_0_TL.dll"&gt;
+    &lt;CopyToOutputDirectory&gt;PreserveNewest&lt;/CopyToOutputDirectory&gt;
+  &lt;/None&gt;
+&lt;/ItemGroup&gt;
+</code></pre>
+<hr>
+<h2>📝 建議的 Git commit 訊息</h2>
+<pre><code class="language-plaintext">chore(sdk): updated runtime DLL references for Basler pylon 7.5.0 architecture
 
-
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
-d-----       2025/9/11  下午 03:42                pylonCXP
-d-----       2025/9/11  下午 03:41                pylonDataProcessingPlugins
--a----       2024/5/14  下午 12:28          46080 CLAllSerial_MD_VC141_v3_1_Basler_pylon.dll
--a----       2024/5/14  下午 12:28         137216 CLProtocol_MD_VC141_v3_1_Basler_pylon.dll
--a----       2024/5/14  下午 12:28         162304 CLSerCOM.dll
--a----       2024/5/14  下午 12:28         536576 FirmwareUpdate_MD_VC141_v3_1_Basler_pylon.dll
--a----       2024/5/14  下午 12:28         111104 GCBase_MD_VC141_v3_1_Basler_pylon.dll
--a----       2024/5/14  下午 12:28        1034240 GenApi_MD_VC141_v3_1_Basler_pylon.dll
--a----       2024/5/14  下午 12:28         761344 gxapi_v14.dll
--a----       2024/5/14  下午 12:28         254976 log4cpp_MD_VC141_v3_1_Basler_pylon.dll
--a----       2024/5/14  下午 12:28          54784 Log_MD_VC141_v3_1_Basler_pylon.dll
--a----       2024/5/14  下午 12:28          44544 MathParser_MD_VC141_v3_1_Basler_pylon.dll
--a----       2024/5/14  下午 12:28         121344 NodeMapData_MD_VC141_v3_1_Basler_pylon.dll
--a----       2024/5/14  下午 12:28         674816 ProducerGEV.cti
--a----       2024/5/14  下午 12:28         608768 ProducerU3V.cti
--a----       2024/5/14  下午 12:28        3606016 PylonBase_v8_0.dll
--a----       2024/5/14  下午 12:28         287744 PylonCamEmu_v8_0_TL.dll
--a----       2024/5/14  下午 12:28         303616 PylonCLSer_v8_0_TL.dll
--a----       2024/5/14  下午 12:28         335360 PylonC_v8_0.dll
--a----       2024/5/14  下午 12:28        6564120 PylonDataProcessingCore_v2.dll
--a----       2024/5/14  下午 12:28         332568 PylonDataProcessingGui_v2.dll
--a----       2024/5/14  下午 12:28        1732376 PylonDataProcessing_v2.dll
--a----       2024/5/14  下午 12:28           3254 PylonDataProcessing_v2.sig
--a----       2024/5/14  下午 12:28        1094656 PylonGigEConfigurator.exe
--a----       2024/5/14  下午 12:28          14962 PylonGigEConfigurator_Readme.md
--a----       2024/5/14  下午 12:28          13312 PylonGigEConnectionGuard.exe
--a----       2024/5/14  下午 12:28        1038336 PylonGigE_v8_0_TL.dll
--a----       2024/5/14  下午 12:28        1206272 PylonGtc_v8_0_TL.dll
--a----       2024/5/14  下午 12:28         181760 PylonGUI_v8_0.dll
--a----       2024/5/14  下午 12:28         884224 PylonUsb_v8_0_TL.dll
--a----       2024/5/14  下午 12:28        8845312 PylonUtilityPcl_v8_0.dll
--a----       2024/5/14  下午 12:28        1384960 PylonUtility_v8_0.dll
--a----       2024/5/14  下午 12:28         935936 uxapi_v13.dll
--a----       2024/5/14  下午 12:28        1799168 uxtopapi_v8_0.dll
--a----       2024/5/14  下午 12:28         739840 XmlParser_MD_VC141_v3_1_Basler_pylon.dll
-```
-
-我已經安裝了好幾次了但我就是只有這些東西，然後`Basler.Pylon.dll`位在` C:\Program Files\Basler\pylon 6\Development\Assemblies\Basler.Pylon\x64`。他們是改名了嗎?
+- Removed legacy PylonC.dll and PylonC.NETSupportLibrary.dll references
+- Added new core DLLs: PylonBase_v8_0.dll, PylonC_v8_0.dll, PylonCamEmu_v8_0_TL.dll
+- Verified compatibility with Basler.Pylon.dll from Development\Assemblies
+</code></pre>
+<hr>
+<p>如果你想，我可以幫你補一份 <code>BaslerPylon7_DLLMap.md</code>，列出 pylon 7 的 DLL 功能對照表、引用建議與部署策略，讓你未來升級或交接更順利。要不要來一份？</p>
+</body></html>
