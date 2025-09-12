@@ -104,3 +104,11 @@ namespace AstraAOI.CameraControl
 - **精簡程度**：原程式有重試迴圈和低階控制，我移除了它們以簡化（`GrabOne` 內部有 timeout 處理）。如果需要重試，可在 `GrabOne` 包裝迴圈。
 
 如果問題持續，提供更多錯誤細節，我可以進一步調整。
+
+```
+fix(camera): added AcquisitionStart command to ensure StreamGrabber enters grabbing state
+
+- Executed PLCamera.AcquisitionStart after StreamGrabber.Start
+- Prevented false negatives in IsGrabbing check
+- Improved reliability of image acquisition pipeline
+```
