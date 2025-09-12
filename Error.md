@@ -9,6 +9,12 @@
 相機模擬 | PylonCamEmu.dll | 改為 PylonCamEmu_v8_0_TL.dll
 資料處理 | 無明確模組 | 新增 PylonDataProcessing_v2.dll 等模組化元件
 
+  <ItemGroup>
+    <Reference Include="Basler.Pylon">
+   	  <HintPath>"C:\Program Files\Basler\pylon 6\Development\Assemblies\Basler.Pylon\x64\Basler.Pylon.dll"</HintPath>
+	  <Private>true</Private>
+    </Reference>
+
 
 <p>✅ 建議你在 <code>.csproj</code> 中加入：</p>
 <pre><code class="language-xml">&lt;ItemGroup&gt;
