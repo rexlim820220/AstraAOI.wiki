@@ -508,4 +508,208 @@ chore(third-party): add Basler runtime DLLs under solution-level ThirdParty with
 
 ---
 
-如果你要，我可以直接給你一份完整的 AstraAOI.csproj 片段，合併 Reference、Content 複製與 x64 平台設定，貼上就能建置。你要用「解決方案根 ThirdParty」還是「AstraAOI/ThirdParty」版本？告诉我你選哪個，我立刻生成對應檔案內容。
+非常清楚，和碩。你現在的架構已經具備乾淨的入口點與 GUI 注入流程，我們要在此基礎上擴充：
+
+1. ✅ 加入 Epson RC+ 的機器手臂控制模組（抽象化）
+2. ✅ 建立 AOI 流程的狀態機模組（可擴充、可測試）
+3. ✅ 在 `Startup.cs` 中注入相機與機器手臂模組，並傳入 GUI
+4. ✅ 保持架構的可擴充性（未來 DI、Logging、Mock 測試）
+
+---
+
+## 🧱 建議的目錄結構擴充
+
+```plaintext
+AstraAOI/
+├── Program.cs
+├── Startup.cs
+├── ErrorHandler.cs
+├── CameraControl/
+│   ├── ICameraController.cs
+│   └── BaslerAdapter.cs
+├── RobotControl/
+│   ├── IRobotController.cs
+│   └── EpsonRobotAdapter.cs
+├── StateMachine/
+│   ├── IAoiStateMachine.cs
+│   └── AoiStateMachine.cs
+├── UI/
+│   └── MainForm.cs
+```
+
+---
+
+## ✅ 1. RobotControl 抽象化（Epson RC+）
+
+```csharp
+// RobotControl/IRobotController.cs
+namespace AstraAOI.RobotControl
+{
+    public interface IRobotController
+    {
+        void Connect();
+        void MoveTo(string pointId);
+        void Reset();
+        bool IsConnected { get; }
+    }
+}
+```
+
+```csharp
+// RobotControl/EpsonRobotAdapter.cs
+using System;
+
+namespace AstraAOI.RobotControl
+{
+    public class EpsonRobotAdapter : IRobotController
+    {
+        public bool IsConnected { get; private set; }
+
+        public void Connect()
+        {
+            // 模擬 Epson RC+ 連線
+            IsConnected = true;
+        }
+
+        public void MoveTo(string pointId)
+        {
+            if (!IsConnected)
+                throw new InvalidOperationException("Robot not connected.");
+
+            Console.WriteLine($"[Robot] Moving to point: {pointId}");
+        }
+
+        public void Reset()
+        {
+            Console.WriteLine("[Robot] Resetting position.");
+        }
+    }
+}
+```
+
+---
+
+## ✅ 2. AOI 狀態機模組
+
+```csharp
+// StateMachine/IAoiStateMachine.cs
+namespace AstraAOI.StateMachine
+{
+    public interface IAoiStateMachine
+    {
+        void RunCycle();
+    }
+}
+```
+
+```csharp
+// StateMachine/AoiStateMachine.cs
+using AstraAOI.CameraControl;
+using AstraAOI.RobotControl;
+
+namespace AstraAOI.StateMachine
+{
+    public class AoiStateMachine : IAoiStateMachine
+    {
+        private readonly ICameraController _camera;
+        private readonly IRobotController _robot;
+
+        public AoiStateMachine(ICameraController camera, IRobotController robot)
+        {
+            _camera = camera;
+            _robot = robot;
+        }
+
+        public void RunCycle()
+        {
+            Console.WriteLine("[AOI] Initializing...");
+            _robot.MoveTo("CheckPoint");
+            Console.WriteLine("[AOI] Checking...");
+            _robot.MoveTo("CapturePoint");
+            var image = _camera.GrabOne();
+            Console.WriteLine($"[AOI] Captured image: {image.Width}x{image.Height}");
+            _robot.Reset();
+            Console.WriteLine("[AOI] Cycle complete.");
+        }
+    }
+}
+```
+
+---
+
+## ✅ 3. Startup.cs 擴充注入流程
+
+```csharp
+using System.Windows.Forms;
+using AstraAOI.CameraControl;
+using AstraAOI.RobotControl;
+using AstraAOI.StateMachine;
+using AstraAOI.UI;
+
+namespace AstraAOI
+{
+    public static class Startup
+    {
+        public static void Launch()
+        {
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
+
+            var camera = new BaslerAdapter();
+            var robot = new EpsonRobotAdapter();
+            var stateMachine = new AoiStateMachine(camera, robot);
+
+            camera.Open();
+            robot.Connect();
+
+            var mainForm = new MainForm(camera, robot, stateMachine);
+            Application.Run(mainForm);
+
+            camera.Close();
+        }
+    }
+}
+```
+
+---
+
+## ✅ 4. MainForm.cs 接收新模組（簡化版）
+
+```csharp
+public partial class MainForm : Form
+{
+    private readonly ICameraController _camera;
+    private readonly IRobotController _robot;
+    private readonly IAoiStateMachine _stateMachine;
+
+    public MainForm(ICameraController camera, IRobotController robot, IAoiStateMachine stateMachine)
+    {
+        _camera = camera;
+        _robot = robot;
+        _stateMachine = stateMachine;
+        InitializeComponent();
+    }
+
+    private void btnRunCycle_Click(object sender, EventArgs e)
+    {
+        _stateMachine.RunCycle();
+    }
+}
+```
+
+---
+
+## 📝 建議的 Git commit 訊息
+
+```plaintext
+feat(aoi): integrate robot control and AOI state machine into startup and UI
+
+- Added EpsonRobotAdapter for RC+ simulation
+- Created IAoiStateMachine and AoiStateMachine for AOI workflow
+- Extended Startup.cs to inject camera, robot, and state machine
+- Updated MainForm to trigger AOI cycle via UI
+```
+
+---
+
+如果你想，我可以幫你補一份 `AOIWorkflow.md`，記錄狀態機流程圖、點位命名規則、模組責任與測試策略。要不要來一份？
