@@ -62,35 +62,86 @@ if (result == null || !result.GrabSucceeded)
 ## ✅ 最終防禦性版本建議（`GrabOne()`）
 
 ```csharp
-public Bitmap GrabOne(int timeoutMs = 5000)
+using System;
+using Basler.Pylon;
+using System.Drawing;
+using System.Threading;
+using System.Drawing.Imaging;
+
+namespace AstraAOI.CameraControl
 {
-    if (_camera == null || !_camera.IsOpen)
-        throw new InvalidOperationException("Camera is not open.");
-
-    if (!_camera.StreamGrabber.IsGrabbing)
-        throw new Exception("StreamGrabber is not grabbing.");
-
-    IGrabResult? result = null;
-    for (int i = 0; i < 3 && result == null; i++)
+    public class BaslerAdapter : ICameraController
     {
-        result = _camera.StreamGrabber.RetrieveResult(timeoutMs, TimeoutHandling.ReturnNull);
-        if (result == null)
-            Thread.Sleep(100);
+        private Camera? _camera;
+
+        public bool IsOpen => _camera?.IsOpen ?? false;
+
+        public void Open()
+        {
+            Environment.SetEnvironmentVariable("PYLON_CAMEMU", "1", EnvironmentVariableTarget.Process);
+            var devices = CameraFinder.Enumerate();
+            if(devices.Count == 0)
+            {
+                throw new InvalidOperationException("No cameras found (including emulated).");
+            }
+
+            _camera = new Camera(devices[0]);
+            _camera.Open();
+            //_camera.Parameters[PLCameraInstance.MaxNumBuffer].SetValue(5);
+            //_camera.StreamGrabber.Start(1, GrabStrategy.OneByOne, GrabLoop.ProvidedByStreamGrabber);
+            _camera.Parameters[PLCamera.TriggerMode].SetValue("Off");
+            _camera.Parameters[PLCamera.AcquisitionMode].SetValue("Continuous");
+            _camera.StreamGrabber.Start(1, GrabStrategy.OneByOne, GrabLoop.ProvidedByStreamGrabber);
+            _camera.Parameters[PLCamera.AcquisitionStart].Execute();
+        }
+
+        public Bitmap GrabOne(int timeoutMs = 5000)
+        {
+            if (_camera == null || !_camera.IsOpen)
+                throw new InvalidOperationException("Camera is not open.");
+
+            if (!_camera.StreamGrabber.IsGrabbing)
+                throw new Exception("StreamGrabber is not grabbing.");
+
+            IGrabResult? result = null;
+            for (int i = 0; i < 3 && result == null; i++)
+            {
+                result = _camera.StreamGrabber.RetrieveResult(timeoutMs, TimeoutHandling.Return);
+                if (result == null)
+                    Thread.Sleep(100);
+            }
+
+            if (result == null || !result.GrabSucceeded)
+                throw new Exception("Grab failed or no image received.");
+
+            PixelDataConverter converter = new PixelDataConverter();
+            Bitmap bitmap = new Bitmap(result.Width, result.Height, PixelFormat.Format24bppRgb);
+            BitmapData bmpData = bitmap.LockBits(new Rectangle(0, 0, bitmap.Width, bitmap.Height),
+                                                  ImageLockMode.WriteOnly, bitmap.PixelFormat);
+
+            converter.OutputPixelFormat = PixelType.BGR8packed;
+            converter.Convert(bmpData.Scan0, bmpData.Stride * bitmap.Height, result);
+            bitmap.UnlockBits(bmpData);
+
+            return bitmap;
+        }
+
+        public void Close()
+        {
+            if (_camera != null && _camera.IsOpen)
+            {
+                _camera.StreamGrabber.Stop();
+                _camera.Close();
+            }
+        }
+
+        public void Dispose()
+        {
+            Close();
+            _camera?.Dispose();
+            _camera = null;
+        }
     }
-
-    if (result == null || !result.GrabSucceeded)
-        throw new Exception("Grab failed or no image received.");
-
-    PixelDataConverter converter = new PixelDataConverter();
-    Bitmap bitmap = new Bitmap(result.Width, result.Height, PixelFormat.Format24bppRgb);
-    BitmapData bmpData = bitmap.LockBits(new Rectangle(0, 0, bitmap.Width, bitmap.Height),
-                                          ImageLockMode.WriteOnly, bitmap.PixelFormat);
-
-    converter.OutputPixelFormat = PixelType.BGR8packed;
-    converter.Convert(bmpData.Scan0, bmpData.Stride * bitmap.Height, result);
-    bitmap.UnlockBits(bmpData);
-
-    return bitmap;
 }
 ```
 
