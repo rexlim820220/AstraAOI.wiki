@@ -10,6 +10,7 @@
 資料處理 | 無明確模組 | 新增 PylonDataProcessing_v2.dll 等模組化元件
 
 
+<img width="714" height="472" alt="{3DF1383C-9962-48CE-8431-E6B729D9C220}" src="https://github.com/user-attachments/assets/99712e70-b9cb-416d-998f-189d3d53445e" />
 
 
 <p>✅ 建議你在 <code>.csproj</code> 中加入：</p>
