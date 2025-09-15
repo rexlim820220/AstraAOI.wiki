@@ -126,4 +126,146 @@ feat(robot): integrated RobotClient with HTTP control and UI directional command
 
 ---
 
-如果你想，我可以幫你補一份 `RobotClient_APIContract.md`，記錄 RC+ 模擬端的 API 結構、錯誤碼與測試策略，讓你未來串接更穩定。要不要來一份？
+可是，你提供的修改根本是大改啊。你還記得嗎?我們專案原本的架構如下:
+
+```
+PS D:\astra_aoi\AstraAOI> tree /F
+列出磁碟區 新增磁碟區 的資料夾 PATH
+磁碟區序號為 9C13-CF64
+D:.
+│  AstraAOI.csproj
+│  AstraAOI.csproj.user
+│  ErrorHandler.cs
+│  MainForm.Designer.cs
+│  Program.cs
+│  Startup.cs
+│
+├─AutoProcessIntegration
+│      AutoProcessIntegration.csproj
+│      Class1.cs
+│
+├─bin
+│  └─Debug
+│      └─net5.0-windows
+│          ├─cs
+│          ├─de
+│          ├─es
+│          ├─fr
+│          ├─it
+│          ├─ja
+│          ├─ko
+│          ├─pl
+│          ├─pt-BR
+│          ├─ref
+│          ├─ru
+│          ├─runtimes
+│          │  ├─unix
+│          │  │  └─lib
+│          │  │      └─netcoreapp3.1
+│          │  └─win
+│          │      └─lib
+│          │          └─netcoreapp3.1
+│          ├─tr
+│          ├─zh-Hans
+│          └─zh-Hant
+├─CameraControl
+│      BaslerAdapter.cs
+│      ICameraController.cs
+│
+├─Classification
+│      Class1.cs
+│      Classification.csproj
+│
+├─DefectDetection
+│      Class1.cs
+│      DefectDetection.csproj
+│
+├─ImageProcessing
+│      Class1.cs
+│      ImageProcessing.csproj
+│
+├─Logging
+│      Class1.cs
+│      Logging.csproj
+│
+├─obj
+│  │  AstraAOI.csproj.nuget.dgspec.json
+│  │  AstraAOI.csproj.nuget.g.props
+│  │  AstraAOI.csproj.nuget.g.targets
+│  │  project.assets.json
+│  │  project.nuget.cache
+│  │
+│  └─Debug
+│      └─net5.0-windows
+│          │  .NETCoreApp,Version=v5.0.AssemblyAttributes.cs
+│          │  apphost.exe
+│          │  AstraAOI.assets.cache
+│          │  AstraAOI.csproj.FileListAbsolute.txt
+│          │
+│          └─ref
+├─Resources
+│      Class1.cs
+│      Resources.csproj
+│
+├─RobotControl
+│      EpsonRobotAdapter.cs
+│      IRobotController.cs
+│
+├─StateMachine
+│      AoiStateMachine.cs
+│      IAoiStateMachine.cs
+│
+├─Tests
+│      BaslerAdapterTests.cs
+│      Tests.csproj
+│      UnitTest1.cs
+│
+└─UI
+        MainForm.cs
+```
+
+至於`Startup.cs`，原先的設計為:
+
+```
+using System;
+using System.Windows.Forms;
+using AstraAOI.CameraControl;
+using AstraAOI.RobotControl;
+using AstraAOI.StateMachine;
+using AstraAOI.UI;
+
+namespace AstraAOI
+{
+    public static class Startup
+    {
+        public static void Launch()
+        {
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
+
+            var camera = new BaslerAdapter();
+            var robot = new EpsonRobotAdapter();
+            var stateMachine = new AoiStateMachine(camera, robot);
+
+            try
+            {
+                camera.Open();
+            }
+            catch(Exception ex)
+            {
+                ErrorHandler.Show("Camera open failed", ex.ToString());
+                return;
+            }
+
+            robot.Connect();
+
+            var mainForm = new MainForm(robot, camera, stateMachine);
+            Application.Run(mainForm);
+
+            camera.Close();
+        }
+    }
+}
+```
+
+如果你的修改是必要的，說明你的考量。否則盡量以現有的專案進行擴充。
