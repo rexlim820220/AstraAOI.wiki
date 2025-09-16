@@ -13,5 +13,24 @@
 
 
 祝好，
-[您的姓名]
-[您的聯繫方式，例如電話或電子郵件]
+
+
+Safe and comfortable
+
+Taiwan loves traveling
+
+Hou Yiting
+
+(Xiaoting)
+
+Sightseeing travel itinerary planning international airport, private car transfer
+
+★Reservation hotline
+
+0918026150
+
+E-mail:star5931@yahoo.com.tw
+
+Provide Mercedes-Benz, WISH SUV, high-quality services
+
+LINE
