@@ -50,5 +50,8 @@ flowchart TD
 <p>我想請教主管的意見：這樣的清單是否符合我們目前的設計思維？有沒有哪一項是我們在桃園場觀察時特別需要留意的？另外，像 Basler 相機的模擬影像或 IO 控制，是否也會在現場實際用到？</p>
 </blockquote>
 <hr>
-<p>如果你想，我可以幫你把這份清單轉成簡報頁（例如 PPT 的 slide outline），或是整理成 markdown 文件放進 <code>Resources/OperationChecklist.md</code>。要不要來一份？</p>
+<p>恩....你這個不怎麼像流程圖, 常規上流程圖會有起點/終點, 以及步驟之間的邏輯判斷，像是這樣</p>
+<img width="1258" height="675" alt="image" src="https://github.com/user-attachments/assets/0cf4d589-1ec4-4347-b783-21d65a149fb7" />
+<p>實心黑點代表起點, 也就是start。實心黑點外頭有一個圈圈的代表終點, 也就是stop</p>
+<p>最基本的流程圖是由起點、終點、步驟(軟硬體的行為, 長方形)和條件(邏輯判斷, 菱形)所組成</p>
 </body></html>
