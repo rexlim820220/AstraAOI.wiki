@@ -9,4 +9,6 @@ Joe您好，
 請您幫忙轉發給大家，歡迎有興趣的同事來我座位領取，數量有限，先到先享喔！
 
 謝謝您！
+![S__265052164](https://github.com/user-attachments/assets/ef21a4cd-ef8c-4f9c-8def-4a0209d37120)
+
 
