@@ -1,111 +1,28 @@
-當然可以！以下是你原本的 `WorkflowManager.cs` 重構後的版本，改名為 `StateMachine.cs`，並導入 `enum` 狀態定義與 `switch...case` 控制流程，讓整體邏輯更清晰、更符合有限狀態機的設計。
+為甚麼我得到的結果都是像下面的亂碼啊?
 
----
-
-### 📄 `StateMachine.cs`
-
-```csharp
-using System;
-
-namespace TestCsharpMotion
-{
-    public enum MotionState
-    {
-        WaitForObjectAtA,
-        PickFromA,
-        MoveToB,
-        TakePhotoAtB,
-        MoveToC,
-        PlaceAtC,
-        AlertAndWaitClear
-    }
-
-    public class StateMachine
-    {
-        private MotionState currentState = MotionState.WaitForObjectAtA;
-
-        private SensorManager sensorA = new SensorManager("A");
-        private SensorManager sensorC = new SensorManager("C");
-        private ArmController arm = new ArmController();
-        private CameraModule camera = new CameraModule();
-
-        public void Run()
-        {
-            while (true)
-            {
-                switch (currentState)
-                {
-                    case MotionState.WaitForObjectAtA:
-                        if (sensorA.HasObject())
-                        {
-                            currentState = MotionState.PickFromA;
-                        }
-                        else
-                        {
-                            Console.WriteLine("位置A無物品，等待中...");
-                            System.Threading.Thread.Sleep(1000);
-                        }
-                        break;
-
-                    case MotionState.PickFromA:
-                        arm.Pick();
-                        currentState = MotionState.MoveToB;
-                        break;
-
-                    case MotionState.MoveToB:
-                        arm.MoveTo("B");
-                        currentState = MotionState.TakePhotoAtB;
-                        break;
-
-                    case MotionState.TakePhotoAtB:
-                        camera.TakePhoto();
-                        currentState = MotionState.MoveToC;
-                        break;
-
-                    case MotionState.MoveToC:
-                        arm.MoveTo("C");
-                        currentState = MotionState.PlaceAtC;
-                        break;
-
-                    case MotionState.PlaceAtC:
-                        arm.Place();
-                        sensorC.SetObject(); // 模擬物品已放置
-                        currentState = MotionState.AlertAndWaitClear;
-                        break;
-
-                    case MotionState.AlertAndWaitClear:
-                        if (sensorC.HasObject())
-                        {
-                            Console.WriteLine("位置C有物品，觸發警報！");
-                            Console.Beep();
-                            Console.WriteLine("請人員取走物品...");
-                            System.Threading.Thread.Sleep(3000); // 模擬等待
-                            sensorC.Clear();
-                        }
-                        currentState = MotionState.WaitForObjectAtA;
-                        break;
-                }
-            }
-        }
-    }
-}
 ```
 
----
-
-### 📝 Git Commit Message 建議
-
-```bash
-git add .
-git commit -m "Refactor WorkflowManager to StateMachine with FSM structure using switch-case"
+PS D:\TY_AXM25_DOE> cd .\SharedLibraries\
+PS D:\TY_AXM25_DOE\SharedLibraries> findstr /s /i /n "Basler" *.*
+mtd-share-lib-mtdalignment\bin\Debug\Basler.Pylon.dll:22977:臒煓苪繼,d|?h~腫?H\?>??????????4?0k倏
+
+ !":?????????FINDSTR: 寫入錯誤
+PS D:\TY_AXM25_DOE\SharedLibraries> findstr /s /i /n "pylon" *.*
+mtd-share-lib-mtdalignment\App.config:17:        <assemblyIdentity name="PylonC.NET" publicKeyToken="a77e8471c5919d5a" culture="neutral"/>
+mtd-share-lib-mtdalignment\bin\Debug\Basler.Pylon.dll:22977:臒煓苪繼,d|?h~腫?H\?>??????????4?0k倏
+
+ !":?????????FINDSTR: 寫入錯誤
+PS D:\TY_AXM25_DOE\SharedLibraries> findstr /s /i /n "Pylon" *.*
+mtd-share-lib-mtdalignment\App.config:17:        <assemblyIdentity name="PylonC.NET" publicKeyToken="a77e8471c5919d5a" culture="neutral"/>
+mtd-share-lib-mtdalignment\bin\Debug\Basler.Pylon.dll:22977:臒煓苪繼,d|?h~腫?H\?>??????????4?0k倏
+
+ !":?????????FINDSTR: 寫入錯誤
+PS D:\TY_AXM25_DOE\SharedLibraries> findstr /s /i /n "Basler.Pylon" *.*
+mtd-share-lib-mtdalignment\bin\Debug\Basler.Pylon.dll:22978:檄("?D?P? "?x?卞檢 d:\jenkinscore\workspace\pylon-release_release_6.2.0@2\packages\genicamforpylon.3.1.0.5246\lib\native\library\cpp\include\base\gcutilities.hINTEGRAL_CAST failed"?d?? CameraFinderEnumeration by serial number '%hs' returned %u results. Using first result.ConfigurationRequired device info object not available.PylonNET.InfoFINDSTR: 寫入錯誤
+PS D:\TY_AXM25_DOE\SharedLibraries> findstr /s /i /n "System.Net.Http" *.*
+AdvMotProject\AdvMotProject.csproj:47:    <Reference Include="System.Net.Http" />
+AdvMotProject\obj\Debug\AdvMotProject.csprojResolveAssemblyReference.cache:6:hC:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\System.Net.Http.dll
+iC:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\Microsoft.CSharp.dll
+aC:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\mscorlib.dlldC:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\System.Core.dllcC:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\System.Xml.dll
+AdvMotProject\obj\Debug\DesignTimeResolveAssemblyReferencesInput.cache:7:?D:\TY_AXM25_DOE\SharedLibraries\AdvMotProject\lib\AdvMotAPI.dlliC:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\Microsoft.CSharp.dllC:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\mscorlib.dlldC:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\System.Core.dllvC:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\System.Data.DataSetExtensions.dlldC:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\System.Data.dll_C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\System.dll hC:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\System.Net.Http.dll!cC:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\System.Xml.dll"hC:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\System.Xml.Linq.dll?System.Collections.Generic.List`1[[System.Collections.Generic.KeyValuePair`2[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Collections.Generic.List`1[[System.Collections.Generic.KeyValuePair`2[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], mscorlib, Version=4.0.0.0, Culture=neutral, PFINDSTR: 寫入錯誤
 ```
-
-或中文版本：
-
-```bash
-git commit -m "重構 WorkflowManager 為 StateMachine，導入 switch-case 的有限狀態機架構"
-```
-
----
-
-這樣你就有一個清晰、可維護的流程控制核心了！如果你想加上 log、狀態列印、或模擬異常狀況，我可以幫你擴充狀態機。要不要我幫你加個 `Logger.cs` 來記錄每次狀態轉換？
