@@ -1,23 +1,85 @@
-</Project>
-PS D:\TestCsharpMotion> dotnet clean
-Microsoft (R) Build Engine for .NET 16.11.2+f32259642 版
-Copyright (C) Microsoft Corporation. 著作權所有，並保留一切權利。
+以下是我在執行`dotnet build`遇到的錯誤:
 
-已經開始建置於 2025/9/23 下午 05:34:49。
-     1>節點 1 (Clean 目標) 上的專案 "D:\TestCsharpMotion\TestCsharpMotion.sln"。
-     1>ValidateSolutionConfiguration:
-         建置方案組態 "Debug|Any CPU"。
-     1>專案 "D:\TestCsharpMotion\TestCsharpMotion.sln" (1) 正在節點 1 (Clean 目標) 上建置 "D:\TestCsharpMotion\TestCsharpMotion.csproj" (2)。
-     2>C:\Program Files\dotnet\sdk\5.0.408\Sdks\Microsoft.NET.Sdk\targets\Microsoft.NET.Sdk.DefaultItems.Shared.targets(190,5): error NETSDK1022: 包含 'Compile' 個重複的項目。根據預設，.NET SDK 會包含來自您專案目錄的 'Compile' 個項目。您可以從專案檔移除這些項目，或若想要在專案檔中明確地納入這些項目，也可以將 'EnableDefaultCompileItems' 屬性設定為 'false'。如需詳細資訊，請參閱 https://aka.ms/sdkimplicititems。重複的項目為: 'SharedLibraries\Camera\AutoInitialCCD.cs'; 'SharedLibraries\Camera\PylonCamera_V62.cs' [D:\TestCsharpMotion\TestCsharpMotion.csproj]
-     2>專案 "D:\TestCsharpMotion\TestCsharpMotion.csproj" (Clean 目標) 建置完成 -- 失敗。
-     1>專案 "D:\TestCsharpMotion\TestCsharpMotion.sln" (Clean 目標) 建置完成 -- 失敗。
+```
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(6,7): error CS0246: 找不到類型或命名空間名稱 'AMS' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(7,22): error CS0234: 命名空間 'System.Windows' 中沒有類型或命名空間名稱 'Forms' (是否遺漏了組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(5,22): error CS0234: 命名空間 'System.Windows' 中沒有類型或命名空間名稱 'Forms' (是否遺漏了組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(7,7): error CS0246: 找不到類型或命名空間名稱 'NationalInstruments' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(9,7): error CS0246: 找不到類型或命名空間名稱 'MtdLibrary' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(13,7): error CS0246: 找不到類型或命名空間名稱 'NationalInstruments' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(17,34): error CS0246: 找不到類型或命名空間名稱 'CameraBase' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(17,91): error CS0246: 找不到類型或命名空間名稱 'Control' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(17,42): error CS0246: 找不到類型或命名空間名稱 'NIViewer' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(189,111): error CS0246: 找不到類型或命名空間名稱 'Control' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(189,48): error CS0234: 命名空間 'MtdCV' 中沒有類型或命名空間名稱 'CCD_Light_Module' (是否遺漏了組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(131,124): error CS0246: 找不到類型或命名空間名稱 'MtdLibrary' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(131,42): error CS0246: 找不到類型或命名空間名稱 'LightController' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(62,97): error CS0246: 找不到類型或命名空間名稱 'Control' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(62,48): error CS0234: 命名空間 'MtdCV' 中沒有類型或命名空間名稱 'CameraBase' (是否遺漏了組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(130,42): error CS0246: 找不到類型或命名空間名稱 'LightController' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(13,42): error CS0246: 找不到類型或命名空間名稱 'CameraBase' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(279,96): error CS0246: 找不到類型或命名空間名稱 'Ini' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(279,29): error CS0246: 找不到類型或命名空間名稱 'LightController' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(232,52): error CS0246: 找不到類型或命名空間名稱 'Mode' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(299,55): error CS0246: 找不到類型或命名空間名稱 'LightController' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(299,84): error CS0246: 找不到類型或命名空間名稱 'Ini' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(299,171): error CS0234: 命名空間 'MtdCV' 中沒有類型或命名空間名稱 'LightIntensityUI' (是否遺漏了組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(219,30): error CS0115: 'PylonCamera_V62.GrabThreadStart()': 未找到任何合適的方法可覆寫 [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(226,30): error CS0115: 'PylonCamera_V62.GrabThreadStop()': 未找到任何合適的方法可覆寫 [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(251,32): error CS0115: 'PylonCamera_V62.GetExposureTime()': 未找到任何合適的方法可覆寫 [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(256,30): error CS0115: 'PylonCamera_V62.ExposureTimeSet(double)': 未找到任何合適的方法可覆寫 [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(317,30): error CS0115: 'PylonCamera_V62.Snap()': 未找到任何合適的方法可覆寫 [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(386,30): error CS0115: 'PylonCamera_V62.Snap(string)': 未找到任何合適的方法可覆寫 [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(392,30): error CS0115: 'PylonCamera_V62.SnapTrigger()': 未找到任何合適的方法可覆寫 [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(401,30): error CS0115: 'PylonCamera_V62.ConfirmReceivingPicture()': 未找到任何合適的方法可覆寫 [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(188,48): error CS0234: 命名空間 'MtdCV' 中沒有類型或命名空間名稱 'CCD_Light_Module' (是否遺漏了組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(423,30): error CS0115: 'PylonCamera_V62.ShutDown()': 未找到任何合適的方法可覆寫 [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(436,30): error CS0115: 'PylonCamera_V62.Relink()': 未找到任何合適的方法可覆寫 [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(19,17): error CS0246: 找不到類型或命名空間名稱 'MessageLog' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(36,32): error CS0246: 找不到類型或命名空間名稱 'NIViewer' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(15,42): error CS0246: 找不到類型或命名空間名稱 'NIViewer' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
 
 建置失敗。
 
-       "D:\TestCsharpMotion\TestCsharpMotion.sln" (Clean 目標) (1) ->
-       "D:\TestCsharpMotion\TestCsharpMotion.csproj" (Clean 目標) (2) ->
-       (CheckForDuplicateItems 目標) ->
-         C:\Program Files\dotnet\sdk\5.0.408\Sdks\Microsoft.NET.Sdk\targets\Microsoft.NET.Sdk.DefaultItems.Shared.targets(190,5): error NETSDK1022: 包含 'Compile' 個重複的項目。根據預設，.NET SDK 會包含來自您專案目錄的 'Compile' 個項目。您可以從專案檔移除這些項目，或若想要在專案檔中明確地納入這些項目，也可以將 'EnableDefaultCompileItems' 屬性設定為 'false'。如需詳細資訊，請參閱 https://aka.ms/sdkimplicititems。重複的項目為: 'SharedLibraries\Camera\AutoInitialCCD.cs'; 'SharedLibraries\Camera\PylonCamera_V62.cs' [D:\TestCsharpMotion\TestCsharpMotion.csproj]
-
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(6,7): error CS0246: 找不到類型或命名空間名稱 'AMS' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(7,22): error CS0234: 命名空間 'System.Windows' 中沒有類型或命名空間名稱 'Forms' (是否遺漏了組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(5,22): error CS0234: 命名空間 'System.Windows' 中沒有類型或命名空間名稱 'Forms' (是否遺漏了組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(7,7): error CS0246: 找不到類型或命名空間名稱 'NationalInstruments' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(9,7): error CS0246: 找不到類型或命名空間名稱 'MtdLibrary' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(13,7): error CS0246: 找不到類型或命名空間名稱 'NationalInstruments' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(17,34): error CS0246: 找不到類型或命名空間名稱 'CameraBase' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(17,91): error CS0246: 找不到類型或命名空間名稱 'Control' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(17,42): error CS0246: 找不到類型或命名空間名稱 'NIViewer' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(189,111): error CS0246: 找不到類型或命名空間名稱 'Control' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(189,48): error CS0234: 命名空間 'MtdCV' 中沒有類型或命名空間名稱 'CCD_Light_Module' (是否遺漏了組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(131,124): error CS0246: 找不到類型或命名空間名稱 'MtdLibrary' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(131,42): error CS0246: 找不到類型或命名空間名稱 'LightController' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(62,97): error CS0246: 找不到類型或命名空間名稱 'Control' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(62,48): error CS0234: 命名空間 'MtdCV' 中沒有類型或命名空間名稱 'CameraBase' (是否遺漏了組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(130,42): error CS0246: 找不到類型或命名空間名稱 'LightController' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(13,42): error CS0246: 找不到類型或命名空間名稱 'CameraBase' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(279,96): error CS0246: 找不到類型或命名空間名稱 'Ini' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(279,29): error CS0246: 找不到類型或命名空間名稱 'LightController' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(232,52): error CS0246: 找不到類型或命名空間名稱 'Mode' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(299,55): error CS0246: 找不到類型或命名空間名稱 'LightController' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(299,84): error CS0246: 找不到類型或命名空間名稱 'Ini' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(299,171): error CS0234: 命名空間 'MtdCV' 中沒有類型或命名空間名稱 'LightIntensityUI' (是否遺漏了組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(219,30): error CS0115: 'PylonCamera_V62.GrabThreadStart()': 未找到任何合適的方法可覆寫 [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(226,30): error CS0115: 'PylonCamera_V62.GrabThreadStop()': 未找到任何合適的方法可覆寫 [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(251,32): error CS0115: 'PylonCamera_V62.GetExposureTime()': 未找到任何合適的方法可覆寫 [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(256,30): error CS0115: 'PylonCamera_V62.ExposureTimeSet(double)': 未找到任何合適的方法可覆寫 [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(317,30): error CS0115: 'PylonCamera_V62.Snap()': 未找到任何合適的方法可覆寫 [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(386,30): error CS0115: 'PylonCamera_V62.Snap(string)': 未找到任何合適的方法可覆寫 [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(392,30): error CS0115: 'PylonCamera_V62.SnapTrigger()': 未找到任何合適的方法可覆寫 [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(401,30): error CS0115: 'PylonCamera_V62.ConfirmReceivingPicture()': 未找到任何合適的方法可覆寫 [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(188,48): error CS0234: 命名空間 'MtdCV' 中沒有類型或命名空間名稱 'CCD_Light_Module' (是否遺漏了組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(423,30): error CS0115: 'PylonCamera_V62.ShutDown()': 未找到任何合適的方法可覆寫 [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(436,30): error CS0115: 'PylonCamera_V62.Relink()': 未找到任何合適的方法可覆寫 [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(19,17): error CS0246: 找不到類型或命名空間名稱 'MessageLog' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\PylonCamera_V62.cs(36,32): error CS0246: 找不到類型或命名空間名稱 'NIViewer' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
+D:\TestCsharpMotion\SharedLibraries\Camera\AutoInitialCCD.cs(15,42): error CS0246: 找不到類型或命名空間名稱 'NIViewer' (是否遺漏了 using 指示詞或組件參考?) [D:\TestCsharpMotion\TestCsharpMotion.csproj]
     0 個警告
-    1 個錯誤
+    37 個錯誤
+```
+
+這樣看起來，應該是有某整一下那些模組需要引入，並且從它們的名字推測其功能是在做什麼。們的名字推測其功能是在做什麼。
