@@ -1,21 +1,25 @@
-當然！以下是一則簡訊範本，您可以用來告訴您的哥有關今天的進度和明天的目標：
+```
+經過時間 00:00:00.89
+PS D:\TestCsharpMotion> git status
+On branch main
+Your branch is up to date with 'origin/main'.
 
----
+Changes not staged for commit:
+  (use "git add/rm <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   TestCsharpMotion.sln
+        deleted:    TestCsharpMotion/TestCsharpMotion.csproj
 
-**簡訊內容：**
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .vs/
+        SharedLibraries/
+        TestCsharpMotion.csproj
+        TestCsharpMotion/bin/
+        TestCsharpMotion/obj/
+        obj/
 
-嗨哥，今天的進度更新：
-
-1. 我已經成功執行了手臂的模擬任務，進行了物品的夾取、拍照、移動和放置，並且在位置 C 放下物品後觸發警報提醒人員取走物品。
-2. 目前是透過 Console.Write 的方式將訊息輸出，雖然還沒有 UI，但已經能確認每個動作流程順利執行。
-
-明天的目標是：
-
-1. 引入更多 SharedLibraries 裡的 functions，以優化控制和相機操作，讓整個流程更加完善。
-2. 測試更多功能和錯誤處理，準備未來的 UI 顯示部分。
-
-感謝你的支持，我會繼續努力進行下一步！
-
----
-
-這樣的簡訊能讓哥了解您的進度，同時也能清楚表達出明天的工作重點。希望對您有所幫助！
+no changes added to commit (use "git add" and/or "git commit -a")
+PS D:\TestCsharpMotion> git add TestCsharpMotion.sln TestCsharpMotion/TestCsharpMotion.csproj  SharedLibraries/ TestCsharpMotion.csproj
+PS D:\TestCsharpMotion> git
+```
