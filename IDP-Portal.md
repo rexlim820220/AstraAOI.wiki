@@ -1,20 +1,4 @@
-以下是`PylonCamera_V62.cs`的內容:
-
-```
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Windows.Forms;
-using System.Threading;
-using NationalInstruments.Vision.WindowsForms;
-using System.Runtime.InteropServices;
-using MtdLibrary;
-using Basler.Pylon;
-using System.Drawing;
-using System.Drawing.Imaging;
-using NationalInstruments.Vision;
-
+以下是`PylonCamera_V62.cs`的內容:```
 namespace MtdCV
 {
     public class PylonCamera_V62:CameraBase
