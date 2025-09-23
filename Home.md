@@ -54,4 +54,5 @@ flowchart TD
 <img width="1258" height="675" alt="image" src="https://github.com/user-attachments/assets/0cf4d589-1ec4-4347-b783-21d65a149fb7" />
 <p>實心黑點代表起點, 也就是start。實心黑點外頭有一個圈圈的代表終點, 也就是stop</p>
 <p>最基本的流程圖是由起點、終點、步驟(軟硬體的行為, 長方形)和條件(邏輯判斷, 菱形)所組成</p>
+<p>因為目前你手上沒有實際專案, 你先試著用Library寫一個, 硬體清單和需求如下 ==硬體清單== 手臂 *1, 手臂上有汽缸(夾爪),  有一隻相機架在位置B旁邊負責拍照,  位置A有一個...</p>
 </body></html>
