@@ -1,3 +1,13 @@
-https://www.expo2025.or.jp/en/wallpaper-present/
-
-https://survey-au.yoursurveynow.com/survey/selfserve/53b/2503242?list=0
+因為目前你手上沒有實際專案, 你先試著用Library寫一個, 硬體清單和需求如下
+==硬體清單==
+手臂 *1, 手臂上有汽缸(夾爪), 
+有一隻相機架在位置B旁邊負責拍照, 
+位置A有一個Sensor感應有沒有物品,
+位置C有一個Sensor感應有沒有物品
+ ==需求==
+手臂需要將放在位置A的物品夾起來, 移動到位置B,  相機拍照後, 再移動到位置C, 把物品放下
+接著報警請人員拿走位置C上的物品, 
+重複上述動作
+ 
+由於今天一堆人在桃園, 你有碰到問題的話, 可以先問Toby (林成恩),
+ 
