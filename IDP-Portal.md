@@ -1,72 +1,63 @@
-因為操控Basler Pylon的部分已經有其他人寫好了，所以我們應該是不需要「重複發明輪子」。
-所有的常用函式庫都會被放在一個叫做`SharedLibrires`的目錄資料夾內。
+<html><head></head><body><p>你現在的專案架構已經很清楚，若你想透過 <code>git diff</code> 來檢查或提交修改的程式碼，這裡是完整的操作流程與建議：</p>
+<hr>
+<h2>✅ 如何使用 <code>git diff</code> 加入修改的程式</h2>
+<h3>🧩 前提條件</h3>
+<ul>
+<li>你已經在 <code>TestCsharpMotion</code> 資料夾下執行 <code>git init</code> 並建立了 Git 專案</li>
+<li>所有原始檔案已經被加入並 commit 過一次（即有乾淨的 base）</li>
+</ul>
+<hr>
+<h3>🪛 修改流程步驟</h3>
+<ol>
+<li><p><strong>修改你的程式碼</strong></p>
+<ul>
+<li>例如你在 <code>ArmController.cs</code> 加入了對 RC+ 或 Pylon 的模擬邏輯</li>
+<li>或你在 <code>StateMachine.cs</code> 加入了新的狀態或流程</li>
+</ul></li>
+<li><p><strong>執行 <code>git diff</code> 查看變更</strong></p>
+<pre><code class="language-bash">git diff
+</code></pre>
+<p>這會顯示所有尚未加入 staging 的修改內容，格式如下：</p>
+<pre><code class="language-diff">diff --git a/TestCsharpMotion/ArmController.cs b/TestCsharpMotion/ArmController.cs
+index 1234567..89abcde 100644
+--- a/TestCsharpMotion/ArmController.cs
++++ b/TestCsharpMotion/ArmController.cs
+@@ -10,6 +10,10 @@ public class ArmController
+     public void Pick() =&gt; Console.WriteLine("夾爪夾取物品");
+     public void MoveTo(string position) =&gt; Console.WriteLine($"手臂移動到位置 {position}");
+     public void Place() =&gt; Console.WriteLine("夾爪放下物品");
++
++    public void SimulateRCPlusCommand(string cmd)
++    {
++        Console.WriteLine($"[RC+] 模擬執行命令: {cmd}");
++    }
+</code></pre></li>
+<li><p><strong>加入修改到 staging 區</strong></p>
+<pre><code class="language-bash">git add TestCsharpMotion/ArmController.cs
+</code></pre></li>
+<li><p><strong>提交修改</strong></p>
+<pre><code class="language-bash">git commit -m "Add RC+ simulation method to ArmController"
+</code></pre></li>
+</ol>
+<hr>
+<h2>🧠 建議 commit message 模板</h2>
 
-```
-PS D:\TestCsharpMotion> tree /F
-列出磁碟區 新增磁碟區 的資料夾 PATH
-磁碟區序號為 9C13-CF64
-D:.
-│  README.md
-│  TestCsharpMotion.sln
-│
-├─bin
-│  └─Debug
-│      └─net5.0
-│          └─ref
-├─obj
-│  └─Debug
-│      └─net5.0
-│          │  .NETCoreApp,Version=v5.0.AssemblyAttributes.cs
-│          │  TestCsharpMotion.AssemblyInfo.cs
-│          │  TestCsharpMotion.AssemblyInfoInputs.cache
-│          │  TestCsharpMotion.GeneratedMSBuildEditorConfig.editorconfig
-│          │
-│          └─ref
-└─TestCsharpMotion
-    │  ArmController.cs
-    │  Program.cs
-    │  SensorManager.cs
-    │  StateMachine.cs
-    │  TestCsharpMotion.csproj
-    │
-    ├─bin
-    │  └─Debug
-    │      └─net5.0
-    │          │  TestCsharpMotion.deps.json
-    │          │  TestCsharpMotion.dll
-    │          │  TestCsharpMotion.exe
-    │          │  TestCsharpMotion.pdb
-    │          │  TestCsharpMotion.runtimeconfig.dev.json
-    │          │  TestCsharpMotion.runtimeconfig.json
-    │          │
-    │          └─ref
-    │                  TestCsharpMotion.dll
-    │
-    └─obj
-        │  project.assets.json
-        │  project.nuget.cache
-        │  TestCsharpMotion.csproj.nuget.dgspec.json
-        │  TestCsharpMotion.csproj.nuget.g.props
-        │  TestCsharpMotion.csproj.nuget.g.targets
-        │
-        └─Debug
-            └─net5.0
-                │  apphost.exe
-                │  TestCsharpMotion.AssemblyInfoInputs.cache
-                │  TestCsharpMotion.assets.cache
-                │  TestCsharpMotion.csproj.AssemblyReference.cache
-                │  TestCsharpMotion.csproj.CoreCompileInputs.cache
-                │  TestCsharpMotion.csproj.FileListAbsolute.txt
-                │  TestCsharpMotion.dll
-                │  TestCsharpMotion.GeneratedMSBuildEditorConfig.editorconfig
-                │  TestCsharpMotion.genruntimeconfig.cache
-                │  TestCsharpMotion.pdb
-                │
-                └─ref
-                        TestCsharpMotion.dll
+修改內容 | 建議 commit message
+-- | --
+加入 RC+ 模擬方法 | Add RC+ simulation method to ArmController
+整合 Pylon 相機模組 | Integrate PylonCamera_V62 from SharedLibraries into CameraModule
+重構流程為狀態機 | Refactor workflow logic into StateMachine with FSM structure
+引入 SharedLibraries | Reference shared camera and IO libraries from SharedLibraries folder
 
-PS D:\TestCsharpMotion>
-```
-請你跟我搜尋到的內容，回答以下的問題:
-1. 那些.cs檔對我們有幫助?我要怎麼呼叫並引用它們到我的專案裡?
-2. 這樣的檔案架構是「完美無瑕」的嗎?我如果要引用這些現成的函示庫，是否需要自己重構，或是直接無腦引用他?
+
+<hr>
+<h2>🛠 小提醒</h2>
+<ul>
+<li>如果你要引用 <code>SharedLibraries</code> 裡的 <code>.cs</code> 檔案，請確認：
+<ul>
+<li><code>TestCsharpMotion.csproj</code> 中有包含這些檔案或資料夾</li>
+<li>或你將 <code>SharedLibraries</code> 加入為另一個專案並在 <code>.sln</code> 中引用</li>
+</ul></li>
+</ul>
+<hr>
+</body></html>
