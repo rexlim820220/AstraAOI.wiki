@@ -1,282 +1,85 @@
 git commit -m "Fix config.ini encoding and path to resolve missing section error"
 
-我在修正專案後，想要把修改給commit上去，但是看到以下落落長的unstaged commit:
+絕對可以！你現在看到的那些檔案（`.exe`, `.dll`, `.pdb`, `.log`, `obj/`, `bin/` 等）都是編譯產物或執行時生成的檔案，**不應該加入版本控制**。以下是一份適用於 C#/.NET 專案的 `.gitignore`，可以幫你乾淨地忽略這些內容：
 
-```
-  (use "git add <file>..." to include in what will be committed)
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/AMS.Profile.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/AXM_AssemMachine.exe
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/AXM_AssemMachine.exe.config
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/AXM_AssemMachine.pdb
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/AdvMotAPI.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/AdvMotProject.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/AdvMotProject.pdb
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/Automation.BDaq.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/Basler.Pylon.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/Communication.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/IoControl.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/IoControl.dll.config
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/IoControl.pdb
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/IronBarCode.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/Keyence.AutoID.SDK.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MQTTnet.Extensions.ManagedClient.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MQTTnet.Extensions.ManagedClient.xml
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MQTTnet.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MQTTnet.xml
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MathNet.Numerics.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MathNet.Numerics.xml
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MtdCV.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MtdCV.dll.config
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MtdCV.pdb
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MtdComponent.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MtdComponent.pdb
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MtdElectricCylinder.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MtdElectricCylinder.pdb
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MtdElectricGripper.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MtdElectricGripper.pdb
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MtdFramework.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MtdFramework.dll.config
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MtdFramework.pdb
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MtdLibrary.Data.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MtdLibrary.Data.pdb
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MtdLibrary.DisplayControl.Base.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MtdLibrary.DisplayControl.Base.pdb
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MtdLibrary.MqttComm.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MtdLibrary.MqttComm.pdb
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MtdLibrary.Tool.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MtdLibrary.Tool.pdb
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MtdLibrary.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MtdLibrary.dll.config
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MtdLibrary.pdb
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MtdMotorControl.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MtdMotorControl.pdb
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MtdStateMachine.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MtdStateMachine.dll.config
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MtdVisionAlignment.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MtdVisionAlignment.dll.config
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MtdVisionAlignment.pdb
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/MvCameraControl.Net.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/NationalInstruments.Common.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/NationalInstruments.Vision.Common.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/NationalInstruments.Vision.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/Newtonsoft.Json.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/Newtonsoft.Json.xml
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/PylonC.NET.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/PylonC.NETSupportLibrary.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/RawData/BigDataTestLog/2025-09-24_17-25-28-29.log
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/RawData/BigDataTestLog/2025-09-24_17-26-21-50.log
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/RawData/TestLog/2025-09-24_17-25-28-29.log
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/RawData/TestLog/2025-09-24_17-26-21-50.log
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/RobotMath.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/RobotMath.pdb
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/RobotUiLibrary.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/RobotUiLibrary.pdb
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/Spire.Barcode.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/VncClientControlCommon.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/VncClientControlCommonLib.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/dll/
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/en-US/
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/libzbar-cil.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/zh-TW/
-        AXM_AssemMachine0923_1/AXM_AssemMachine/bin/Debug/zxing.dll
-        AXM_AssemMachine0923_1/AXM_AssemMachine/obj/Debug/AXM_AssemMachine.AlignManagerUserControl.resources
-        AXM_AssemMachine0923_1/AXM_AssemMachine/obj/Debug/AXM_AssemMachine.Assem_Form.resources
-        AXM_AssemMachine0923_1/AXM_AssemMachine/obj/Debug/AXM_AssemMachine.CalibHelperUI.resources
-        AXM_AssemMachine0923_1/AXM_AssemMachine/obj/Debug/AXM_AssemMachine.FormToSelectAssemItem.resources
-        AXM_AssemMachine0923_1/AXM_AssemMachine/obj/Debug/AXM_AssemMachine.GRRHelper.GRRHelperUI.resources
-        AXM_AssemMachine0923_1/AXM_AssemMachine/obj/Debug/AXM_AssemMachine.ImgprocUserControl.ExptimeUserControl.resources
-        AXM_AssemMachine0923_1/AXM_AssemMachine/obj/Debug/AXM_AssemMachine.ImgprocUserControl.ImgprocManagerUserControl.resources
-        AXM_AssemMachine0923_1/AXM_AssemMachine/obj/Debug/AXM_AssemMachine.ImgprocUserControl.ImgprocUserControl.resources
-        AXM_AssemMachine0923_1/AXM_AssemMachine/obj/Debug/AXM_AssemMachine.ImgprocUserControl.LightIntensityUserControl.resources
-        AXM_AssemMachine0923_1/AXM_AssemMachine/obj/Debug/AXM_AssemMachine.InitSettingForm.IniSettingForm.resources
-        AXM_AssemMachine0923_1/AXM_AssemMachine/obj/Debug/AXM_AssemMachine.Properties.Resources.resources
-        AXM_AssemMachine0923_1/AXM_AssemMachine/obj/Debug/AXM_AssemMachine.Resources.Language.Assem_Form.en-US.resources
-        AXM_AssemMachine0923_1/AXM_AssemMachine/obj/Debug/AXM_AssemMachine.Resources.Language.Assem_Form.zh-TW.resources
-        AXM_AssemMachine0923_1/AXM_AssemMachine/obj/Debug/AXM_AssemMachine.csproj.AssemblyReference.cache
-        AXM_AssemMachine0923_1/AXM_AssemMachine/obj/Debug/AXM_AssemMachine.csproj.CopyComplete
-        AXM_AssemMachine0923_1/AXM_AssemMachine/obj/Debug/AXM_AssemMachine.csproj.CoreCompileInputs.cache
-        AXM_AssemMachine0923_1/AXM_AssemMachine/obj/Debug/AXM_AssemMachine.csproj.GenerateResource.cache
-        AXM_AssemMachine0923_1/AXM_AssemMachine/obj/Debug/AXM_AssemMachine.exe
-        AXM_AssemMachine0923_1/AXM_AssemMachine/obj/Debug/AXM_AssemMachine.pdb
-        AXM_AssemMachine0923_1/AXM_AssemMachine/obj/Debug/AutoProcess.CARLO_GetUserInputAssemControl.resources
-        AXM_AssemMachine0923_1/AXM_AssemMachine/obj/Debug/AutoProcess.CheckUploadSFISCode.resources
-        AXM_AssemMachine0923_1/AXM_AssemMachine/obj/Debug/AutoProcess.GetUserInputAssemControl.resources
-        AXM_AssemMachine0923_1/AXM_AssemMachine/obj/Debug/AutoProcess.InputBarcode.resources
-        AXM_AssemMachine0923_1/AXM_AssemMachine/obj/Debug/ProductInformation.ProductChangeForm.resources
-        AXM_AssemMachine0923_1/AXM_AssemMachine/obj/Debug/WebSFIS.SfisLoginForm.resources
-        AXM_AssemMachine0923_1/AXM_AssemMachine/obj/Debug/en-US/
-        AXM_AssemMachine0923_1/AXM_AssemMachine/obj/Debug/zh-TW/
-        AXM_AssemMachine0923_1/ShareLibraries/AdvMotProject/bin/Debug/AdvMotProject.dll
-        AXM_AssemMachine0923_1/ShareLibraries/AdvMotProject/bin/Debug/AdvMotProject.pdb
-        AXM_AssemMachine0923_1/ShareLibraries/AdvMotProject/obj/Debug/AdvMotProject.csproj.AssemblyReference.cache
-        AXM_AssemMachine0923_1/ShareLibraries/AdvMotProject/obj/Debug/AdvMotProject.csproj.CoreCompileInputs.cache
-        AXM_AssemMachine0923_1/ShareLibraries/AdvMotProject/obj/Debug/AdvMotProject.dll
-        AXM_AssemMachine0923_1/ShareLibraries/AdvMotProject/obj/Debug/AdvMotProject.pdb
-        AXM_AssemMachine0923_1/ShareLibraries/MtdEditor.Library.VisionAlignment/bin/Debug/
-        AXM_AssemMachine0923_1/ShareLibraries/MtdEditor.Library.VisionAlignment/obj/Debug/MtdVisionAlignment.AbsCalibUI.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdEditor.Library.VisionAlignment/obj/Debug/MtdVisionAlignment.AddMotionTablePointsUI.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdEditor.Library.VisionAlignment/obj/Debug/MtdVisionAlignment.AutoEyeHandCalib.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdEditor.Library.VisionAlignment/obj/Debug/MtdVisionAlignment.BaseFormLightCamera.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdEditor.Library.VisionAlignment/obj/Debug/MtdVisionAlignment.EyeHandUI.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdEditor.Library.VisionAlignment/obj/Debug/MtdVisionAlignment.EyeInHandUI.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdEditor.Library.VisionAlignment/obj/Debug/MtdVisionAlignment.EyeToTargetUI.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdEditor.Library.VisionAlignment/obj/Debug/MtdVisionAlignment.FormAddCoodinate.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdEditor.Library.VisionAlignment/obj/Debug/MtdVisionAlignment.FormAddFiducailFeature.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdEditor.Library.VisionAlignment/obj/Debug/MtdVisionAlignment.FormAddToolOffset.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdEditor.Library.VisionAlignment/obj/Debug/MtdVisionAlignment.FormEoatToolManager.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdEditor.Library.VisionAlignment/obj/Debug/MtdVisionAlignment.FormEyeInHandCoordAlign.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdEditor.Library.VisionAlignment/obj/Debug/MtdVisionAlignment.FormEyeInHandToolOffsetManager.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdEditor.Library.VisionAlignment/obj/Debug/MtdVisionAlignment.FormEyeToTargetCalibration.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdEditor.Library.VisionAlignment/obj/Debug/MtdVisionAlignment.FormHandEyeCalibration.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdEditor.Library.VisionAlignment/obj/Debug/MtdVisionAlignment.FormNewFiducialValue.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdEditor.Library.VisionAlignment/obj/Debug/MtdVisionAlignment.FormPhotoAndWorkPointsSetting.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdEditor.Library.VisionAlignment/obj/Debug/MtdVisionAlignment.FormSetEOAT.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdEditor.Library.VisionAlignment/obj/Debug/MtdVisionAlignment.FormSetToolOnHand.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdEditor.Library.VisionAlignment/obj/Debug/MtdVisionAlignment.HandEyeImgProcess.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdEditor.Library.VisionAlignment/obj/Debug/MtdVisionAlignment.ImgProcForCalib.FormVisionCalib.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdEditor.Library.VisionAlignment/obj/Debug/MtdVisionAlignment.ImgProcForCalib.FormVisionCoordAlign.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdEditor.Library.VisionAlignment/obj/Debug/MtdVisionAlignment.TablePositionUI.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdEditor.Library.VisionAlignment/obj/Debug/MtdVisionAlignment.csproj.AssemblyReference.cache
-        AXM_AssemMachine0923_1/ShareLibraries/MtdEditor.Library.VisionAlignment/obj/Debug/MtdVisionAlignment.csproj.CopyComplete
-        AXM_AssemMachine0923_1/ShareLibraries/MtdEditor.Library.VisionAlignment/obj/Debug/MtdVisionAlignment.csproj.CoreCompileInputs.cache
-        AXM_AssemMachine0923_1/ShareLibraries/MtdEditor.Library.VisionAlignment/obj/Debug/MtdVisionAlignment.csproj.GenerateResource.cache
-        AXM_AssemMachine0923_1/ShareLibraries/MtdEditor.Library.VisionAlignment/obj/Debug/MtdVisionAlignment.dll
-        AXM_AssemMachine0923_1/ShareLibraries/MtdEditor.Library.VisionAlignment/obj/Debug/MtdVisionAlignment.pdb
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricCylinder/bin/
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricCylinder/obj/Debug/MtdElectricCylinder.ElecCylinderUI.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricCylinder/obj/Debug/MtdElectricCylinder.FormPoints.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricCylinder/obj/Debug/MtdElectricCylinder.FormSetting.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricCylinder/obj/Debug/MtdElectricCylinder.csproj.AssemblyReference.cache
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricCylinder/obj/Debug/MtdElectricCylinder.csproj.CopyComplete
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricCylinder/obj/Debug/MtdElectricCylinder.csproj.CoreCompileInputs.cache
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricCylinder/obj/Debug/MtdElectricCylinder.csproj.GenerateResource.cache
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricCylinder/obj/Debug/MtdElectricCylinder.dll
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricCylinder/obj/Debug/MtdElectricCylinder.pdb
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/bin/Debug/MQTTnet.Extensions.ManagedClient.dll
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/bin/Debug/MQTTnet.Extensions.ManagedClient.xml
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/bin/Debug/MQTTnet.dll
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/bin/Debug/MQTTnet.xml
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/bin/Debug/MtdElectricGripper.dll
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/bin/Debug/MtdElectricGripper.pdb
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/bin/Debug/MtdLibrary.Data.dll
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/bin/Debug/MtdLibrary.Data.pdb
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/bin/Debug/MtdLibrary.DisplayControl.Base.dll
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/bin/Debug/MtdLibrary.DisplayControl.Base.pdb
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/bin/Debug/MtdLibrary.Tool.dll
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/bin/Debug/MtdLibrary.Tool.pdb
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/bin/Debug/Newtonsoft.Json.dll
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/bin/Debug/Newtonsoft.Json.xml
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/bin/Debug/en-US/
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/bin/Debug/zh-TW/
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/obj/Debug/MtdElectricGripper.FormGripperPoint.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/obj/Debug/MtdElectricGripper.FormSetting.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/obj/Debug/MtdElectricGripper.GripperUI.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/obj/Debug/MtdElectricGripper.Resources.Language.FormGripperPoint.en-US.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/obj/Debug/MtdElectricGripper.Resources.Language.FormGripperPoint.zh-TW.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/obj/Debug/MtdElectricGripper.Resources.Language.FormSetting.en-US.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/obj/Debug/MtdElectricGripper.Resources.Language.FormSetting.zh-TW.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/obj/Debug/MtdElectricGripper.Resources.Language.GripperUI.en-US.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/obj/Debug/MtdElectricGripper.Resources.Language.GripperUI.zh-TW.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/obj/Debug/MtdElectricGripper.csproj.AssemblyReference.cache
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/obj/Debug/MtdElectricGripper.csproj.CopyComplete
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/obj/Debug/MtdElectricGripper.csproj.CoreCompileInputs.cache
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/obj/Debug/MtdElectricGripper.csproj.GenerateResource.cache
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/obj/Debug/MtdElectricGripper.dll
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/obj/Debug/MtdElectricGripper.pdb
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/obj/Debug/en-US/
-        AXM_AssemMachine0923_1/ShareLibraries/MtdElectricGripper/obj/Debug/zh-TW/
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.Data/bin/
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.Data/obj/Debug/MtdLibrary.Data.csproj.AssemblyReference.cache
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.Data/obj/Debug/MtdLibrary.Data.csproj.CopyComplete
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.Data/obj/Debug/MtdLibrary.Data.csproj.CoreCompileInputs.cache
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.Data/obj/Debug/MtdLibrary.Data.dll
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.Data/obj/Debug/MtdLibrary.Data.pdb
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.DisplayControl.Base/bin/
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.DisplayControl.Base/obj/Debug/MtdLibrary.DisplayControl.Base.MtdConform.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.DisplayControl.Base/obj/Debug/MtdLibrary.DisplayControl.Base.MtdUserControlBase.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.DisplayControl.Base/obj/Debug/MtdLibrary.DisplayControl.Base.MtdViewButton.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.DisplayControl.Base/obj/Debug/MtdLibrary.DisplayControl.Base.MtdViewDataGridview.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.DisplayControl.Base/obj/Debug/MtdLibrary.DisplayControl.Base.MtdViewFormBase.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.DisplayControl.Base/obj/Debug/MtdLibrary.DisplayControl.Base.csproj.AssemblyReference.cache
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.DisplayControl.Base/obj/Debug/MtdLibrary.DisplayControl.Base.csproj.CopyComplete
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.DisplayControl.Base/obj/Debug/MtdLibrary.DisplayControl.Base.csproj.CoreCompileInputs.cache
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.DisplayControl.Base/obj/Debug/MtdLibrary.DisplayControl.Base.csproj.GenerateResource.cache
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.DisplayControl.Base/obj/Debug/MtdLibrary.DisplayControl.Base.dll
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.DisplayControl.Base/obj/Debug/MtdLibrary.DisplayControl.Base.pdb
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.MqttComm/bin/
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.MqttComm/obj/Debug/MtdLibrary.MqttComm.csproj.AssemblyReference.cache
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.MqttComm/obj/Debug/MtdLibrary.MqttComm.csproj.CopyComplete
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.MqttComm/obj/Debug/MtdLibrary.MqttComm.csproj.CoreCompileInputs.cache
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.MqttComm/obj/Debug/MtdLibrary.MqttComm.dll
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.MqttComm/obj/Debug/MtdLibrary.MqttComm.pdb
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.Tool/bin/Debug/MQTTnet.Extensions.ManagedClient.dll
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.Tool/bin/Debug/MQTTnet.Extensions.ManagedClient.xml
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.Tool/bin/Debug/MQTTnet.dll
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.Tool/bin/Debug/MQTTnet.xml
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.Tool/bin/Debug/MtdLibrary.Tool.dll
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.Tool/bin/Debug/MtdLibrary.Tool.pdb
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.Tool/bin/Debug/NModbus4.dll
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.Tool/bin/Debug/NModbus4.xml
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.Tool/bin/Debug/Newtonsoft.Json.dll
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.Tool/bin/Debug/Newtonsoft.Json.xml
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.Tool/obj/Debug/MtdLibrary.Tool.csproj.AssemblyReference.cache
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.Tool/obj/Debug/MtdLibrary.Tool.csproj.CopyComplete
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.Tool/obj/Debug/MtdLibrary.Tool.csproj.CoreCompileInputs.cache
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.Tool/obj/Debug/MtdLibrary.Tool.dll
-        AXM_AssemMachine0923_1/ShareLibraries/MtdLibrary.Tool/obj/Debug/MtdLibrary.Tool.pdb
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/bin/Debug/AdvMotAPI.dll
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/bin/Debug/MQTTnet.Extensions.ManagedClient.dll
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/bin/Debug/MQTTnet.Extensions.ManagedClient.xml
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/bin/Debug/MQTTnet.dll
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/bin/Debug/MQTTnet.xml
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/bin/Debug/MtdLibrary.Data.dll
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/bin/Debug/MtdLibrary.Data.pdb
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/bin/Debug/MtdLibrary.DisplayControl.Base.dll
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/bin/Debug/MtdLibrary.DisplayControl.Base.pdb
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/bin/Debug/MtdLibrary.Tool.dll
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/bin/Debug/MtdLibrary.Tool.pdb
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/bin/Debug/MtdMotorControl.dll
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/bin/Debug/MtdMotorControl.pdb
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/bin/Debug/Newtonsoft.Json.dll
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/bin/Debug/Newtonsoft.Json.xml
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/bin/Debug/en-US/MtdMotorControl.resources.dll
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/bin/Debug/zh-TW/MtdMotorControl.resources.dll
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/obj/Debug/MtdMotorControl.FormGrpMotorSpdSetting.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/obj/Debug/MtdMotorControl.FormMotorGroup.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/obj/Debug/MtdMotorControl.FormMotorPoint.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/obj/Debug/MtdMotorControl.FormMotorSetting.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/obj/Debug/MtdMotorControl.MotorUI.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/obj/Debug/MtdMotorControl.MotorUI_Group.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/obj/Debug/MtdMotorControl.Resources.Language.FormGrpMotorSpdSetting.en-US.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/obj/Debug/MtdMotorControl.Resources.Language.FormGrpMotorSpdSetting.zh-TW.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/obj/Debug/MtdMotorControl.Resources.Language.FormMotorGroup.en-US.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/obj/Debug/MtdMotorControl.Resources.Language.FormMotorGroup.zh-TW.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/obj/Debug/MtdMotorControl.Resources.Language.FormMotorPoint.en-US.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/obj/Debug/MtdMotorControl.Resources.Language.FormMotorPoint.zh-TW.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/obj/Debug/MtdMotorControl.Resources.Language.FormMotorSetting.en-US.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/obj/Debug/MtdMotorControl.Resources.Language.FormMotorSetting.zh-TW.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/obj/Debug/MtdMotorControl.Resources.Language.MotorUI.en-US.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/obj/Debug/MtdMotorControl.Resources.Language.MotorUI.zh-TW.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/obj/Debug/MtdMotorControl.Resources.Language.MotorUI_Group.en-US.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/obj/Debug/MtdMotorControl.Resources.Language.MotorUI_Group.zh-TW.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/obj/Debug/MtdMotorControl.VirtualMotorUI.resources
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/obj/Debug/MtdMotorControl.csproj.AssemblyReference.cache
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/obj/Debug/MtdMotorControl.csproj.CopyComplete
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/obj/Debug/MtdMotorControl.csproj.CoreCompileInputs.cache
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/obj/Debug/MtdMotorControl.csproj.GenerateResource.cache
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/obj/Debug/MtdMotorControl.dll
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/obj/Debug/MtdMotorControl.pdb
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/obj/Debug/en-US/
-        AXM_AssemMachine0923_1/ShareLibraries/MtdMotorControl/obj/Debug/zh-TW/
-        AXM_AssemMachine0923_1/ShareLibraries/RobotMath/bin/Debug/
-        AXM_AssemMachine0923_1/ShareLibraries/RobotMath/obj/Debug/RobotMath.csproj.AssemblyReference.cache
-        AXM_AssemMachine0923_1/ShareLibraries/RobotMath/obj/Debug/RobotMath.csproj.CopyComplete
-        AXM_AssemMachine0923_1/ShareLibraries/RobotMath/obj/Debug/RobotMath.csproj.CoreCompileInputs.cache
-        AXM_AssemMachine0923_1/ShareLibraries/RobotMath/obj/Debug/RobotMath.dll
-        AXM_AssemMachine0923_1/ShareLibraries/RobotMath/obj/Debug/RobotMath.pdb
-        AXM_AssemMachine_Para/RawData/Log/2025-09/2025-09-24_17-25-28.log
-        AXM_AssemMachine_Para/RawData/Log/2025-09/2025-09-24_17-26-21.log
-        AXM_AssemMachine_ParaCyberClone/
+---
+
+### 📄 `.gitignore` 建議內容
+
+```gitignore
+# Build artifacts
+bin/
+obj/
+*.exe
+*.dll
+*.pdb
+*.cache
+*.log
+*.config
+*.db
+*.csv
+*.json
+*.xml
+*.resources
+*.user
+*.vspscc
+*.csproj.user
+*.csproj.CopyComplete
+*.csproj.FileListAbsolute.txt
+*.csproj.CoreCompileInputs.cache
+*.csproj.GenerateResource.cache
+*.csproj.AssemblyReference.cache
+
+# Debug folders and logs
+Debug/
+Release/
+*.log
+RawData/
+*.TestLog/
+*.BigDataTestLog/
+
+# NuGet packages
+*.nupkg
+packages/
+*.nuspec
+
+# Visual Studio folders
+.vs/
+*.suo
+*.sln.docstates
+*.sln.ide
+
+# Resharper and Rider
+.idea/
+*.DotSettings.user
+
+# Localization
+*.zh-TW/
+*.en-US/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+
+# Others
+dll/
 ```
 
-我想問你可不可以幫我生成一個`.gitignore`來忽略它們?
+---
+
+### ✅ 使用方式
+
+1. 在你的專案根目錄建立 `.gitignore` 檔案（如果尚未存在）
+2. 將上述內容貼入並儲存
+3. 清理已追蹤的編譯檔案（一次性操作）：
+
+```bash
+git rm -r --cached .
+git add .
+git commit -m "Apply .gitignore to remove build artifacts from version control"
+```
+
+---
+
+這樣你的 Git 專案就會乾淨許多，只保留原始碼與必要設定。如果你有特殊的資料夾（例如 `Para/` 或 `Database/`）想保留 `.ini` 或 `.csv`，我也可以幫你加上例外條件。要不要我幫你加上「保留 config.ini」的設定？
