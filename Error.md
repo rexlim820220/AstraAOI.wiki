@@ -1,394 +1,176 @@
 ```
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
-using MtdVisionAlignment;
-using System.Resources;
-using MtdFramework;
-using MtdLibrary;
-using AutoProcess;
-using RobotUiLibrary;
-using MtdVisionAlignment.ExecutePython;
 using System.IO;
-using MtdVisionAlignment.Controller;
-using RobotMath;
-using MtdLibrary.Data;
-using AXM_AssemMachine.Components;
-using System.Threading;
-using AXM_AssemMachine.GRRHelper;
-using MtdMotorControl;
-using EpsonRobotClass;
-using MtdElectricGripper;
 
-namespace AXM_AssemMachine
+namespace TestCsharpMotion
 {
-    public partial class Assem_Form : MtdFramework.MtdFormBase
+    public partial class Assem_Form : Form
     {
-        public AssemMachine Machine { get; private set; }
-        //
-        CommonUseMethod commonUseMethod = null;
-        //
-        MotorController cableFeederZMotor = null;
-        EpsonRobot epsonRobotA { get { return Machine.epsonRobotA; } }
-        ThreadCommunicationVar comm = null;
-        public RobotUiLibrary.RobotPositionTunerUI RobotAPositionTunerControl { get { return robotPositionTunerUI1; } }
-        public RobotUiLibrary.RobotPositionTunerUI RobotBPositionTunerControl { get { return robotPositionTunerUI2; } }
-        //
-        GripperController gripperACtrl { get { return Machine.GripperACtrl; } }
-        GripperController gripperBCtrl { get { return Machine.GripperBCtrl; } }
+        private readonly ArmController _armController; // 假設您已有此類
+        private readonly SensorManager _sensorManager;  // 假設您已有此類
+        private FlowLayoutPanel _ioPanel;              // 動態顯示 IO 控制項
 
         public Assem_Form()
         {
-            Machine = new AssemMachine(this);
-            equipment = Machine;
+            _armController = new ArmController(); // 初始化您的夾爪控制器
+            _sensorManager = new SensorManager(); // 初始化您的感測器管理器
             InitializeComponent();
-            commonUseMethod = new CommonUseMethod(Machine);
-            otherLanguageManager = new ResourceManager("AXM_AssemMachine.Resources.Language.Assem_Form", typeof(Assem_Form).Assembly);
-            cableFeederZMotor = Machine.cableFeederZMotor;
+        }
+
+        private void InitializeComponent()
+        {
+            // 基本表單設置
+            this.Text = "Gripper Control UI";
+            this.Size = new System.Drawing.Size(800, 600);
+
+            // 添加 FlowLayoutPanel 用於動態 IO 控制項
+            _ioPanel = new FlowLayoutPanel
+            {
+                Dock = DockStyle.Left,
+                Width = 200,
+                AutoScroll = true
+            };
+            this.Controls.Add(_ioPanel);
+
+            // 添加夾爪控制按鈕
+            var btnGripperOpen = new Button
+            {
+                Text = "Open Gripper",
+                Size = new System.Drawing.Size(100, 30),
+                Location = new System.Drawing.Point(220, 20)
+            };
+            btnGripperOpen.Click += BtnGripperOpen_Click;
+            this.Controls.Add(btnGripperOpen);
+
+            var btnGripperClose = new Button
+            {
+                Text = "Close Gripper",
+                Size = new System.Drawing.Size(100, 30),
+                Location = new System.Drawing.Point(220, 60)
+            };
+            btnGripperClose.Click += BtnGripperClose_Click;
+            this.Controls.Add(btnGripperClose);
+
+            // 添加狀態顯示標籤
+            var lblStatus = new Label
+            {
+                Text = "Status: Ready",
+                Size = new System.Drawing.Size(200, 20),
+                Location = new System.Drawing.Point(220, 100)
+            };
+            this.Controls.Add(lblStatus);
         }
 
         private void Assem_Form_Load(object sender, EventArgs e)
         {
-            WebServiceFunc.GetInstance().updateMesssageInfo = UpdateMesssage;
-            #region ImgCaptureManager
-            cbImgProcReceipe.Items.Clear();
-            foreach (string _receipe in Components.MachineConfig.GetInstance().SupportedReceipes)
-                cbImgProcReceipe.Items.Add(_receipe);
-            cbImgProcReceipe.SelectedIndex = cbImgProcReceipe.Items.IndexOf(Components.MachineConfig.GetInstance().LastReceipe);
-            #endregion ImgCaptureManager
-
-            #region AlignUnitManager
-            cbAlignmentReceipe.Items.Clear();
-            foreach (string _receipe in Components.MachineConfig.GetInstance().SupportedReceipes)
-                cbAlignmentReceipe.Items.Add(_receipe);
-            cbAlignmentReceipe.SelectedIndex = cbAlignmentReceipe.Items.IndexOf(Components.MachineConfig.GetInstance().LastReceipe);
-
-            #endregion
-
-            #region Thread UI Link
-
-            if (Machine.robotA_ACM != null)
+            // 讀取 IOTable.csv
+            string csvPath = "IOTable.csv";
+            if (File.Exists(csvPath))
             {
-                robotA_ACMThreadCommunicationControl.LinkThreadCommunicationControl<RobotA_ACM_Communication>();
-                threadSRUI_RobotA_ACM.LinkThreadStepRunUI(Machine.robotA_ACM, null, this);
-            }
-            if (Machine.robotB_ACM != null)
-            {
-                robotB_ACMThreadCommunicationControl.LinkThreadCommunicationControl<RobotB_ACM_Communication>();
-                threadSRUI_RobotB_ACM.LinkThreadStepRunUI(Machine.robotB_ACM, null, this);
-            }
-            if (Machine.conveyor != null)
-            {
-                conveyor_StopperThreadCommunicationControl.LinkThreadCommunicationControl<Conveyor_Communication>();
-                threadSRUI_Conveyor.LinkThreadStepRunUI(Machine.conveyor, null, this);
-            }
-            if (Machine.conveyor_Stopper != null)
-            {
-                threadSRUI_Conveyor_Stopper.LinkThreadStepRunUI(Machine.conveyor_Stopper, null, this);
-            }
-            if (Machine.robotA_XMM != null)
-            {
-                robotA_XMMThreadCommunicationControl.LinkThreadCommunicationControl<RobotA_XMM_Communication>();
-                threadSRUI_RobotA_XMM.LinkThreadStepRunUI(Machine.robotA_XMM, null, this);
-            }
-            if (Machine.robotB_XMM != null)
-            {
-                robotB_XMMThreadCommunicationControl.LinkThreadCommunicationControl<RobotB_XMM_Communication>();
-                threadSRUI_RobotB_XMM.LinkThreadStepRunUI(Machine.robotB_XMM, null, this);
-            }
-            if (Machine.cableFeeder != null)
-            {
-                cableFeederThreadCommunicationControl.LinkThreadCommunicationControl<CableFeeder_Communication>();
-                threadSRUI_CableFeeder.LinkThreadStepRunUI(Machine.cableFeeder, null, this);
-            }
-            if (Machine.cableFeeder_Replenish != null)
-            {
-                cableFeeder_ReplenishThreadCommunicationControl.LinkThreadCommunicationControl<CableMagazine_Communication>();
-                threadSRUI_CableFeeder_Replenish.LinkThreadStepRunUI(Machine.cableFeeder_Replenish, null, this);
-            }
-            if (Machine.pCBFeeder != null)
-            {
-                PCBFeederThreadCommunicationControl.LinkThreadCommunicationControl<PCBFeeder_Communication>();
-                threadSRUI_PCBFeeder.LinkThreadStepRunUI(Machine.pCBFeeder, null, this);
-            }
-            if (Machine.lowerConveyor != null)
-            {
-                threadSRUI_LowerConveyor.LinkThreadStepRunUI(Machine.lowerConveyor, null, this);
-            }
-            if (Machine.machineConfig.AssemType == "ACM")
-            {
-                RobotB_groupBox.Visible = false;
-                gBox_RobotA_XMMThread.Visible = false;
-                gBox_RobotB_XMMThread.Visible = false;
-            }
-            if (Machine.machineConfig.AssemType == "XMM")
-            {
-                tabControl.TabPages.Remove(motorPage);
-                tabControl.TabPages.Remove(test2Page);
-                elecCylinderUI_ElecCylinder.Visible = false;
-                motorUI_CableFeederZMotor.Visible = false;
-                CableFeeder_groupBox.Visible = false;
-                gBox_RobotA_ACMThread.Visible = false;
-                gBox_RobotB_ACMThread.Visible = false;
-                gBox_CableFeederThread.Visible = false;
-                gBox_CableFeederReplenishThread.Visible = false;
-            }
-
-
-
-            #endregion
-
-            #region PassSetting
-            Machine.threadCommunicationVar.SetPassSFISDlg = SetIsUploadSFIS;
-            Machine.threadCommunicationVar.SetOmniverseEnableDlg = SetIsOmniverseEnabled;
-            Machine.threadCommunicationVar.SetAgvTransModeDlg = SetIsAgvTransMode;
-            #endregion PassSetting
-        }
-
-        #region PassSetting
-        private void chbIsUploadSFIS_CheckedChanged(object sender, EventArgs e)
-        {
-            Machine.threadCommunicationVar.IsPassSFIS = !chbIsUploadSFIS.Checked;
-        }
-
-        private void SetIsUploadSFIS(bool isPassSFIS)
-        {
-            MtdLibrary.InvokeAction.BeginInvokeIfRequired(this, () =>
-            {
-                chbIsUploadSFIS.CheckedChanged -= chbIsUploadSFIS_CheckedChanged;
-                chbIsUploadSFIS.Checked = !isPassSFIS;
-                chbIsUploadSFIS.CheckedChanged += chbIsUploadSFIS_CheckedChanged;
-            });
-        }
-
-        private void chbIsOmniverseEnabled_CheckedChanged(object sender, EventArgs e)
-        {
-            Machine.threadCommunicationVar.IsOmniverseEnabled = chbIsOmniverseEnabled.Checked;
-        }
-
-        private void SetIsOmniverseEnabled(bool isOmniverseEnabled)
-        {
-            MtdLibrary.InvokeAction.BeginInvokeIfRequired(this, () =>
-            {
-                chbIsOmniverseEnabled.CheckedChanged -= chbIsOmniverseEnabled_CheckedChanged;
-                chbIsOmniverseEnabled.Checked = isOmniverseEnabled;
-                chbIsOmniverseEnabled.CheckedChanged += chbIsOmniverseEnabled_CheckedChanged;
-            });
-        }
-
-        private void chbIsAgvTransMode_CheckedChanged(object sender, EventArgs e)
-        {
-            Machine.threadCommunicationVar.AgvTransMode = chbIsAgvTransMode.Checked;
-        }
-
-        private void SetIsAgvTransMode(bool isAgvTransMode)
-        {
-            MtdLibrary.InvokeAction.BeginInvokeIfRequired(this, () =>
-            {
-                chbIsAgvTransMode.CheckedChanged -= chbIsAgvTransMode_CheckedChanged;
-                chbIsAgvTransMode.Checked = isAgvTransMode;
-                chbIsAgvTransMode.CheckedChanged += chbIsAgvTransMode_CheckedChanged;
-            });
-        }
-        #endregion PassSetting
-
-        /// <summary>
-        /// Check The UpdateMessage.ProductType sequence: ManualChoose, OmniverseChoose, SfisChoose, CurrentWork
-        /// </summary>
-        public void UpdateMesssage(UpdateMessageType messageType, params string[] msg)
-        {
-            Action action = new Action(() =>
-            {
-                if (!messageType.Equals(UpdateMessageType.None))
+                try
                 {
-                    if (msg == null) throw new Exception("Invalid Message, msg is null");
-                    switch (messageType)
+                    var ioItems = LoadIOTable(csvPath);
+                    foreach (var item in ioItems)
                     {
-                        case UpdateMessageType.ProductType:
-                            lbManualChoose.Text = msg[0];
-                            lbOmniverseChoose.Text = msg[1];
-                            lbSfisChoose.Text = msg[2];
-                            lbCurrentWorkType.Text = msg[3];
-                            break;
-                        case UpdateMessageType.SFISmsg:
-                            string allMsg = "Send:" + msg[0] + Environment.NewLine
-                                            + "Error Code:" + msg[1] + Environment.NewLine
-                                            + "Return Message:" + msg[2];
-                            tbSFISmsg.Text = allMsg;
-                            break;
+                        if (item.IsInput)
+                        {
+                            var label = new Label
+                            {
+                                Text = $"{item.Name}: Unknown",
+                                Size = new System.Drawing.Size(180, 20),
+                                Tag = item.Address // 儲存地址以便更新
+                            };
+                            _ioPanel.Controls.Add(label);
+                            UpdateInputStatus(label, item.Address); // 初始化狀態
+                        }
+                        else
+                        {
+                            var button = new Button
+                            {
+                                Text = item.Name,
+                                Size = new System.Drawing.Size(180, 30),
+                                Tag = item.Address
+                            };
+                            button.Click += (s, ev) => _armController.MoveGripper(item.Name); // 連結到夾爪控制
+                            _ioPanel.Controls.Add(button);
+                        }
                     }
                 }
-            });
-            if (InvokeRequired) Invoke(action);
-            else action();
-        }
-
-        private void cbImgProcReceipe_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            string _receipe = cbImgProcReceipe.SelectedItem.ToString();
-
-            imgprocManagerUC_CameraInRobotA.Link(Machine.ImgCaptureManager_CameraInRobotA, _receipe);
-            //Camera to hand(Upward)
-            if (Machine.ImgCaptureManager_CameraInRobotB != null)
-                imgprocManagerUC_CameraInRobotB.Link(Machine.ImgCaptureManager_CameraInRobotB, _receipe);
-            else
-                imgprocManagerUC_CameraInRobotB.Enabled = false;
-            //Camera to hand(Forward)
-            if (Machine.ImgCaptureManager_CameraToHand != null)
-                imgprocManagerUC_CameraToHand.Link(Machine.ImgCaptureManager_CameraToHand, _receipe);
-            else
-                imgprocManagerUC_CameraToHand.Enabled = false;
-            //Camera to tray
-            //if (Machine.ImgCaptureManager_CameraToTray != null)
-            //    imgprocManagerUC_CameraToTray.Link(Machine.ImgCaptureManager_CameraToTray, _receipe);
-            //else
-            //    imgprocManagerUC_CameraToTray.Enabled = false;
-        }
-
-        public void UpdateImgProcReceipe(string _receipe)
-        {
-            Action action = new Action(() =>
-            {
-                cbImgProcReceipe.SelectedIndex = cbImgProcReceipe.Items.IndexOf(_receipe);
-            });
-            if (InvokeRequired) Invoke(action);
-            else action();
-        }
-
-        private void cbAlignmentReceipe_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            string _receipe = cbAlignmentReceipe.SelectedItem.ToString();
-
-            cameraInRobotAManager.Link(Machine.AlignEyeInRobotAManager, _receipe);
-            cameraInRobotBManager.Link(Machine.AlignEyeInRobotBManager, _receipe);
-
-            if (Machine.AlignEyeToRobotAManager != null)
-            {
-                cameraToRobotAManager.Link(Machine.AlignEyeToRobotAManager, _receipe);
-            }
-
-            if (Machine.AlignEyeToRobotBManager != null)
-            {
-                cameraToRobotBManager.Link(Machine.AlignEyeToRobotBManager, _receipe);
-            }
-
-            //if (Machine.AlignEyeToTargetManager != null)
-            //{
-            //    cameraToTrayManager.Link(Machine.AlignEyeToTargetManager, _receipe);
-            //}
-        }
-
-        public void UpdateAlignmentReceipe(string _receipe)
-        {
-            Action action = new Action(() =>
-            {
-                cbAlignmentReceipe.SelectedIndex = cbAlignmentReceipe.Items.IndexOf(_receipe);
-            });
-            if (InvokeRequired) Invoke(action);
-            else action();
-        }
-
-        #region ThreadCommunication State Change
-
-        private void RobotA_ACMThreadCommunicationStateChanged(object sender, EventArgs e)
-        {
-            Machine.threadCommunicationVar.RobotA_ACMCommStatus = (RobotA_ACM_Communication)robotA_ACMThreadCommunicationControl.SelectedValueOfCommunicationState;
-        }
-        private void RobotB_ACMThreadCommunicationStateChanged(object sender, EventArgs e)
-        {
-            Machine.threadCommunicationVar.RobotB_ACMCommStatus = (RobotB_ACM_Communication)robotB_ACMThreadCommunicationControl.SelectedValueOfCommunicationState;
-        }
-        private void ConveyorThreadCommunicationStateChanged(object sender, EventArgs e)
-        {
-            Machine.threadCommunicationVar.ConveyorCommStatus = (Conveyor_Communication)conveyor_StopperThreadCommunicationControl.SelectedValueOfCommunicationState;
-        }
-        private void CableFeederThreadCommunicationStateChanged(object sender, EventArgs e)
-        {
-            Machine.threadCommunicationVar.CableFeederCommStatus = (CableFeeder_Communication)conveyor_StopperThreadCommunicationControl.SelectedValueOfCommunicationState;
-        }
-        private void CableMagazineThreadCommunicationStateChanged(object sender, EventArgs e)
-        {
-            Machine.threadCommunicationVar.CableMagazineCommStatus = (CableMagazine_Communication)conveyor_StopperThreadCommunicationControl.SelectedValueOfCommunicationState;
-        }
-        private void RobotA_XMMThreadCommunicationStateChanged(object sender, EventArgs e)
-        {
-            Machine.threadCommunicationVar.RobotA_XMMCommStatus = (RobotA_XMM_Communication)robotA_XMMThreadCommunicationControl.SelectedValueOfCommunicationState;
-        }
-        private void RobotB_XMMThreadCommunicationStateChanged(object sender, EventArgs e)
-        {
-            Machine.threadCommunicationVar.RobotB_XMMCommStatus = (RobotB_XMM_Communication)robotB_XMMThreadCommunicationControl.SelectedValueOfCommunicationState;
-        }
-        #endregion
-
-
-        public static Dictionary<MotionAxis, double> CalPositionInNewCoord(Dictionary<MotionAxis, double> position, Dictionary<MotionAxis, double> OriginalCoordinate, Dictionary<MotionAxis, double> CurrentCoordinate)
-        {
-            Dictionary<MotionAxis, double> positionBaseCoordinate = RobotMotionMath.GetCoordinatePositionFromWorldPosition(position, OriginalCoordinate);
-            Dictionary<MotionAxis, double> positionBaseNewCoordinate = RobotMotionMath.GetWorldPositionFromCoordinatePosition(CurrentCoordinate, positionBaseCoordinate);
-            return positionBaseNewCoordinate;
-        }
-
-
-        private void button10_Click(object sender, EventArgs e)
-        {
-            CalibHelperUI form = new CalibHelperUI(Machine);
-            form.Show();
-        }
-
-
-        private void button5_Click(object sender, EventArgs e)
-        {
-            GRRHelperUI form = new GRRHelperUI(Machine);
-            form.Show();
-        }
-        private void btn_ZAxisMove_Click(object sender, EventArgs e)
-        {
-            if (!MachineComponent.GetMachineComponent().CableFeeder_TrayIn.State)
-            {
-                Machine.threadCommunicationVar.Magazine_Num = int.Parse((string)cb_MagazineLevel.SelectedItem);
-                Machine.cableFeeder.GetLVPosition();
-                if (!Machine.cableFeederZMotor.MoveToPosition(Machine.cableFeeder.LVPosition).Success)
-                    MtdMessageBox.Show("馬達移動失敗，請確認是否復歸完成\r\n Motor move error ,Please check initial", "移動失敗  MoveError", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Error loading IOTable.csv: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
             else
-                MtdMessageBox.Show("平台有料無法移動!!", "移動失敗", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            {
+                MessageBox.Show("IOTable.csv not found!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
 
+            // 啟動定時器以更新輸入狀態
+            var timer = new Timer { Interval = 500 }; // 每 500ms 更新
+            timer.Tick += (s, e) => UpdateAllInputs();
+            timer.Start();
         }
 
-        private void btn_gripperOpen_Click(object sender, EventArgs e)
+        private List<IOItem> LoadIOTable(string path)
         {
-            if (Machine.machineConfig.AssemType == "ACM")
+            var ioItems = new List<IOItem>();
+            var lines = File.ReadAllLines(path);
+            for (int i = 1; i < lines.Length; i++) // 跳過標頭
             {
-                gripperACtrl.MovePoint("ACM_G1Open");
-                gripperBCtrl.MovePoint("ACM_G2Open");
+                var parts = lines[i].Split(',');
+                if (parts.Length >= 4)
+                {
+                    ioItems.Add(new IOItem
+                    {
+                        Name = parts[0],
+                        Address = int.Parse(parts[1].Replace("0x", ""), System.Globalization.NumberStyles.HexNumber),
+                        Type = parts[2],
+                        IsInput = bool.Parse(parts[3])
+                    });
+                }
             }
-            else if (Machine.machineConfig.AssemType == "XMM")
+            return ioItems;
+        }
+
+        private void UpdateAllInputs()
+        {
+            foreach (Control control in _ioPanel.Controls)
             {
-                gripperACtrl.MovePoint("XMM_G1Open");
-                gripperBCtrl.MovePoint("XMM_G2Open");
+                if (control is Label label && label.Tag is int address)
+                {
+                    UpdateInputStatus(label, address);
+                }
             }
         }
 
-        private void btn_gripperPick_Click(object sender, EventArgs e)
+        private void UpdateInputStatus(Label label, int address)
         {
-            if (Machine.machineConfig.AssemType == "ACM")
-            {
-                gripperACtrl.MovePoint("ACM_G1Pick");
-                gripperBCtrl.MovePoint("ACM_G2Pick");
-            }
-            else if (Machine.machineConfig.AssemType == "XMM")
-            {
-                gripperACtrl.MovePoint("XMM_G1Pick");
-                gripperBCtrl.MovePoint("XMM_G2Pick");
-            }
+            bool state = _sensorManager.ReadInput(address); // 假設您有此方法
+            label.Text = $"{label.Text.Split(':')[0]}: {(state ? "On" : "Off")}";
+        }
+
+        private void BtnGripperOpen_Click(object sender, EventArgs e)
+        {
+            _armController.MoveGripper("GripperOpen"); // 假設您的 ArmController 有此方法
+            MessageBox.Show("Gripper opened", "Info", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void BtnGripperClose_Click(object sender, EventArgs e)
+        {
+            _armController.MoveGripper("GripperClose"); // 假設您的 ArmController 有此方法
+            MessageBox.Show("Gripper closed", "Info", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
-}
 
+    public class IOItem
+    {
+        public string Name { get; set; }
+        public int Address { get; set; }
+        public string Type { get; set; }
+        public bool IsInput { get; set; }
+    }
+}
 ```
