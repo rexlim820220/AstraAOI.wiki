@@ -1,15 +1,22 @@
-請回顧我們的需求，假設我們的IOTable內有以下的硬體清單:
-* 手臂 *1, 手臂上有汽缸(夾爪), 
-* 有一隻相機架在位置B旁邊負責拍照, 
-* 位置A有一個Sensor感應有沒有物品,
-* 位置C有一個Sensor感應有沒有物品
 
-## 需求
+    目錄: D:\AXM25組裝機\AXM_AssemMachine0923_1\ShareLibraries\packages
 
-1. 手臂需要將放在位置A的物品夾起來, 移動到位置B,  相機拍照後, 再移動到位置C, 把物品放下
-1. 接著報警請人員拿走位置C上的物品, 
-1. 重複上述動作
- 
-請在審閱一次我們的專案目錄，告訴我:
-1. 我們離預期目標完成的百分比(%)有多少?
-2. 目前的專案架構是否符合SOLID原則?
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----       2025/8/11  上午 11:14                MathNet.Numerics.4.1.0
+d-----       2025/8/11  上午 11:14                MQTTnet.4.3.7.1207
+d-----       2025/8/11  上午 11:14                MQTTnet.Extensions.ManagedClient.4.3.7.1207
+d-----       2025/8/11  上午 11:14                Newtonsoft.Json.13.0.3
+d-----       2025/8/11  上午 11:14                NModbus4.2.1.0
+d-----       2025/8/11  上午 11:14                OpenCvSharp4.4.5.3.20211228
+d-----       2025/8/11  上午 11:14                OpenCvSharp4.Extensions.4.5.3.20211228
+d-----       2025/8/11  上午 11:14                OpenCvSharp4.runtime.win.4.5.3.20211228
+d-----       2025/8/11  上午 11:14                OpenCvSharp4.Windows.4.5.3.20211228
+d-----       2025/8/11  上午 11:14                OpenCvSharp4.WpfExtensions.4.5.3.20211228
+d-----       2025/8/11  上午 11:14                System.Buffers.4.5.1
+d-----       2025/8/11  上午 11:14                System.Drawing.Common.5.0.3
+d-----       2025/8/11  上午 11:14                System.Memory.4.5.4
+d-----       2025/8/11  上午 11:14                System.Numerics.Vectors.4.5.0
+d-----       2025/8/11  上午 11:14                System.Runtime.CompilerServices.Unsafe.6.0.0
+d-----       2025/8/11  上午 11:14                System.ValueTuple.4.5.0
