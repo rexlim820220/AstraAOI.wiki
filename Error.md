@@ -1,275 +1,98 @@
 手臂需要將放在位置A的物品夾起來, 移動到位置B,  相機拍照後, 再移動到位置C, 把物品放下，接著報警請人員拿走位置C上的物品, 重複上述動作直到完成。
 
 ```
-using SharedLibraries.Core.Data;
-using SharedLibraries.Hardware.IO;
-using System;
-using System.Threading;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-
 namespace TestCsharpMotion
 {
-    public partial class Assem_Form : Form
+    partial class Assem_Form
     {
-        private readonly IOManager _ioManager;
-        private readonly ArmController _armController;
-        private readonly SensorManager _sensorManager;
-        private readonly CancellationTokenSource _cts = new();
-        private Label _lblGripperStatus;
-        private Label _lblPositionASensor;
-        private Label _lblPositionCSensor;
-        private Label _lblCameraStatus;
-        private Label _lblBuzzerStatus;
-        private TextBox _txtLog;
-        private Button _btnStart;
-        private Button _btnStop;
+        private System.ComponentModel.IContainer components = null;
 
-        public Assem_Form(IOManager ioManager, ArmController armController, SensorManager sensorManager)
+        protected override void Dispose(bool disposing)
         {
-            _ioManager = ioManager ?? throw new ArgumentNullException(nameof(ioManager));
-            _armController = armController ?? throw new ArgumentNullException(nameof(armController));
-            _sensorManager = sensorManager ?? throw new ArgumentNullException(nameof(sensorManager));
-            InitializeComponent();
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
         }
 
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Text = "Automation Control UI";
             this.Size = new System.Drawing.Size(800, 600);
 
-            // 左側：I/O 狀態面板
-            var ioPanel = new FlowLayoutPanel
-            {
-                Dock = DockStyle.Left,
-                Width = 200,
-                AutoScroll = true
-            };
+            var ioPanel = new System.Windows.Forms.FlowLayoutPanel();
+            ioPanel.Dock = System.Windows.Forms.DockStyle.Left;
+            ioPanel.Width = 200;
+            ioPanel.AutoScroll = true;
             this.Controls.Add(ioPanel);
 
-            // 中間：控制按鈕
-            _btnStart = new Button
-            {
-                Text = "Start Process",
-                Size = new System.Drawing.Size(100, 30),
-                Location = new System.Drawing.Point(220, 20)
-            };
-            _btnStart.Click += BtnStart_Click;
-            this.Controls.Add(_btnStart);
+            this._btnStart = new System.Windows.Forms.Button();
+            this._btnStart.Text = "Start Process";
+            this._btnStart.Size = new System.Drawing.Size(100, 30);
+            this._btnStart.Location = new System.Drawing.Point(220, 20);
+            this._btnStart.Click += new System.EventHandler(this.BtnStart_Click);
+            this.Controls.Add(this._btnStart);
 
-            _btnStop = new Button
-            {
-                Text = "Stop Process",
-                Size = new System.Drawing.Size(100, 30),
-                Location = new System.Drawing.Point(220, 60),
-                Enabled = false
-            };
-            _btnStop.Click += BtnStop_Click;
-            this.Controls.Add(_btnStop);
+            this._btnStop = new System.Windows.Forms.Button();
+            this._btnStop.Text = "Stop Process";
+            this._btnStop.Size = new System.Drawing.Size(100, 30);
+            this._btnStop.Location = new System.Drawing.Point(220, 60);
+            this._btnStop.Enabled = false;
+            this._btnStop.Click += new System.EventHandler(this.BtnStop_Click);
+            this.Controls.Add(this._btnStop);
 
-            // 狀態標籤
-            _lblGripperStatus = new Label
-            {
-                Text = "Gripper: Unknown",
-                Size = new System.Drawing.Size(200, 20),
-                Location = new System.Drawing.Point(220, 100)
-            };
-            this.Controls.Add(_lblGripperStatus);
+            this._lblGripperStatus = new System.Windows.Forms.Label();
+            this._lblGripperStatus.Text = "Gripper: Unknown";
+            this._lblGripperStatus.Size = new System.Drawing.Size(200, 20);
+            this._lblGripperStatus.Location = new System.Drawing.Point(220, 100);
+            this.Controls.Add(this._lblGripperStatus);
 
-            _lblPositionASensor = new Label
-            {
-                Text = "Position A Sensor: Unknown",
-                Size = new System.Drawing.Size(200, 20),
-                Location = new System.Drawing.Point(220, 130)
-            };
-            this.Controls.Add(_lblPositionASensor);
+            this._lblPositionASensor = new System.Windows.Forms.Label();
+            this._lblPositionASensor.Text = "Position A Sensor: Unknown";
+            this._lblPositionASensor.Size = new System.Drawing.Size(200, 20);
+            this._lblPositionASensor.Location = new System.Drawing.Point(220, 130);
+            this.Controls.Add(this._lblPositionASensor);
 
-            _lblPositionCSensor = new Label
-            {
-                Text = "Position C Sensor: Unknown",
-                Size = new System.Drawing.Size(200, 20),
-                Location = new System.Drawing.Point(220, 160)
-            };
-            this.Controls.Add(_lblPositionCSensor);
+            this._lblPositionCSensor = new System.Windows.Forms.Label();
+            this._lblPositionCSensor.Text = "Position C Sensor: Unknown";
+            this._lblPositionCSensor.Size = new System.Drawing.Size(200, 20);
+            this._lblPositionCSensor.Location = new System.Drawing.Point(220, 160);
+            this.Controls.Add(this._lblPositionCSensor);
 
-            _lblCameraStatus = new Label
-            {
-                Text = "Camera: Idle",
-                Size = new System.Drawing.Size(200, 20),
-                Location = new System.Drawing.Point(220, 190)
-            };
-            this.Controls.Add(_lblCameraStatus);
+            this._lblCameraStatus = new System.Windows.Forms.Label();
+            this._lblCameraStatus.Text = "Camera: Idle";
+            this._lblCameraStatus.Size = new System.Drawing.Size(200, 20);
+            this._lblCameraStatus.Location = new System.Drawing.Point(220, 190);
+            this.Controls.Add(this._lblCameraStatus);
 
-            _lblBuzzerStatus = new Label
-            {
-                Text = "Buzzer: Off",
-                Size = new System.Drawing.Size(200, 20),
-                Location = new System.Drawing.Point(220, 220)
-            };
-            this.Controls.Add(_lblBuzzerStatus);
+            this._lblBuzzerStatus = new System.Windows.Forms.Label();
+            this._lblBuzzerStatus.Text = "Buzzer: Off";
+            this._lblBuzzerStatus.Size = new System.Drawing.Size(200, 20);
+            this._lblBuzzerStatus.Location = new System.Drawing.Point(220, 220);
+            this.Controls.Add(this._lblBuzzerStatus);
 
-            // 底部：日誌區域
-            _txtLog = new TextBox
-            {
-                Multiline = true,
-                ScrollBars = ScrollBars.Vertical,
-                Size = new System.Drawing.Size(560, 300),
-                Location = new System.Drawing.Point(220, 260),
-                ReadOnly = true
-            };
-            this.Controls.Add(_txtLog);
+            this._txtLog = new System.Windows.Forms.TextBox();
+            this._txtLog.Multiline = true;
+            this._txtLog.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this._txtLog.Size = new System.Drawing.Size(560, 300);
+            this._txtLog.Location = new System.Drawing.Point(220, 260);
+            this._txtLog.ReadOnly = true;
+            this.Controls.Add(this._txtLog);
 
-            // 載入事件
-            this.Load += Assem_Form_Load;
+            this.Load += new System.EventHandler(this.Assem_Form_Load);
         }
 
-        private async void Assem_Form_Load(object sender, EventArgs e)
-        {
-            // 初始化 I/O 面板
-            foreach (var input in _ioManager.DigitalInputCollection)
-            {
-                var label = new Label
-                {
-                    Text = $"{input.Key}: Unknown",
-                    Size = new System.Drawing.Size(180, 20),
-                    Tag = input.Key
-                };
-                this.Controls.OfType<FlowLayoutPanel>().First().Controls.Add(label);
-            }
-
-            foreach (var output in _ioManager.DigitalOutputCollection)
-            {
-                var button = new Button
-                {
-                    Text = output.Key,
-                    Size = new System.Drawing.Size(180, 30),
-                    Tag = output.Key
-                };
-                button.Click += async (s, e) => await ToggleOutputAsync(output.Key);
-                this.Controls.OfType<FlowLayoutPanel>().First().Controls.Add(button);
-            }
-
-            // 啟動狀態更新計時器
-            var timer = new Timer { Interval = 500 };
-            timer.Tick += async (s, e) => await UpdateAllStatusesAsync();
-            timer.Start();
-        }
-
-        private async Task UpdateAllStatusesAsync()
-        {
-            _lblGripperStatus.Text = $"Gripper: {(_armController.IsGripperClosed ? "Closed" : "Open")}";
-            _lblPositionASensor.Text = $"Position A Sensor: {(await _sensorManager.CheckSensorAsync("PositionA_Sensor") ? "On" : "Off")}";
-            _lblPositionCSensor.Text = $"Position C Sensor: {(await _sensorManager.CheckSensorAsync("PositionC_Sensor") ? "On" : "Off")}";
-            _lblCameraStatus.Text = "Camera: Idle"; // 假設相機狀態，實際需從 Vision 模組獲取
-            _lblBuzzerStatus.Text = $"Buzzer: {(await _ioManager.DigitalOutputCollection["Safety_Buzzer"].ReadStateAsync() ? "On" : "Off")}";
-
-            foreach (Control control in this.Controls.OfType<FlowLayoutPanel>().First().Controls)
-            {
-                if (control is Label label && label.Tag is string sensorName)
-                {
-                    label.Text = $"{sensorName}: {(await _sensorManager.CheckSensorAsync(sensorName) ? "On" : "Off")}";
-                }
-            }
-        }
-
-        private async Task ToggleOutputAsync(string outputName)
-        {
-            if (_ioManager.DigitalOutputCollection.TryGetValue(outputName, out var output))
-            {
-                var result = await output.SetStateAsync(true); // 模擬手動觸發
-                if (result != ErrorCode.Success)
-                    Log($"Failed to toggle {outputName}: {ErrorMessage.GetErrorMessage(result)}");
-                else
-                    Log($"{outputName} toggled");
-            }
-        }
-
-        private async void BtnStart_Click(object sender, EventArgs e)
-        {
-            _btnStart.Enabled = false;
-            _btnStop.Enabled = true;
-            await RunAutomationProcessAsync(_cts.Token);
-        }
-
-        private void BtnStop_Click(object sender, EventArgs e)
-        {
-            _cts.Cancel();
-            _btnStart.Enabled = true;
-            _btnStop.Enabled = false;
-            Log("Process stopped");
-        }
-
-        private async Task RunAutomationProcessAsync(CancellationToken token)
-        {
-            try
-            {
-                while (!token.IsCancellationRequested)
-                {
-                    // 步驟 1：檢查位置 A
-                    if (await _sensorManager.CheckSensorAsync("PositionA_Sensor"))
-                    {
-                        Log("Item detected at Position A");
-                        // 步驟 2：移動到位置 A，閉合夾爪
-                        await _armController.MoveToPositionAsync("PositionA");
-                        var gripperResult = await _armController.CloseGripperAsync();
-                        if (gripperResult != ErrorCode.Success)
-                        {
-                            Log($"Failed to close gripper: {ErrorMessage.GetErrorMessage(gripperResult)}");
-                            continue;
-                        }
-
-                        // 步驟 3：移動到位置 B，拍照
-                        await _armController.MoveToPositionAsync("PositionB");
-                        var cameraResult = await _sensorManager.TriggerCameraAsync();
-                        if (cameraResult != ErrorCode.Success)
-                        {
-                            Log($"Failed to trigger camera: {ErrorMessage.GetErrorMessage(cameraResult)}");
-                            continue;
-                        }
-
-                        // 步驟 4：移動到位置 C，開啟夾爪
-                        await _armController.MoveToPositionAsync("PositionC");
-                        var openResult = await _armController.OpenGripperAsync();
-                        if (openResult != ErrorCode.Success)
-                        {
-                            Log($"Failed to open gripper: {ErrorMessage.GetErrorMessage(openResult)}");
-                            continue;
-                        }
-
-                        // 步驟 5：觸發報警
-                        var buzzerResult = await _ioManager.TriggerAlarmAsync("Safety_Buzzer");
-                        if (buzzerResult != ErrorCode.Success)
-                        {
-                            Log($"Failed to trigger buzzer: {ErrorMessage.GetErrorMessage(buzzerResult)}");
-                            continue;
-                        }
-
-                        Log("Cycle completed, waiting for next item...");
-                    }
-                    else
-                    {
-                        Log("No item at Position A, waiting...");
-                    }
-
-                    await Task.Delay(1000, token); // 模擬循環間隔
-                }
-            }
-            catch (OperationCanceledException)
-            {
-                // 正常取消
-            }
-            catch (Exception ex)
-            {
-                Log($"Error in automation process: {ex.Message}");
-                _btnStart.Enabled = true;
-                _btnStop.Enabled = false;
-            }
-        }
-
-        private void Log(string message)
-        {
-            _txtLog.AppendText($"{DateTime.Now:yyyy-MM-dd HH:mm:ss}: {message}{Environment.NewLine}");
-        }
+        private System.Windows.Forms.Button _btnStart;
+        private System.Windows.Forms.Button _btnStop;
+        private System.Windows.Forms.Label _lblGripperStatus;
+        private System.Windows.Forms.Label _lblPositionASensor;
+        private System.Windows.Forms.Label _lblPositionCSensor;
+        private System.Windows.Forms.Label _lblCameraStatus;
+        private System.Windows.Forms.Label _lblBuzzerStatus;
+        private System.Windows.Forms.TextBox _txtLog;
     }
 }
 ```
