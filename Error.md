@@ -1,1 +1,49 @@
-<img width="1699" height="835" alt="image" src="https://github.com/user-attachments/assets/01c0b641-9c08-423f-8bd4-2b9917bba65f" />
+Start Process
+
+Stop Process
+
+Gripper: Open
+
+Position A Sensor: Off
+
+Position C Sensor: Off
+
+Camera: Idle
+
+Buzzer: Off
+
+2025-09-30 17:27:08: No item at Position A, waiting...
+
+2025-09-30 17:27:09: No item at Position A, waiting...
+
+2025-09-30 17:27:10: No item at Position A, waiting...
+
+2025-09-30 17:27:11: No item at Position A, waiting...
+
+2025-09-30 17:27:12: No item at Position A, waiting...
+
+2025-09-30 17:27:13: No item at Position A, waiting...
+
+2025-09-30 17:27:14: No item at Position A, waiting...
+
+2025-09-30 17:27:15: No item at Position A, waiting...
+
+2025-09-30 17:27:16: Gripper toggled
+
+2025-09-30 17:27:16: No item at Position A, waiting...
+
+2025-09-30 17:27:17: No item at Position A, waiting...
+
+2025-09-30 17:27:18: No item at Position A, waiting...
+
+2025-09-30 17:27:19: Safety_Buzzer toggled
+
+2025-09-30 17:27:19: No item at Position A, waiting...
+
+2025-09-30 17:27:20: No item at Position A, waiting...
+
+2025-09-30 17:27:21: No item at Position A, waiting...
+
+2025-09-30 17:27:22: No item at Position A, waiting...
+
+2025-09-30 17:27:23: Process stopped
