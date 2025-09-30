@@ -189,6 +189,8 @@ Each sub-project (e.g., Core, Hardware) is configured for NuGet packaging:
 
 .csproj includes <Pack>true</Pack> and metadata (version, description).
 Dependencies are managed via Directory.Packages.props for consistent versioning.
+
+```
 Example .csproj for Vision:<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
@@ -201,7 +203,7 @@ Example .csproj for Vision:<Project Sdk="Microsoft.NET.Sdk">
     <PackageReference Include="SharedLibraries.Core" Version="1.0.0" />
   </ItemGroup>
 </Project>
-
+```
 
 
 Notes
@@ -211,3 +213,110 @@ Third-Party Dependencies: External DLLs (e.g., AdvMotAPI.dll, Basler.Pylon.dll) 
 Testing: Use xUnit for unit tests and a separate Integration.Tests project for end-to-end scenarios.
 
 This structure is designed to be maintainable, extensible, and ready for NuGet distribution.
+
+```
+AdvMotProject\ErrorMsg.cs:12:        public static string GetErrorMessage(uint errorCode)
+AdvMotProject\ErrorMsg.cs:15:            Boolean res = Motion.mAcm_GetErrorMessage(errorCode, ErrorMsg, 100);
+mtd-share-lib-iocontrol\IOCard\DigitalTwinDiServer.cs:18:        private const string DEFAULT_ERRORCODE = "0";
+mtd-share-lib-iocontrol\IOCard\DigitalTwinDiServer.cs:124:                             + DEFAULT_ERRORCODE;
+mtd-share-lib-iocontrol\IOCard\IOCard.cs:30:        public ErrorCode ErrorCode;
+mtd-share-lib-iocontrol\IOCard\IOCard.cs:31:        public IOCardErrorEventArgument(int cardIndex, ErrorCode errorCode) {
+mtd-share-lib-iocontrol\IOCard\IOCard.cs:33:            ErrorCode = errorCode;
+mtd-share-lib-iocontrol\IOCard\IOCard.cs:73:        protected void OnGotError(int cardIndex, ErrorCode errorCode) {
+mtd-share-lib-iocontrol\IOCard\IOCard.cs:74:            IOCardGotError?.Invoke(this, new IOCardErrorEventArgument(cardIndex, errorCode));
+mtd-share-lib-iocontrol\IOCard\IOCard.cs:88:                ErrorCode errorCode = ReadAllInputPort();
+mtd-share-lib-iocontrol\IOCard\IOCard.cs:89:                if (errorCode.Equals(ErrorCode.Success))
+mtd-share-lib-iocontrol\IOCard\IOCard.cs:99:                    OnGotError(cardIndex, errorCode);
+mtd-share-lib-iocontrol\IOCard\IOCard.cs:112:        private ErrorCode ReadAllInputPort()
+mtd-share-lib-iocontrol\IOCard\IOCard.cs:114:            ErrorCode result = ReadAllInputPort(DIValue);
+mtd-share-lib-iocontrol\IOCard\IOCard.cs:167:            ErrorCode errorCode = WriteOutputBit(ioData.Port, ioData.Bit, state);
+mtd-share-lib-iocontrol\IOCard\IOCard.cs:168:            if (!errorCode.Equals(ErrorCode.Success)) {
+mtd-share-lib-iocontrol\IOCard\IOCard.cs:169:                OnGotError(cardIndex, errorCode);
+mtd-share-lib-iocontrol\IOCard\IOCard.cs:173:        public abstract ErrorCode WriteOutputBit(byte port, int index, bool onoff);
+mtd-share-lib-iocontrol\IOCard\IOCard.cs:174:        public abstract ErrorCode ReadOutputPort(byte port, out byte value);
+mtd-share-lib-iocontrol\IOCard\IOCard.cs:175:        public abstract ErrorCode ReadOutputBit(byte port, int index, out bool onoff);
+mtd-share-lib-iocontrol\IOCard\IOCard.cs:183:        public abstract ErrorCode ReadAllOutputPort(byte[] value);
+mtd-share-lib-iocontrol\IOCard\IOCard.cs:184:        public abstract ErrorCode ReadAllInputPort(byte[] value);
+mtd-share-lib-iocontrol\IOCard\IOCard.cs:185:        public abstract ErrorCode ReadInputPort(byte port, out byte value);
+mtd-share-lib-iocontrol\IOCard\IOCard.cs:187:        public abstract ErrorCode ReadInputBit(byte port, int index, out bool onoff);
+mtd-share-lib-iocontrol\IOCard\IOCard.cs:257:                ErrorCode errorCode_DI = ReadAllInputPort();
+mtd-share-lib-iocontrol\IOCard\IOCard.cs:272:                ErrorCode errorCode_DO = ReadAllOutputPort(DOValue);
+mtd-share-lib-iocontrol\IOCard\IOCard.cs:287:                    string msg =  DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff")  + "\t" +"Card#" + this.cardIndex + "\t" + "DI_State:" + errorCode_DI + "\t" + "DI_Value:" + DI_str + "\t" + "DO_State:" + errorCode_DO + "\t" + "DO_Value:" + DO_str +"\n\r";
+mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:68:        public override Automation.BDaq.ErrorCode ReadAllInputPort(byte[] value)
+mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:72:            if (res == (int)Automation.BDaq.ErrorCode.Success)
+mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:73:                return Automation.BDaq.ErrorCode.Success;
+mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:74:            return Automation.BDaq.ErrorCode.WarningIntrNotAvailable;
+mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:84:        public override Automation.BDaq.ErrorCode ReadInputBit(byte port, int index, out bool onoff)
+mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:89:            if (res == (uint)Automation.BDaq.ErrorCode.Success)
+mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:90:                return Automation.BDaq.ErrorCode.Success;
+mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:91:            return Automation.BDaq.ErrorCode.WarningIntrNotAvailable;
+mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:94:        public override Automation.BDaq.ErrorCode ReadInputPort(byte port, out byte value)
+mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:99:            if (res == (uint)Automation.BDaq.ErrorCode.Success)
+mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:100:                return Automation.BDaq.ErrorCode.Success;
+mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:101:            return Automation.BDaq.ErrorCode.WarningIntrNotAvailable;
+mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:104:        public override Automation.BDaq.ErrorCode ReadAllOutputPort(byte[] value)
+mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:108:            if (res == (int)Automation.BDaq.ErrorCode.Success)
+mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:109:                return Automation.BDaq.ErrorCode.Success;
+mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:110:            return Automation.BDaq.ErrorCode.WarningIntrNotAvailable;
+mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:112:        public override Automation.BDaq.ErrorCode ReadOutputBit(byte port, int index, out bool onoff)
+mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:117:            if (res == (int)Automation.BDaq.ErrorCode.Success)
+mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:118:                return Automation.BDaq.ErrorCode.Success;
+mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:119:            return Automation.BDaq.ErrorCode.WarningIntrNotAvailable;
+mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:122:        public override Automation.BDaq.ErrorCode ReadOutputPort(byte port, out byte value)
+mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:127:            if (res == (int)Automation.BDaq.ErrorCode.Success)
+mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:128:                return Automation.BDaq.ErrorCode.Success;
+mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:129:            return Automation.BDaq.ErrorCode.WarningIntrNotAvailable;
+mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:132:        public override Automation.BDaq.ErrorCode WriteOutputBit(byte port, int index, bool onoff)
+mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:139:            if (res == (uint)Automation.BDaq.ErrorCode.Success)
+mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:140:                return Automation.BDaq.ErrorCode.Success;
+mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:141:            return Automation.BDaq.ErrorCode.WarningIntrNotAvailable;
+mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:180:                    if (Result != (uint)Advantech.Motion.ErrorCode.SUCCESS)
+mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:201:                    if (Result != (uint)Advantech.Motion.ErrorCode.SUCCESS)
+mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:211:                if (Result != (uint)Advantech.Motion.ErrorCode.SUCCESS)
+mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:228:            if (Result != (int)Advantech.Motion.ErrorCode.SUCCESS)
+mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:79:        public ErrorCode WriteOutputPort(byte port, byte value) {
+mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:83:        public override ErrorCode WriteOutputBit(byte port, int index, bool onoff) {
+mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:88:            ErrorCode errCode = daqDO.Write(port, value);
+mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:93:        public override ErrorCode ReadOutputPort(byte port, out byte value) {
+mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:97:        public override ErrorCode ReadOutputBit(byte port, int index, out bool onoff) {
+mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:99:            ErrorCode errorCode = daqDO.Read(port, out value);
+mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:101:            return errorCode;
+mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:112:        public override ErrorCode ReadAllInputPort(byte[] value) {
+mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:116:        public override ErrorCode ReadAllOutputPort(byte[] value)
+mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:121:        public override ErrorCode ReadInputPort(byte port, out byte value) {
+mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:125:        public override ErrorCode ReadInputBit(byte port, int index, out bool onoff) {
+mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:127:            ErrorCode error;
+mtd-share-lib-iocontrol\IOCard\VirtualIOCard.cs:35:        public override ErrorCode WriteOutputBit(byte port, int index, bool onoff) {
+mtd-share-lib-iocontrol\IOCard\VirtualIOCard.cs:36:            ErrorCode errCode = ErrorCode.Success;
+mtd-share-lib-iocontrol\IOCard\VirtualIOCard.cs:46:        public override ErrorCode ReadOutputPort(byte port, out byte value) {
+mtd-share-lib-iocontrol\IOCard\VirtualIOCard.cs:50:            return ErrorCode.Success;
+mtd-share-lib-iocontrol\IOCard\VirtualIOCard.cs:57:        public override ErrorCode ReadOutputBit(byte port, int index, out bool onoff) {
+mtd-share-lib-iocontrol\IOCard\VirtualIOCard.cs:59:            return ErrorCode.Success;
+mtd-share-lib-iocontrol\IOCard\VirtualIOCard.cs:62:        public override ErrorCode ReadAllInputPort(byte[] value) {
+mtd-share-lib-iocontrol\IOCard\VirtualIOCard.cs:64:            return ErrorCode.Success;
+mtd-share-lib-iocontrol\IOCard\VirtualIOCard.cs:66:        public override ErrorCode ReadAllOutputPort(byte[] value)
+mtd-share-lib-iocontrol\IOCard\VirtualIOCard.cs:69:            return ErrorCode.Success;
+mtd-share-lib-iocontrol\IOCard\VirtualIOCard.cs:72:        public override ErrorCode ReadInputPort(byte port, out byte value) {
+mtd-share-lib-iocontrol\IOCard\VirtualIOCard.cs:76:        public override ErrorCode ReadInputBit(byte port, int index, out bool onoff) {
+mtd-share-lib-iocontrol\IOCardCollection.cs:17:        private void OnIOCardGotError(int cardIndex, ErrorCode errorCode) {
+mtd-share-lib-iocontrol\IOCardCollection.cs:19:                IOCardGotError(this, new IOCardErrorEventArgument(cardIndex, errorCode));
+mtd-share-lib-iocontrol\IOCardCollection.cs:54:            OnIOCardGotError(e.CardIndex, e.ErrorCode);
+mtd-share-lib-motorcontrol\MotionCard.cs:59:                        } else if (result = errCode.Equals((uint)(uint)ErrorCode.SUCCESS)) {
+mtd-share-lib-motorcontrol\MotionCard.cs:68:                        if (result = errCode.Equals((uint)ErrorCode.SUCCESS)) {
+mtd-share-lib-motorcontrol\MotionCard.cs:77:                        if (result = errCode.Equals((uint)ErrorCode.SUCCESS)) {
+mtd-share-lib-motorcontrol\MotionCard.cs:87:                            if (!(result = errCode.Equals((uint)ErrorCode.SUCCESS))) {
+mtd-share-lib-motorcontrol\MotionCard.cs:130:            if (!(result = errCode.Equals((uint)ErrorCode.SUCCESS))) {
+mtd-share-lib-motorcontrol\MotorControl.cs:121:            if (!(result = errCode.Equals((uint)ErrorCode.SUCCESS))) {
+mtd-share-lib-motorcontrol\MotorControl.cs:131:            if (!(result = errCode.Equals((uint)ErrorCode.SUCCESS))) {
+mtd-share-lib-motorcontrol\MotorControl.cs:235:            if (!(result = errCode.Equals((uint)ErrorCode.SUCCESS))) {
+mtd-share-lib-motorcontrol\MotorControl.cs:245:            if (!(result = errCode.Equals((uint)ErrorCode.SUCCESS))) {
+mtd-share-lib-motorcontrol\MotorControl.cs:268:                if (!(result = errCode.Equals((uint)ErrorCode.SUCCESS)))
+mtd-share-lib-motorcontrol\MotorControl.cs:296:            if (!(result = errCode.Equals((uint)ErrorCode.SUCCESS))) {
+mtd-share-lib-motorcontrol\MotorControl.cs:304:            return errCode.Equals((uint)ErrorCode.SUCCESS);
+mtd-share-lib-motorcontrol\MotorControl.cs:312:            if (!(result = errCode.Equals((uint)ErrorCode.SUCCESS))) {
+mtd-share-lib-motorcontrol\MotorControl.cs:330:            if (!(result = errCode.Equals((uint)ErrorCode.SUCCESS))) {
+mtd-share-lib-motorcontrol\MotorControl.cs:358:            if (!(result = errCode.Equals((uint)ErrorCode.SUCCESS))) {
+mtd-share-lib-motorcontrol\MotorControl.cs:369:            if (!(result = errCode.Equals((uint)ErrorCode.SUCCESS))) {
+mtd-share-lib-motorcontrol\MotorControl.cs:401:            if (!(result = errCode.Equals((uint)ErrorCode.SUCCESS))) {
+mtd-share-lib-motorcontrol\MotorControl.cs:438:            if (!(result = errCode.Equals((uint)ErrorCode.SUCCESS))) {
+```
