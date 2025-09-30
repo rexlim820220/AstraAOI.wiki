@@ -1,42 +1,30 @@
-我想請你幫我重構`D:\TestCsharpMotion\TestCsharpMotion\StateMachine.cs`:
+我目前還有兩個錯誤，分別在`D:\TestCsharpMotion\TestCsharpMotion\Program.cs`:
 
 ```
-using SharedLibraries.Core.Data;
-using System;
-using System.Threading;
-using System.Threading.Tasks;
-
+# D:\TestCsharpMotion\TestCsharpMotion\Program.cs
 namespace TestCsharpMotion
 {
-    public enum MotionState
+    static class Program
     {
-        WaitForObjectAtA,
-        PickFromA,
-        MoveToB,
-        TakePhotoAtB,
-        MoveToC,
-        PlaceAtC,
-        AlertAndWaitClear
+        [STAThread]
+        static void Main(string[] args)
+        {
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
+            Application.Run(new Assem_Form()); // 未提供任何可對應到 'Assem_Form.Assem_Form(IOManager, ArmController, SensorManager)' 之必要型式參數 'ioManager' 的引數
+        }
     }
+}
+```
 
+和`D:\TestCsharpMotion\TestCsharpMotion\StateMachine.cs`內
+
+```
+# D:\TestCsharpMotion\TestCsharpMotion\StateMachine.cs
+namespace TestCsharpMotion
+{
     public class StateMachine
     {
-        private MotionState _currentState = MotionState.WaitForObjectAtA;
-        private readonly IOManager _ioManager;
-        private readonly ArmController _armController;
-        private readonly SensorManager _sensorManager;
-        private readonly Action<string> _logCallback;
-
-        public StateMachine(IOManager ioManager, ArmController armController, SensorManager sensorManager, Action<string> logCallback = null)
-        {
-            _ioManager = ioManager ?? throw new ArgumentNullException(nameof(ioManager));
-            _armController = armController ?? throw new ArgumentNullException(nameof(armController));
-            _sensorManager = sensorManager ?? throw new ArgumentNullException(nameof(sensorManager));
-            _logCallback = logCallback ?? (msg => Console.WriteLine(msg));
-        }
-
-        public MotionState CurrentState => _currentState;
-
         public async Task RunAsync(CancellationToken cancellationToken)
         {
             try
@@ -45,45 +33,9 @@ namespace TestCsharpMotion
                 {
                     switch (_currentState)
                     {
-                        case MotionState.WaitForObjectAtA:
-                            if (await _ioManager.HasItemAtPositionAsync("PositionA_Sensor"))
-                            {
-                                _logCallback("Item detected at Position A");
-                                _currentState = MotionState.PickFromA;
-                            }
-                            else
-                            {
-                                _logCallback("No item at Position A, waiting...");
-                                await Task.Delay(1000, cancellationToken);
-                            }
-                            break;
-
-                        case MotionState.PickFromA:
-                            var pickResult = await _armController.CloseGripperAsync();
-                            if (pickResult != ErrorCode.Success)
-                            {
-                                _logCallback($"Failed to pick from A: {ErrorMessage.GetErrorMessage(pickResult)}");
-                                _currentState = MotionState.WaitForObjectAtA;
-                                break;
-                            }
-                            _logCallback("Picked item from A");
-                            _currentState = MotionState.MoveToB;
-                            break;
-
-                        case MotionState.MoveToB:
-                            var moveToBResult = await _armController.MoveToPositionAsync("PositionB");
-                            if (moveToBResult != ErrorCode.Success)
-                            {
-                                _logCallback($"Failed to move to B: {ErrorMessage.GetErrorMessage(moveToBResult)}");
-                                _currentState = MotionState.WaitForObjectAtA;
-                                break;
-                            }
-                            _logCallback("Moved to Position B");
-                            _currentState = MotionState.TakePhotoAtB;
-                            break;
-
                         case MotionState.TakePhotoAtB:
-                            var photoResult = await _sensorManager.TriggerCameraAsync();
+                            var photoResult = await _sensorManager.TriggerCameraAsync(); //'SensorManager' 未包含 'TriggerCameraAsync' 的定義，也找不到可接受類型 'SensorManager' 第一個引數的可存取擴充方法 'TriggerCameraAsync'
+
                             if (photoResult != ErrorCode.Success)
                             {
                                 _logCallback($"Failed to take photo: {ErrorMessage.GetErrorMessage(photoResult)}");
@@ -93,70 +45,9 @@ namespace TestCsharpMotion
                             _logCallback("Photo taken at Position B");
                             _currentState = MotionState.MoveToC;
                             break;
-
-                        case MotionState.MoveToC:
-                            var moveToCResult = await _armController.MoveToPositionAsync("PositionC");
-                            if (moveToCResult != ErrorCode.Success)
-                            {
-                                _logCallback($"Failed to move to C: {ErrorMessage.GetErrorMessage(moveToCResult)}");
-                                _currentState = MotionState.WaitForObjectAtA;
-                                break;
-                            }
-                            _logCallback("Moved to Position C");
-                            _currentState = MotionState.PlaceAtC;
-                            break;
-
-                        case MotionState.PlaceAtC:
-                            var placeResult = await _armController.OpenGripperAsync();
-                            if (placeResult != ErrorCode.Success)
-                            {
-                                _logCallback($"Failed to place at C: {ErrorMessage.GetErrorMessage(placeResult)}");
-                                _currentState = MotionState.WaitForObjectAtA;
-                                break;
-                            }
-                            _logCallback("Placed item at Position C");
-                            _currentState = MotionState.AlertAndWaitClear;
-                            break;
-
-                        case MotionState.AlertAndWaitClear:
-                            var buzzerResult = await _ioManager.TriggerAlarmAsync("Safety_Buzzer");
-                            if (buzzerResult != ErrorCode.Success)
-                            {
-                                _logCallback($"Failed to trigger buzzer: {ErrorMessage.GetErrorMessage(buzzerResult)}");
-                                _currentState = MotionState.WaitForObjectAtA;
-                                break;
-                            }
-
-                            _logCallback("Buzzer triggered, waiting for item removal at Position C");
-                            while (await _ioManager.HasItemAtPositionAsync("PositionC_Sensor") && !cancellationToken.IsCancellationRequested)
-                            {
-                                _logCallback("Item still at Position C, waiting...");
-                                await Task.Delay(3000, cancellationToken);
-                            }
-                            _logCallback("Position C cleared, restarting cycle");
-                            _currentState = MotionState.WaitForObjectAtA;
-                            break;
-                    }
-                }
-            }
-            catch (OperationCanceledException)
-            {
-                _logCallback("State machine stopped");
-            }
-            catch (Exception ex)
-            {
-                _logCallback($"Error in state machine: {ex.Message}");
-                _currentState = MotionState.WaitForObjectAtA;
-            }
-        }
+        
     }
 }
 ```
 
-因為它在重構後，觸發了以下的錯誤:
-
-|嚴重性|程式碼|說明|
-|----|------|-----|
-|錯誤|CS7036|未提供任何可對應到 'ArmController.ArmController(IOManager)' 之必要型式參數 'ioManager' 的引數|
-|錯誤|CS0246|找不到類型或命名空間名稱 'CameraModule' (是否遺漏了 using 指示詞或組件參考?)|
-|錯誤|CS0246|找不到類型或命名空間名稱 'CameraModule' (是否遺漏了 using 指示詞或組件參考?)|
+請幫我修正這些錯誤，並且生成對應的git comment。
