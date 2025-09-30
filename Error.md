@@ -456,3 +456,41 @@ async Task RunIOOperation()
 ```
 
 如果你有其他檔案的具體內容或需要更詳細的程式碼範例（例如 `IOCardFactory` 或 DI 容器配置），請提供更多細節，我可以進一步協助！
+
+
+
+我注意到你不管在`RealIOCard.cs`還是`VirtualIOCard.cs`裡面的實作，都有觸發以下「警告」: CS1998 這個非同步方法缺少 'await' 運算子，因此將以同步方式執行。請考慮使用 'await' 運算子等候未封鎖的應用程式開發介面呼叫，或使用 'await Task.Run(...)' 在背景執行緒上執行 CPU-bound 工作。
+
+```
+namespace SharedLibraries.Hardware.IO
+{
+    public class RealIOCard : IIOCard
+    {
+        public async Task<ErrorCode> InitializeAsync(int cardIndex)
+        {
+            _cardIndex = cardIndex;
+            var result = _daqDI.SelectDevice(cardIndex);
+            if (result != (int)Automation.BDaq.ErrorCode.Success)
+                return ErrorCode.HardwareInitializationFailed;
+            return ErrorCode.Success;
+        }
+     }
+}
+```
+
+然後因為這個原因，以下的程式碼報錯了:
+
+```
+namespace SharedLibraries.Hardware.IO
+{
+    public class RealIOCard : IIOCard
+    {
+        public async Task<ErrorCode> ReadOutputBitAsync(byte port, int index, out bool onoff)
+        {
+            return ErrorCode.Success;
+        }
+    }
+}
+```
+
+理由是「CS1988:非同步方法不可出現 ref、in 或 out 參數」
