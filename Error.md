@@ -1,58 +1,209 @@
-謝謝你幫我生成類別`IOData`的引用，但是，`IOCard`的建構子參數，需要傳入一個用類別`CardType`宣告的變數。該類別相關的引用如下:
-```
+SharedLibraries Project Structure
+This is the restructured directory for the SharedLibraries project, designed to simplify the original robot toolkit library, improve SOLID compliance, unify naming conventions, and support NuGet packaging. The structure is organized into six main sub-projects: Core, Hardware, Motion, Vision, Robot, and Framework.
+SharedLibraries/
+│
+├── Core/
+│   ├── Core.csproj
+│   ├── Data/
+│   │   ├── BasicDataStructures.cs           # Core data types (e.g., Point, Coordinates)
+│   │   ├── ErrorInfo.cs                    # Error data structures
+│   │   ├── HardwareData.cs                 # Hardware-specific data (e.g., IOData, MotorPoint)
+│   │   └── MqttData.cs                     # MQTT communication data formats
+│   ├── Math/
+│   │   ├── Vector2.cs                      # 2D vector calculations
+│   │   ├── Vector3.cs                      # 3D vector calculations
+│   │   └── RobotMotionMath.cs              # Robot-specific math utilities
+│   ├── Tools/
+│   │   ├── JsonExtensions.cs               # JSON serialization utilities
+│   │   ├── XmlExtensions.cs                # XML processing utilities
+│   │   ├── TcpSocket.cs                    # TCP communication utilities
+│   │   └── MqttClient.cs                   # MQTT communication utilities
+│   ├── Properties/
+│   │   └── AssemblyInfo.cs
+│   ├── docs/
+│   │   └── Core.md                         # Documentation for Core module
+│   └── tests/
+│       └── Core.Tests.csproj               # Unit tests for Core
+│
+├── Hardware/
+│   ├── Hardware.csproj
+│   ├── IO/
+│   │   ├── Interfaces/
+│   │   │   ├── IIOControl.cs               # Interface for I/O operations
+│   │   │   └── IIOCard.cs                  # Interface for I/O hardware
+│   │   ├── IOControl.cs                    # I/O control logic
+│   │   ├── RealIOCard.cs                   # Real I/O hardware implementation
+│   │   └── VirtualIOCard.cs                # Virtual I/O for testing
+│   ├── Cylinder/
+│   │   ├── Interfaces/
+│   │   │   └── ICylinderControl.cs         # Interface for cylinder control
+│   │   ├── CylinderControl.cs              # Cylinder logic (e.g., 2In2Out)
+│   │   └── CylinderFactory.cs              # Factory for creating cylinders
+│   ├── Gripper/
+│   │   ├── Interfaces/
+│   │   │   ├── IGripperControl.cs          # Interface for gripper control
+│   │   │   └── IGripperModbus.cs           # Interface for Modbus-based grippers
+│   │   ├── GripperControl.cs               # Gripper logic
+│   │   └── GripperFactory.cs               # Factory for creating grippers
+│   ├── Sensor/
+│   │   ├── Interfaces/
+│   │   │   └── ISensorControl.cs           # Interface for sensors
+│   │   ├── PressureSensor.cs               # Pressure sensor logic
+│   │   └── SafetySensor.cs                 # Safety sensor logic
+│   ├── Properties/
+│   │   └── AssemblyInfo.cs
+│   ├── docs/
+│   │   └── Hardware.md                     # Documentation for Hardware module
+│   └── tests/
+│       └── Hardware.Tests.csproj           # Unit tests for Hardware
+│
+├── Motion/
+│   ├── Motion.csproj
+│   ├── Interfaces/
+│   │   ├── IMotionControl.cs               # Interface for motion control
+│   │   ├── IMotionCard.cs                  # Interface for motion cards
+│   │   └── IMotionTable.cs                 # Interface for motion tables
+│   ├── Motor/
+│   │   ├── MotorControl.cs                 # Motor control logic
+│   │   ├── MotorFactory.cs                 # Factory for motors
+│   │   ├── AdvantechCard.cs                # Advantech motion card
+│   │   └── VirtualCard.cs                  # Virtual motion card
+│   ├── MotionTable/
+│   │   ├── MotionTableControl.cs           # Motion table logic
+│   │   └── MotionTableFactory.cs           # Factory for motion tables
+│   ├── Properties/
+│   │   └── AssemblyInfo.cs
+│   ├── docs/
+│   │   └── Motion.md                       # Documentation for Motion module
+│   └── tests/
+│       └── Motion.Tests.csproj             # Unit tests for Motion
+│
+├── Vision/
+│   ├── Vision.csproj
+│   ├── Camera/
+│   │   ├── Interfaces/
+│   │   │   └── ICamera.cs                  # Interface for camera operations
+│   │   ├── HikCamera.cs                    # Hikvision camera implementation
+│   │   ├── PylonCamera.cs                  # Basler Pylon camera implementation
+│   │   └── VirtualCamera.cs                # Virtual camera for testing
+│   ├── ImageProcessing/
+│   │   ├── BasicImageProcess.cs            # Basic image processing (e.g., brightness, threshold)
+│   │   ├── BarcodeReader.cs                # 1D/2D barcode processing
+│   │   ├── EdgeDetection.cs                # Edge detection algorithms
+│   │   ├── PatternMatching.cs              # Pattern matching algorithms
+│   │   └── Calibration/
+│   │       ├── HandEyeCalibration.cs       # Hand-eye calibration logic
+│   │       └── CoordinateAlignment.cs      # Coordinate alignment logic
+│   ├── Properties/
+│   │   └── AssemblyInfo.cs
+│   ├── docs/
+│   │   └── Vision.md                       # Documentation for Vision module
+│   └── tests/
+│       └── Vision.Tests.csproj             # Unit tests for Vision
+│
+├── Robot/
+│   ├── Robot.csproj
+│   ├── Interfaces/
+│   │   ├── IRobotControl.cs                # Interface for robot control
+│   │   └── IRobotPath.cs                   # Interface for path planning
+│   ├── RobotControl/
+│   │   ├── EpsonRobot.cs                   # Epson robot implementation
+│   │   ├── NachiRobot.cs                   # Nachi robot implementation
+│   │   └── VirtualRobot.cs                 # Virtual robot for testing
+│   ├── PathPlanning/
+│   │   ├── RobotPathManager.cs             # Path planning logic
+│   │   └── PointNodeCreator.cs             # Point-based path creation
+│   ├── StateMachine/
+│   │   ├── ThreadStateMachine.cs           # Thread-based state machine
+│   │   └── ThreadStepRun.cs                # Step execution logic
+│   ├── Properties/
+│   │   └── AssemblyInfo.cs
+│   ├── docs/
+│   │   └── Robot.md                        # Documentation for Robot module
+│   └── tests/
+│       └── Robot.Tests.csproj              # Unit tests for Robot
+│
+├── Framework/
+│   ├── Framework.csproj
+│   ├── UI/
+│   │   ├── BaseControls/
+│   │   │   ├── MtdViewButton.cs            # UI button control
+│   │   │   ├── MtdViewLabel.cs             # UI label control
+│   │   │   └── MtdViewDataGridView.cs      # UI data grid control
+│   │   ├── Forms/
+│   │   │   ├── MtdFormBase.cs              # Base form for UI
+│   │   │   ├── MtdOpForm.cs                # Operation form
+│   │   │   └── Language.cs                 # Language support (en-US, zh-TW)
+│   │   └── Resources/
+│   │       ├── MtdFormBase.en-US.resx      # English resources
+│   │       └── MtdFormBase.zh-TW.resx      # Chinese resources
+│   ├── ErrorHandling/
+│   │   ├── ErrorHandler.cs                 # Error handling logic
+│   │   └── ErrorTable.cs                   # Error code definitions
+│   ├── SystemState/
+│   │   └── SystemCheck.cs                  # System state checking
+│   ├── Properties/
+│   │   └── AssemblyInfo.cs
+│   ├── docs/
+│   │   └── Framework.md                    # Documentation for Framework module
+│   └── tests/
+│       └── Framework.Tests.csproj          # Unit tests for Framework
+│
+├── docs/
+│   ├── README.md                           # Project overview and setup guide
+│   ├── GettingStarted.md                   # Guide for using the library
+│   └── APIReference.md                    # API documentation
+│
+├── Directory.Packages.props                # Central package management
+├── SharedLibraries.sln                     # Solution file
+└── tests/
+    └── Integration.Tests.csproj            # Integration tests for combined modules
 
-PS D:\AXM25組裝機> findstr /s /i /n "CardType" *.cs
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\IOCard.cs:42:        protected CardType cardType;
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\IOCard.cs:123:        public IOCard(CardType cardType, int cardIndex) {
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\IOCard.cs:125:            this.cardType = cardType;
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\IOCard.cs:136:            bool result = InitialIO(cardType);
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\IOCard.cs:164:        protected abstract bool InitialIO(CardType cardType);
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:28:        public IOCard_EtherCAT(CardType cardType, int cardIndex)
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:29:            : base(cardType, cardIndex)
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:143:        protected override bool InitialIO(CardType cardType)
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:148:                switch (cardType)
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:150:                    case CardType.AMAX_4856:
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:17:        public RealIOCard(CardType cardType, int cardIndex) : base(cardType, cardIndex) { }
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:51:        protected override bool InitialIO(CardType cardType) {
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:54:                bool isEightPortsCardType = ((cardType == CardType.PCI1754_64DI) || (cardType== CardType.PCI1758U_128DIO));
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:55:                portNumDI = isEightPortsCardType ? 8 : 4;
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:56:                switch (cardType) {
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:57:                    case CardType.PCI1733_32DI:
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:60:                    case CardType.PCI1754_64DI:
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:63:                    case CardType.PCI1756_64DIO:
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:66:                    case CardType.PCI1758U_128DIO:
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\VirtualIOCard.cs:12:        public VirtualIOCard(CardType cardType, int cardIndex, VirtualDioForm virtualDio)
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\VirtualIOCard.cs:13:            : base(cardType,cardIndex) {
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\VirtualIOCard.cs:17:        protected override bool InitialIO(CardType cardType) {
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\VirtualIOCard.cs:18:            switch (cardType) {
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\VirtualIOCard.cs:19:                case CardType.PCI1733_32DI:
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\VirtualIOCard.cs:20:                case CardType.PCI1756_64DIO:
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\VirtualIOCard.cs:23:                case CardType.PCI1754_64DI:
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\VirtualIOCard.cs:24:                case CardType.PCI1758U_128DIO:
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\VirtualIOCard.cs:27:                case CardType.AMAX_4856:
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCardCollection.cs:32:        public bool AddNewCard(CardType cardType, int cardIndex) {
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCardCollection.cs:35:            if (cardType == CardType.AMAX_4856)
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCardCollection.cs:36:                ioCard = new IOCard_EtherCAT(cardType, cardIndex);
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCardCollection.cs:38:                ioCard = new RealIOCard(cardType, cardIndex);
-AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCardCollection.cs:44:            IOCard ioCard = new VirtualIOCard(cardType, cardIndex, virtualForm);
-AXM_AssemMachine0923_1\ShareLibraries\MtdLibrary.Data\Hradware\HardwareEnum.cs:20:    public enum CardType
-AXM_AssemMachine0923_1\ShareLibraries\MtdLibrary.Data\Hradware\IOData.cs:15:        public CardType CardType;
-AXM_AssemMachine0923_1\ShareLibraries\MtdLibrary.Data\Hradware\IOData.cs:19:                      CardType type = CardType.PCI1756_64DIO)
-AXM_AssemMachine0923_1\ShareLibraries\MtdLibrary.Data\Hradware\IOData.cs:28:            CardType = type;
-AXM_AssemMachine0923_1\ShareLibraries\MtdLibrary.Data\Hradware\IOData.cs:45:        public Dictionary<int, CardType> CardIdxToType;
-AXM_AssemMachine0923_1\ShareLibraries\MtdLibrary.Data\Hradware\IOData.cs:67:                        //CardType
-AXM_AssemMachine0923_1\ShareLibraries\MtdLibrary.Data\Hradware\IOData.cs:69:                            CardIdxToType = new Dictionary<int, CardType>();
-AXM_AssemMachine0923_1\ShareLibraries\MtdLibrary.Data\Hradware\IOData.cs:71:                            CardIdxToType.Add(ioData.CardIndex, ioData.CardType);
-AXM_AssemMachine0923_1\ShareLibraries\MtdLibrary.Data\Hradware\IOData.cs:73:                        if (ioData.CardType == CardType.AMAX_4856)
-AXM_AssemMachine0923_1\ShareLibraries\MtdLibrary.Data\Hradware\IOData.cs:127:                CardType type = CardType.PCI1756_64DIO;
-AXM_AssemMachine0923_1\ShareLibraries\MtdLibrary.Data\Hradware\Motor\MotionCardSetting.cs:6:        public MotionCardType CardType { get; set; }
-AXM_AssemMachine0923_1\ShareLibraries\MtdLibrary.Data\Hradware\Motor\MotionCardSetting.cs:17:            CardType = MotionCardType.AdvantTech;
-AXM_AssemMachine0923_1\ShareLibraries\MtdLibrary.Data\Hradware\Motor\MotorEnum.cs:3:    public enum MotionCardType
-AXM_AssemMachine0923_1\ShareLibraries\MtdMotorControl\MotorFactory.cs:32:        private readonly MotionCardType advanTech = MotionCardType.AdvantTech;
-AXM_AssemMachine0923_1\ShareLibraries\MtdMotorControl\MotorFactory.cs:86:                            CardType = advanTech,
-AXM_AssemMachine0923_1\ShareLibraries\MtdMotorControl\MotorFactory.cs:155:                //if (enumObj.First().Value.Setting.CardType != motionCardSetting.CardType)
-AXM_AssemMachine0923_1\ShareLibraries\MtdMotorControl\MotorFactory.cs:168:                        switch (motionCardSetting.CardType)
-AXM_AssemMachine0923_1\ShareLibraries\MtdMotorControl\MotorFactory.cs:170:                            case MotionCardType.AdvantTech:
-```
+Structure Overview
 
-請問哪邊有關於`CardType`的定義?我沒有看到，你是否可以幫我生成一個?我一樣可以把這個定義放在`IOCard.cs`內嗎?
+Core: Core data structures, math utilities, and communication tools (e.g., JSON, XML, MQTT, TCP).
+Hardware: I/O, cylinder, gripper, and sensor control with interfaces for extensibility.
+Motion: Motor and motion table control, supporting Advantech and virtual cards.
+Vision: Camera control and image processing (barcode, edge detection, calibration).
+Robot: Robot control (Epson, Nachi) and path planning with state machine support.
+Framework: UI controls, forms, error handling, and system state management.
+docs: Centralized documentation for each module and project-wide guides.
+tests: Unit tests for each module and integration tests for cross-module functionality.
+
+Key Changes
+
+Merged Projects: Consolidated related projects (e.g., mtd-share-lib-motorcontrol, MtdMotionTableControl, MtdMotorControl into Motion).
+Unified Naming: Fixed typos (e.g., Beightness → Brightness, Morthology → Morphology) and used PascalCase consistently.
+SOLID Compliance: Introduced interfaces (e.g., ICamera, IGripperControl) to reduce coupling and improve extensibility.
+Removed Redundancies: Eliminated backup projects (e.g., mtd-share-lib-robotuilibrary_BK), unused files (e.g., pingme.txt), and Python scripts (moved to separate repository if needed).
+NuGet Support: Each sub-project is a NuGet package with dependencies defined in .csproj.
+Documentation: Added docs folder for each module and project-wide guides.
+Testing: Added unit test projects for each module and an integration test project.
+
+NuGet Packaging
+Each sub-project (e.g., Core, Hardware) is configured for NuGet packaging:
+
+.csproj includes <Pack>true</Pack> and metadata (version, description).
+Dependencies are managed via Directory.Packages.props for consistent versioning.
+Example .csproj for Vision:<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <PackageId>SharedLibraries.Vision</PackageId>
+    <Version>1.0.0</Version>
+    <Description>Vision processing and camera control library.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="SharedLibraries.Core" Version="1.0.0" />
+  </ItemGroup>
+</Project>
+
+
+
+Notes
+
+Language Support: Retained en-US and zh-TW resources in Framework/Resources.
+Third-Party Dependencies: External DLLs (e.g., AdvMotAPI.dll, Basler.Pylon.dll) are referenced as NuGet packages or included in a lib folder if proprietary.
+Testing: Use xUnit for unit tests and a separate Integration.Tests project for end-to-end scenarios.
+
+This structure is designed to be maintainable, extensible, and ready for NuGet distribution.
