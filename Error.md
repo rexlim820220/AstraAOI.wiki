@@ -1,23 +1,32 @@
-您好，
+Hello:
 
-我是技術部的同仁Pisces有兩件事想要來信請教您，是這樣的:
+The 2025 IDP has entered the development outcome submission period. Please complete the learning content and application results in My IDP - Plan Review and Development Results and submit them by September 30th. Your supervisor will review and approve them starting October 1st.
 
-我在9月23日當天早上過了上午9:30才刷進公司，理由是「當天風雨太大，出門耽誤」，但我一樣在公司待滿了8個工作小時(不含午休時間)才刷下班卡，我想問該次的出勤紀錄是否會顯示為異常?
+The system will no longer accept individual submissions of learning experiences and application results after the deadline. If you are traveling or on vacation, please complete them early.
 
-再者，經立法院2025年5月9日三讀通過《紀念日及節日實施條例》修正案，新增「4+1」天國定假日，9月29日教師節改為全國放假。但目前沒有收到Pegatron Notice相關的訊息，想確認是否有這麼一回事。
+★Phase 1 (Learning): Implementation of Development Methods
 
-感謝您抽空回覆我的問題。
+Reading Books: Please prepare your own books, such as borrowing them from friends and family, external libraries, or Pega e-Bookstore, or purchasing them yourself.
 
-Best Regards,
-張洪瑞| Pisces_Zhang
-自動化中心-技術開發處-自動化開發一部-軟體三課
-Automation Center, Automation Development Division 1, Software Section 3
- 
- 
+Participating in Internal Training:
 
-T: 886.2.81439001
- EXT:35945
-No. 96, Ligong Street, Beitou District,
- Taipei City 112, Taiwan
-112台北市北投區立功街96號
-[www.pegatroncorp.com](http://www.pegatroncorp.com/)
+Online Courses: Once your plan has been approved by your supervisor, the system will automatically register you for the course. You can click the link in the "Learning and Growth" section on the left side of the EIP to enroll. (Note: Online courses are IDP courses marked with a 0.5-hour duration.)
+
+Classroom Courses: If you are unable to attend, please modify your plan and select books, external online courses, or other learning methods. For plan modification instructions, please see this link.
+
+Learn from experts, other learning methods: arrange your own time for study.
+
+Reminder: After completing the above learning activities, you can go to My IDP - Plan Review and Development Results to complete the learning content and reflections.
+
+★Phase 2 (Application): Implement the application content
+
+Practice the application content according to the application content planned in your plan.
+After completing the above application, please go to My IDP - Plan Review and Development Results to complete and submit it before September 30, 2025 (Tuesday). (The system will not be open for submission after this date.)
+
+★2025 IDP Key Timelines: Complete plan formulation and submit for approval → Implement plan content → Complete and submit development results for approval (before 2025/9/30 24:00) → Supervisor acceptance & Feedback (October 1, 2025 - October 31, 2025)
+
+1) 請用2000中文字撰寫學習成效評估，限心得報告
+
+2) 請用500中文字撰寫發展前後的行為改變程度的主要行為自評發展前、後的行為差異
+
+3) 請用2000中文字填寫其他驗收方式
