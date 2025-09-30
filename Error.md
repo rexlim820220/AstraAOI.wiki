@@ -1,66 +1,58 @@
-我在查詢以下函式庫的內容中，希望找到有關一個類別`IOData`的引用。以下是所有相關符合的關鍵字:
-
-```
-PS D:\AXM25組裝機\AXM_AssemMachine0923_1> findstr /s /i /n "IOData" *.cs *.csproj
-ShareLibraries\mtd-share-lib-iocontrol\IOCard\IOCard.cs:21:        public bool GetBit(IOData ioData) {
-ShareLibraries\mtd-share-lib-iocontrol\IOCard\IOCard.cs:22:            byte pos = (byte)Math.Pow(2, ioData.Bit);
-ShareLibraries\mtd-share-lib-iocontrol\IOCard\IOCard.cs:23:            byte value = (byte)(pos & DIValue[ioData.Port]);
-ShareLibraries\mtd-share-lib-iocontrol\IOCard\IOCard.cs:166:        public virtual void WriteOuput(IOData ioData, bool state) {
-ShareLibraries\mtd-share-lib-iocontrol\IOCard\IOCard.cs:167:            ErrorCode errorCode = WriteOutputBit(ioData.Port, ioData.Bit, state);
-ShareLibraries\mtd-share-lib-iocontrol\IOCard\IOCard.cs:176:        public abstract void ReadInputBit(IOData ioData, out bool onoff);
-ShareLibraries\mtd-share-lib-iocontrol\IOCard\IOCard.cs:177:        public bool ReadInputBitFromAllPorts(IOData ioData) {
-ShareLibraries\mtd-share-lib-iocontrol\IOCard\IOCard.cs:179:            state = GetBitOfByte(DIValue[ioData.Port], ioData.Bit);
-ShareLibraries\mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:77:        public override void ReadInputBit(IOData ioData, out bool onoff)
-ShareLibraries\mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:80:            Motion.mAcm_DaqDiGetByte(m_DeviceHandle, ioData.Port, ref value);
-ShareLibraries\mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:81:            onoff = GetBitOfByte(value, ioData.CardIndex);
-ShareLibraries\mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:104:        public bool ReadOutputBit(IOData ioData) {
-ShareLibraries\mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:105:            return GetBitOfByte(ioData.Port, ioData.Bit);
-ShareLibraries\mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:108:        public override void ReadInputBit(IOData ioData, out bool onoff) {
-ShareLibraries\mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:109:            onoff = GetBitOfByte(DIValue[ioData.Port], ioData.Bit);
-ShareLibraries\mtd-share-lib-iocontrol\IOCard\VirtualIOCard.cs:53:        public override void ReadInputBit(IOData ioData, out bool onoff) {
-ShareLibraries\mtd-share-lib-iocontrol\IOControl.cs:24:        protected IOData ioData;
-ShareLibraries\mtd-share-lib-iocontrol\IOControl.cs:45:            ioData = ioTable.GetIOInfo ( ioName );
-ShareLibraries\mtd-share-lib-iocontrol\IOControl.cs:46:            int cardIndex = Convert.ToInt32 ( ioData.CardIndex );
-ShareLibraries\mtd-share-lib-iocontrol\IOControl.cs:64:                ioCard.ReadOutputBit(ioData.Port, ioData.Bit, out curState);
-ShareLibraries\mtd-share-lib-iocontrol\IOControl.cs:65:                ioCard.WriteOuput ( ioData, state );
-ShareLibraries\mtd-share-lib-iocontrol\IOControl.cs:71:                        ioCard.ReadOutputPort(ioData.Port, out portValue);
-ShareLibraries\mtd-share-lib-iocontrol\IOControl.cs:72:                        DigitalTwinDoTcp.GetInstance().SendDoValue(ioData.CardIndex, ioData.Port, portValue);
-ShareLibraries\mtd-share-lib-iocontrol\IOControl.cs:78:                            CardIndex = ioData.CardIndex,
-ShareLibraries\mtd-share-lib-iocontrol\IOControl.cs:79:                            Port = ioData.Port,
-ShareLibraries\mtd-share-lib-iocontrol\IOControl.cs:80:                            Bit = ioData.Bit,
-ShareLibraries\mtd-share-lib-iocontrol\IOControl.cs:112:            bool updatedState = e.GetBit(ioData);
-ShareLibraries\mtd-share-lib-iocontrol\IOControl.cs:124:                CardIndex = ioData.CardIndex,
-ShareLibraries\mtd-share-lib-iocontrol\IOControl.cs:125:                Port = ioData.Port,
-ShareLibraries\mtd-share-lib-iocontrol\IOControl.cs:126:                Bit = ioData.Bit,
-ShareLibraries\mtd-share-lib-iocontrol\IOTable.cs:4: *              IOData GetIOInfo(string IOName)
-ShareLibraries\mtd-share-lib-iocontrol\VirtualIO\VirtualDioForm.cs:46:            if(GetCardIndexInvoke() == e.IOData.CardIndex)
-ShareLibraries\mtd-share-lib-iocontrol\VirtualIO\VirtualDioForm.cs:48:                UpdateDIState(GetBitIndexInDecimal(e.IOData), e.Value);
-ShareLibraries\mtd-share-lib-iocontrol\VirtualIO\VirtualDioForm.cs:52:        private int GetBitIndexInDecimal(IOData ioData)
-ShareLibraries\mtd-share-lib-iocontrol\VirtualIO\VirtualDioForm.cs:54:            return ioData.Port * 8 + ioData.Bit;
-ShareLibraries\mtd-share-lib-iocontrol\VirtualIO\VirtualDioForm.cs:70:            foreach (KeyValuePair<string, IOData> ioContent in ioTable) {
-ShareLibraries\mtd-share-lib-iocontrol\VirtualIO\VirtualDioForm.cs:71:                IOData ioData = ioContent.Value;
-ShareLibraries\mtd-share-lib-iocontrol\VirtualIO\VirtualDioForm.cs:72:                if (ioData.CardIndex == cardNo) {
-ShareLibraries\mtd-share-lib-iocontrol\VirtualIO\VirtualDioForm.cs:73:                    int idx = ioData.Bit + ioData.Port * 8;
-ShareLibraries\mtd-share-lib-iocontrol\VirtualIO\VirtualDioForm.cs:74:                    if (ioData.IO == "I") {
-ShareLibraries\mtd-share-lib-iocontrol\VirtualIO\VirtualDioModel.cs:26:        public IOData IOData;
-ShareLibraries\mtd-share-lib-iocontrol\VirtualIO\VirtualDioModel.cs:28:        public DIUpateEventArgs(IOData ioData, bool value)
-ShareLibraries\mtd-share-lib-iocontrol\VirtualIO\VirtualDioModel.cs:30:            IOData = ioData;
-ShareLibraries\mtd-share-lib-iocontrol\VirtualIO\VirtualDioModel.cs:49:        private void OnDIStateUpdate(IOData ioData, bool state)
-ShareLibraries\mtd-share-lib-iocontrol\VirtualIO\VirtualDioModel.cs:51:            DIStateUpdate(this, new DIUpateEventArgs(ioData, state));
-ShareLibraries\mtd-share-lib-iocontrol\VirtualIO\VirtualDioModel.cs:66:                IOData data = ioTable.GetIOInfo(name);
-ShareLibraries\mtd-share-lib-iocontrol\VirtualIO\VirtualDioModel.cs:228:            OnDIStateUpdate(new IOData(CardNum, "I", (byte)port, bitIdx, ""), GetCardDi(CardNum, index));
-ShareLibraries\mtd-share-lib-iocontrol\VirtualIO\VirtualPresenter.cs:17:        private void OnDIStateUpdate(IOData ioData, bool state)
-ShareLibraries\mtd-share-lib-iocontrol\VirtualIO\VirtualPresenter.cs:19:            DIStateUpdate(this, new DIUpateEventArgs(ioData, state));
-ShareLibraries\mtd-share-lib-iocontrol\VirtualIO\VirtualPresenter.cs:38:            OnDIStateUpdate(e.IOData, e.Value);
-ShareLibraries\mtd-share-lib-mtdcomponent\Conveyor.cs:45:            IODataInit();
-ShareLibraries\mtd-share-lib-mtdcomponent\Conveyor.cs:54:            IODataInit();
-ShareLibraries\mtd-share-lib-mtdcomponent\Conveyor.cs:75:        private bool IODataInit() {
-ShareLibraries\mtd-share-lib-mtdcomponent\FailRegion.cs:93:            IODataInit ();
-ShareLibraries\mtd-share-lib-mtdcomponent\FailRegion.cs:96:        private bool IODataInit() {
-ShareLibraries\mtd-share-lib-mtdcomponent\IO_Component.cs:119:            IOData ioData = ioCardCollection.GetIOTable().GetIOInfo(name);
-ShareLibraries\mtd-share-lib-mtdcomponent\IO_Component.cs:121:            if (ioData.LinkType == IOTable.LINK_INPUTLB)
-ShareLibraries\mtd-share-lib-mtdcomponent\IO_Component.cs:127:                if (!InputLabels.ContainsKey(ioData.LinkType + name))
-ShareLibraries\mtd-share-lib-mtdcomponent\IO_Component.cs:129:                    MessageBox.Show("UI?恍銝剜銝撠??迂: " + ioData.LinkType + name, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error,
+謝謝你幫我生成類別`IOData`的引用，但是，`IOCard`的建構子參數，需要傳入一個用類別`CardType`宣告的變數。該類別相關的引用如下:
 ```
 
-請問哪邊有關於`IOData`的定義?我沒有看到，你是否可以幫我生成一個?
+PS D:\AXM25組裝機> findstr /s /i /n "CardType" *.cs
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\IOCard.cs:42:        protected CardType cardType;
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\IOCard.cs:123:        public IOCard(CardType cardType, int cardIndex) {
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\IOCard.cs:125:            this.cardType = cardType;
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\IOCard.cs:136:            bool result = InitialIO(cardType);
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\IOCard.cs:164:        protected abstract bool InitialIO(CardType cardType);
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:28:        public IOCard_EtherCAT(CardType cardType, int cardIndex)
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:29:            : base(cardType, cardIndex)
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:143:        protected override bool InitialIO(CardType cardType)
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:148:                switch (cardType)
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\IOCard_EtherCAT.cs:150:                    case CardType.AMAX_4856:
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:17:        public RealIOCard(CardType cardType, int cardIndex) : base(cardType, cardIndex) { }
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:51:        protected override bool InitialIO(CardType cardType) {
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:54:                bool isEightPortsCardType = ((cardType == CardType.PCI1754_64DI) || (cardType== CardType.PCI1758U_128DIO));
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:55:                portNumDI = isEightPortsCardType ? 8 : 4;
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:56:                switch (cardType) {
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:57:                    case CardType.PCI1733_32DI:
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:60:                    case CardType.PCI1754_64DI:
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:63:                    case CardType.PCI1756_64DIO:
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\RealIOCard.cs:66:                    case CardType.PCI1758U_128DIO:
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\VirtualIOCard.cs:12:        public VirtualIOCard(CardType cardType, int cardIndex, VirtualDioForm virtualDio)
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\VirtualIOCard.cs:13:            : base(cardType,cardIndex) {
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\VirtualIOCard.cs:17:        protected override bool InitialIO(CardType cardType) {
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\VirtualIOCard.cs:18:            switch (cardType) {
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\VirtualIOCard.cs:19:                case CardType.PCI1733_32DI:
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\VirtualIOCard.cs:20:                case CardType.PCI1756_64DIO:
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\VirtualIOCard.cs:23:                case CardType.PCI1754_64DI:
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\VirtualIOCard.cs:24:                case CardType.PCI1758U_128DIO:
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCard\VirtualIOCard.cs:27:                case CardType.AMAX_4856:
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCardCollection.cs:32:        public bool AddNewCard(CardType cardType, int cardIndex) {
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCardCollection.cs:35:            if (cardType == CardType.AMAX_4856)
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCardCollection.cs:36:                ioCard = new IOCard_EtherCAT(cardType, cardIndex);
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCardCollection.cs:38:                ioCard = new RealIOCard(cardType, cardIndex);
+AXM_AssemMachine0923_1\ShareLibraries\mtd-share-lib-iocontrol\IOCardCollection.cs:44:            IOCard ioCard = new VirtualIOCard(cardType, cardIndex, virtualForm);
+AXM_AssemMachine0923_1\ShareLibraries\MtdLibrary.Data\Hradware\HardwareEnum.cs:20:    public enum CardType
+AXM_AssemMachine0923_1\ShareLibraries\MtdLibrary.Data\Hradware\IOData.cs:15:        public CardType CardType;
+AXM_AssemMachine0923_1\ShareLibraries\MtdLibrary.Data\Hradware\IOData.cs:19:                      CardType type = CardType.PCI1756_64DIO)
+AXM_AssemMachine0923_1\ShareLibraries\MtdLibrary.Data\Hradware\IOData.cs:28:            CardType = type;
+AXM_AssemMachine0923_1\ShareLibraries\MtdLibrary.Data\Hradware\IOData.cs:45:        public Dictionary<int, CardType> CardIdxToType;
+AXM_AssemMachine0923_1\ShareLibraries\MtdLibrary.Data\Hradware\IOData.cs:67:                        //CardType
+AXM_AssemMachine0923_1\ShareLibraries\MtdLibrary.Data\Hradware\IOData.cs:69:                            CardIdxToType = new Dictionary<int, CardType>();
+AXM_AssemMachine0923_1\ShareLibraries\MtdLibrary.Data\Hradware\IOData.cs:71:                            CardIdxToType.Add(ioData.CardIndex, ioData.CardType);
+AXM_AssemMachine0923_1\ShareLibraries\MtdLibrary.Data\Hradware\IOData.cs:73:                        if (ioData.CardType == CardType.AMAX_4856)
+AXM_AssemMachine0923_1\ShareLibraries\MtdLibrary.Data\Hradware\IOData.cs:127:                CardType type = CardType.PCI1756_64DIO;
+AXM_AssemMachine0923_1\ShareLibraries\MtdLibrary.Data\Hradware\Motor\MotionCardSetting.cs:6:        public MotionCardType CardType { get; set; }
+AXM_AssemMachine0923_1\ShareLibraries\MtdLibrary.Data\Hradware\Motor\MotionCardSetting.cs:17:            CardType = MotionCardType.AdvantTech;
+AXM_AssemMachine0923_1\ShareLibraries\MtdLibrary.Data\Hradware\Motor\MotorEnum.cs:3:    public enum MotionCardType
+AXM_AssemMachine0923_1\ShareLibraries\MtdMotorControl\MotorFactory.cs:32:        private readonly MotionCardType advanTech = MotionCardType.AdvantTech;
+AXM_AssemMachine0923_1\ShareLibraries\MtdMotorControl\MotorFactory.cs:86:                            CardType = advanTech,
+AXM_AssemMachine0923_1\ShareLibraries\MtdMotorControl\MotorFactory.cs:155:                //if (enumObj.First().Value.Setting.CardType != motionCardSetting.CardType)
+AXM_AssemMachine0923_1\ShareLibraries\MtdMotorControl\MotorFactory.cs:168:                        switch (motionCardSetting.CardType)
+AXM_AssemMachine0923_1\ShareLibraries\MtdMotorControl\MotorFactory.cs:170:                            case MotionCardType.AdvantTech:
+```
+
+請問哪邊有關於`CardType`的定義?我沒有看到，你是否可以幫我生成一個?我一樣可以把這個定義放在`IOCard.cs`內嗎?
