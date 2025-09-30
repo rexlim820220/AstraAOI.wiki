@@ -1,5 +1,8 @@
-SharedLibraries Project Structure
+### SharedLibraries Project Structure
+
 This is the restructured directory for the SharedLibraries project, designed to simplify the original robot toolkit library, improve SOLID compliance, unify naming conventions, and support NuGet packaging. The structure is organized into six main sub-projects: Core, Hardware, Motion, Vision, Robot, and Framework.
+
+```
 SharedLibraries/
 │
 ├── Core/
@@ -158,6 +161,7 @@ SharedLibraries/
 ├── SharedLibraries.sln                     # Solution file
 └── tests/
     └── Integration.Tests.csproj            # Integration tests for combined modules
+```
 
 Structure Overview
 
