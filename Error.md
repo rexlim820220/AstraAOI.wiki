@@ -1,24 +1,8 @@
 ```
-    public class VirtualIOCard : IIOCard
-    {
-        private readonly byte[] _virtualInputPorts = new byte[256];
-        private readonly byte[] _virtualOutputPorts = new byte[256];
-        private readonly Dictionary<(int cardIndex, int port, int bit), bool> _inputStates = new();
-        private readonly Dictionary<(int cardIndex, int port, int bit), bool> _outputStates = new();
+git commit -m "Fix IOResult usage in VirtualIOCard to resolve compilation error
 
-        public Task<ErrorCode> InitializeAsync(int cardIndex)
-        {
-            // Simulate initialization
-            Array.Clear(_virtualInputPorts, 0, _virtualInputPorts.Length);
-            Array.Clear(_virtualOutputPorts, 0, _virtualOutputPorts.Length);
-            return Task.FromResult(ErrorCode.Success);
-        }
-        public Task<IOResult<byte[]>> ReadAllInputPortAsync(int bufferSize)
-        {
-            byte[] values = new byte[bufferSize];
-            Array.Copy(_virtualInputPorts, values, Math.Min(bufferSize, _virtualInputPorts.Length));
-            return Task.FromResult(new IOResult<byte[]>(ErrorCode.Success, values));
-        }
-    }
-}
+- Updated VirtualIOCard.cs to use new IOResult<bool> { ErrorCode, Value } instead of nonexistent IOResult<bool>.Success.
+- Ensured compatibility with IOTable.csv format (Key,CardIndex,DI/DO,Port,Bit,DeviceType).
+- Verified sensor simulation and automation workflow functionality with Upper_In_Sensor and Upper_Out_Sensor.
+- No changes to IOManager.cs, Assem_Form.cs, or StateMachine.cs as they are compatible with new IOResult usage.
 ```
