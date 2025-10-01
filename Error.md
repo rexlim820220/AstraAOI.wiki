@@ -2,124 +2,251 @@
 using SharedLibraries.Core.Data;
 using SharedLibraries.Hardware.IO;
 using System;
-using System.Collections.Generic;
-using System.IO;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace TestCsharpMotion
 {
-    public class InputControl
+    public partial class Assem_Form : Form
     {
-        private readonly IIOCard _ioCard;
-        public string Name { get; }
-        public int CardIndex { get; }
-        public int Port { get; }
-        public byte Bit { get; }
+        private readonly IOManager _ioManager;
+        private readonly ArmController _armController;
+        private readonly SensorManager _sensorManager;
+        private readonly StateMachine _stateMachine;
+        private readonly CancellationTokenSource _cts = new();
+        private Label _lblGripperStatus;
+        private Label _lblPositionASensor;
+        private Label _lblPositionCSensor;
+        private Label _lblCameraStatus;
+        private Label _lblBuzzerStatus;
+        private TextBox _txtLog;
+        private Button _btnStart;
+        private Button _btnStop;
+        private Button _btnSimulateItemA;
+        private Button _btnSimulateItemC;
 
-        public InputControl(string name, int cardIndex, int port, byte bit, IIOCard ioCard)
+        public Assem_Form(IOManager ioManager, ArmController armController, SensorManager sensorManager)
         {
-            Name = name;
-            CardIndex = cardIndex;
-            Port = port;
-            Bit = bit;
-            _ioCard = ioCard;
+            _ioManager = ioManager ?? throw new ArgumentNullException(nameof(ioManager));
+            _armController = armController ?? throw new ArgumentNullException(nameof(armController));
+            _sensorManager = sensorManager ?? throw new ArgumentNullException(nameof(sensorManager));
+            _stateMachine = new StateMachine(_ioManager, _armController, _sensorManager, Log);
+            InitializeComponent();
         }
 
-        public async Task<bool> ReadStateAsync()
+        private void InitializeComponent()
         {
-            var result = await _ioCard.ReadInputBitAsync(CardIndex, Port, Bit);
-            return result.IsSuccess ? result.Value : false;
-        }
-    }
+            this.Text = "Automation Control UI";
+            this.Size = new System.Drawing.Size(800, 600);
 
-    public class OutputControl
-    {
-        private readonly IIOCard _ioCard;
-        public string Name { get; }
-        public int CardIndex { get; }
-        public int Port { get; }
-        public byte Bit { get; }
-
-        public OutputControl(string name, int cardIndex, int port, byte bit, IIOCard ioCard)
-        {
-            Name = name;
-            CardIndex = cardIndex;
-            Port = port;
-            Bit = bit;
-            _ioCard = ioCard;
-        }
-
-        public async Task<ErrorCode> SetStateAsync(bool state)
-        {
-            return await _ioCard.WriteOutputBitAsync(CardIndex, Port, Bit, state);
-        }
-
-        public async Task<bool> ReadStateAsync()
-        {
-            var result = await _ioCard.ReadOutputBitAsync(CardIndex, Port, Bit);
-            return result.IsSuccess ? result.Value : false;
-        }
-    }
-
-    public class IOManager
-    {
-        private readonly IIOCard _ioCard;
-        public Dictionary<string, InputControl> DigitalInputCollection { get; } = new();
-        public Dictionary<string, OutputControl> DigitalOutputCollection { get; } = new();
-
-        public IOManager(string csvPath, IIOCard ioCard)
-        {
-            _ioCard = ioCard ?? throw new ArgumentNullException(nameof(ioCard));
-            LoadIOTable(csvPath);
-        }
-
-        private void LoadIOTable(string csvPath)
-        {
-            if (!File.Exists(csvPath))
-                throw new FileNotFoundException($"IOTable.csv not found at {csvPath}");
-
-            try
+            var ioPanel = new FlowLayoutPanel
             {
-                var lines = File.ReadAllLines(csvPath).Skip(1); // 跳過標頭
-                foreach (var line in lines)
+                Dock = DockStyle.Left,
+                Width = 200,
+                AutoScroll = true
+            };
+            this.Controls.Add(ioPanel);
+
+            _btnStart = new Button
+            {
+                Text = "Start Process",
+                Size = new System.Drawing.Size(100, 30),
+                Location = new System.Drawing.Point(220, 20)
+            };
+            _btnStart.Click += BtnStart_Click;
+            this.Controls.Add(_btnStart);
+
+            _btnStop = new Button
+            {
+                Text = "Stop Process",
+                Size = new System.Drawing.Size(100, 30),
+                Location = new System.Drawing.Point(220, 60),
+                Enabled = false
+            };
+            _btnStop.Click += BtnStop_Click;
+            this.Controls.Add(_btnStop);
+
+            _btnSimulateItemA = new Button
+            {
+                Text = "Simulate Item A On/Off",
+                Size = new System.Drawing.Size(150, 30),
+                Location = new System.Drawing.Point(220, 100)
+            };
+            _btnSimulateItemA.Click += BtnSimulateItemA_Click;
+            this.Controls.Add(_btnSimulateItemA);
+
+            _btnSimulateItemC = new Button
+            {
+                Text = "Simulate Item C On/Off",
+                Size = new System.Drawing.Size(150, 30),
+                Location = new System.Drawing.Point(220, 140)
+            };
+            _btnSimulateItemC.Click += BtnSimulateItemC_Click;
+            this.Controls.Add(_btnSimulateItemC);
+
+            _lblGripperStatus = new Label
+            {
+                Text = "Gripper: Unknown",
+                Size = new System.Drawing.Size(200, 20),
+                Location = new System.Drawing.Point(220, 180)
+            };
+            this.Controls.Add(_lblGripperStatus);
+
+            _lblPositionASensor = new Label
+            {
+                Text = "Position A Sensor: Unknown",
+                Size = new System.Drawing.Size(200, 20),
+                Location = new System.Drawing.Point(220, 210)
+            };
+            this.Controls.Add(_lblPositionASensor);
+
+            _lblPositionCSensor = new Label
+            {
+                Text = "Position C Sensor: Unknown",
+                Size = new System.Drawing.Size(200, 20),
+                Location = new System.Drawing.Point(220, 240)
+            };
+            this.Controls.Add(_lblPositionCSensor);
+
+            _lblCameraStatus = new Label
+            {
+                Text = "Camera: Idle",
+                Size = new System.Drawing.Size(200, 20),
+                Location = new System.Drawing.Point(220, 270)
+            };
+            this.Controls.Add(_lblCameraStatus);
+
+            _lblBuzzerStatus = new Label
+            {
+                Text = "Buzzer: Off",
+                Size = new System.Drawing.Size(200, 20),
+                Location = new System.Drawing.Point(220, 300)
+            };
+            this.Controls.Add(_lblBuzzerStatus);
+
+            _txtLog = new TextBox
+            {
+                Multiline = true,
+                ScrollBars = ScrollBars.Vertical,
+                Size = new System.Drawing.Size(560, 260),
+                Location = new System.Drawing.Point(220, 330),
+                ReadOnly = true
+            };
+            this.Controls.Add(_txtLog);
+
+            this.Load += Assem_Form_Load;
+        }
+
+        private async void Assem_Form_Load(object sender, EventArgs e)
+        {
+            foreach (var input in _ioManager.DigitalInputCollection)
+            {
+                var label = new Label
                 {
-                    var parts = line.Split(',').Select(p => p.Trim()).ToArray();
-                    if (parts.Length < 5) continue; // 確保有 5 欄
+                    Text = $"{input.Key}: Unknown",
+                    Size = new System.Drawing.Size(180, 20),
+                    Tag = input.Key
+                };
+                this.Controls.OfType<FlowLayoutPanel>().First().Controls.Add(label);
+            }
 
-                    string key = parts[0];
-                    int cardIndex = int.Parse(parts[1]);
-                    bool isInput = parts[2].Equals("I", StringComparison.OrdinalIgnoreCase);
-                    int port = int.Parse(parts[3]);
-                    byte bit = byte.Parse(parts[4]);
+            foreach (var output in _ioManager.DigitalOutputCollection)
+            {
+                var button = new Button
+                {
+                    Text = output.Key,
+                    Size = new System.Drawing.Size(180, 30),
+                    Tag = output.Key
+                };
+                button.Click += async (s, ev) => await ToggleOutputAsync(output.Key);
+                this.Controls.OfType<FlowLayoutPanel>().First().Controls.Add(button);
+            }
 
-                    if (isInput)
-                        DigitalInputCollection[key] = new InputControl(key, cardIndex, port, bit, _ioCard);
-                    else
-                        DigitalOutputCollection[key] = new OutputControl(key, cardIndex, port, bit, _ioCard);
+            var timer = new System.Windows.Forms.Timer { Interval = 500 };
+            timer.Tick += async (s, ev) => await UpdateAllStatusesAsync();
+            timer.Start();
+        }
+
+        private async Task UpdateAllStatusesAsync()
+        {
+            _lblGripperStatus.Text = $"Gripper: {(_armController.IsGripperClosed ? "Closed" : "Open")}, State: {_stateMachine.CurrentState}";
+            _lblPositionASensor.Text = $"Position A Sensor: {(await _ioManager.HasItemAtPositionAsync("PositionA_Sensor") ? "On" : "Off")}";
+            _lblPositionCSensor.Text = $"Position C Sensor: {(await _ioManager.HasItemAtPositionAsync("PositionC_Sensor") ? "On" : "Off")}";
+            _lblCameraStatus.Text = "Camera: Idle";
+            _lblBuzzerStatus.Text = $"Buzzer: {(await _ioManager.DigitalOutputCollection["Safety_Buzzer"].ReadStateAsync() ? "On" : "Off")}";
+
+            foreach (Control control in this.Controls.OfType<FlowLayoutPanel>().First().Controls)
+            {
+                if (control is Label label && label.Tag is string sensorName)
+                {
+                    label.Text = $"{sensorName}: {(await _ioManager.HasItemAtPositionAsync(sensorName) ? "On" : "Off")}";
                 }
             }
-            catch (Exception ex)
+        }
+
+        private async Task ToggleOutputAsync(string outputName)
+        {
+            if (_ioManager.DigitalOutputCollection.TryGetValue(outputName, out var output))
             {
-                throw new InvalidOperationException($"Failed to load IOTable.csv: {ex.Message}", ex);
+                var result = await output.SetStateAsync(true);
+                if (result != ErrorCode.Success)
+                    Log($"Failed to toggle {outputName}: {ErrorMessage.GetErrorMessage(result)}");
+                else
+                    Log($"{outputName} toggled");
             }
         }
 
-        public async Task<bool> HasItemAtPositionAsync(string sensorName)
+        private async void BtnStart_Click(object sender, EventArgs e)
         {
-            return DigitalInputCollection.TryGetValue(sensorName, out var input)
-                ? await input.ReadStateAsync()
-                : false;
+            _btnStart.Enabled = false;
+            _btnStop.Enabled = true;
+            await _stateMachine.RunAsync(_cts.Token);
+            _btnStart.Enabled = true;
+            _btnStop.Enabled = false;
         }
 
-        public async Task<ErrorCode> TriggerAlarmAsync(string buzzerName)
+        private void BtnStop_Click(object sender, EventArgs e)
         {
-            if (DigitalOutputCollection.TryGetValue(buzzerName, out var output))
-                return await output.SetStateAsync(true);
-            return ErrorCode.InvalidPortOrBit;
+            _cts.Cancel();
+            _cts.Dispose();
+            _cts = new CancellationTokenSource();
+            Log("Process stopped");
         }
 
-        public IIOCard GetIOCard() => _ioCard;
+        private void BtnSimulateItemA_Click(object sender, EventArgs e)
+        {
+            if (_ioManager.DigitalInputCollection.TryGetValue("PositionA_Sensor", out var input))
+            {
+                var ioCard = _ioManager.GetIOCard();
+                if (ioCard is VirtualIOCard virtualCard)
+                {
+                    bool currentState = virtualCard.GetInputState(input.CardIndex, input.Port, input.Bit);
+                    virtualCard.SetInputState(input.CardIndex, input.Port, input.Bit, !currentState);
+                    Log($"Position A Sensor set to {(!currentState ? "On" : "Off")}");
+                }
+            }
+        }
+
+        private void BtnSimulateItemC_Click(object sender, EventArgs e)
+        {
+            if (_ioManager.DigitalInputCollection.TryGetValue("PositionC_Sensor", out var input))
+            {
+                var ioCard = _ioManager.GetIOCard();
+                if (ioCard is VirtualIOCard virtualCard)
+                {
+                    bool currentState = virtualCard.GetInputState(input.CardIndex, input.Port, input.Bit);
+                    virtualCard.SetInputState(input.CardIndex, input.Port, input.Bit, !currentState);
+                    Log($"Position C Sensor set to {(!currentState ? "On" : "Off")}");
+                }
+            }
+        }
+
+        private void Log(string message)
+        {
+            _txtLog.AppendText($"{DateTime.Now:yyyy-MM-dd HH:mm:ss}: {message}{Environment.NewLine}");
+        }
     }
 }
 ```
