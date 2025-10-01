@@ -1,44 +1,23 @@
 ```
-using SharedLibraries.Core.Data;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-
-namespace SharedLibraries.Hardware.IO
-{
     public class VirtualIOCard : IIOCard
     {
+        private readonly byte[] _virtualInputPorts = new byte[256];
+        private readonly byte[] _virtualOutputPorts = new byte[256];
         private readonly Dictionary<(int cardIndex, int port, int bit), bool> _inputStates = new();
         private readonly Dictionary<(int cardIndex, int port, int bit), bool> _outputStates = new();
 
-        public async Task<IOResult<bool>> ReadInputBitAsync(int cardIndex, int port, int bit)
+        public Task<ErrorCode> InitializeAsync(int cardIndex)
         {
-            await Task.CompletedTask;
-            bool state = _inputStates.TryGetValue((cardIndex, port, bit), out var value) ? value : false;
-            return IOResult<bool>.Success(state);
+            // Simulate initialization
+            Array.Clear(_virtualInputPorts, 0, _virtualInputPorts.Length);
+            Array.Clear(_virtualOutputPorts, 0, _virtualOutputPorts.Length);
+            return Task.FromResult(ErrorCode.Success);
         }
-
-        public async Task<ErrorCode> WriteOutputBitAsync(int cardIndex, int port, int bit, bool state)
+        public Task<IOResult<byte[]>> ReadAllInputPortAsync(int bufferSize)
         {
-            await Task.CompletedTask;
-            _outputStates[(cardIndex, port, bit)] = state;
-            return ErrorCode.Success;
-        }
-
-        public async Task<IOResult<bool>> ReadOutputBitAsync(int cardIndex, int port, int bit)
-        {
-            await Task.CompletedTask;
-            bool state = _outputStates.TryGetValue((cardIndex, port, bit), out var value) ? value : false;
-            return IOResult<bool>.Success(state);
-        }
-
-        public void SetInputState(int cardIndex, int port, int bit, bool state)
-        {
-            _inputStates[(cardIndex, port, bit)] = state;
-        }
-
-        public bool GetInputState(int cardIndex, int port, int bit)
-        {
-            return _inputStates.TryGetValue((cardIndex, port, bit), out var value) ? value : false;
+            byte[] values = new byte[bufferSize];
+            Array.Copy(_virtualInputPorts, values, Math.Min(bufferSize, _virtualInputPorts.Length));
+            return Task.FromResult(new IOResult<byte[]>(ErrorCode.Success, values));
         }
     }
 }
