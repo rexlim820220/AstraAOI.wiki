@@ -22,9 +22,15 @@
 |錯誤|CS1061|'VirtualIOCard' 未包含 'GetInputState' 的定義，也找不到可接受類型 'VirtualIOCard' 第一個引數的可存取擴充方法 'GetInputState' (是否遺漏 using 指示詞或組件參考?)|
 |錯誤|CS1061|'VirtualIOCard' 未包含 'GetInputState' 的定義，也找不到可接受類型 'VirtualIOCard' 第一個引數的可存取擴充方法 'GetInputState' (是否遺漏 using 指示詞或組件參考?)|
 
-以下是同事的``內容(耦合度超嚴重，不建議照抄)，你可以找一下他是怎麼實例化`ioTable`、`virtualDioForm` = new VirtualDioForm(ioTable);
-            var ioCard = new VirtualIOCard(cardType, 0, virtualDioForm);
-            var ioManager
+我的`Program.cs`還是出現了問題，原因是因為以下幾行和SharedLibraries的介面定義的不一樣:
+
+```
+            var virtualDioForm = new VirtualDioForm(ioTable); // 未提供任何可對應到 'VirtualDioForm.VirtualDioForm(IOTable)' 之必要型式參數 'ioTable' 的引數
+            var ioCard = new VirtualIOCard(cardType, 0, virtualDioForm); // 名稱 'cardType' 不存在於目前的內容中
+            var ioManager = new IOManager("D:/TestCsharpMotion/TestCsharpMotion/IOTable.csv", ioCard); // 無法從 'IoControl.VirtualIOCard' 轉換成 'IIOCard'
+```
+
+以下是同事的`Assem_Form.cs`內容(耦合度超嚴重，不建議照抄)，你可以找一下他是怎麼實例化`ioTable`、`virtualDioForm`、`VirtualDioForm`以及`ioManager`等物件的，然後搬到我們的`Program.cs`內去。
 
 ```
 namespace AXM_AssemMachine
