@@ -1,20 +1,28 @@
+```
+<Project Sdk="Microsoft.NET.Sdk">
 
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net5.0-windows</TargetFramework>
+	<UseWindowsForms>true</UseWindowsForms>
+    <Platforms>AnyCPU;x64</Platforms>
+  </PropertyGroup>
+  
+  <ItemGroup>
+    <Reference Include="Basler.Pylon">
+   	  <HintPath>C:\Program Files\Basler\pylon 6\Development\Assemblies\Basler.Pylon\x64\Basler.Pylon.dll</HintPath>
+	  <Private>true</Private>
+    </Reference>
+	<None Include="C:\Program Files\Basler\pylon 6\Runtime\x64\PylonBase_v8_0.dll">
+	  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	</None>
+	<None Include="C:\Program Files\Basler\pylon 6\Runtime\x64\PylonC_v8_0.dll">
+	  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	</None>
+	<None Include="C:\Program Files\Basler\pylon 6\Runtime\x64\PylonCamEmu_v8_0_TL.dll">
+	  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	</None>
+  </ItemGroup>
 
-> 我這次在實作 SharedLibrary 的過程中，確實沒有完全依照 AXM 或 BU18Screw 的專案架構來設計，主要是因為我記得您一開始曾提到「可以重構自己的程式」，所以我理解成在呼叫 SharedLibrary 主體的地方可以依需求調整。這部分如果我誤解了您的意思，真的很抱歉，我會再回頭釐清您原本的設計意圖。  
->  
-> 在閱讀 SharedLibrary 的內容時，我有發現一些結構上的挑戰，導致我在開發流程中不得不做一些重構，否則會影響開發效率與維護性。以下是我觀察到的幾點，想跟您確認是否有理解偏差：
->  
-> - **結構複雜**：子專案數量較多（超過 15 個），目錄層級深，導航上比較辛苦；另外像備份專案（如 `_BK`）也會增加辨識負擔。  
-> - **命名不一致**：部分拼字錯誤與大小寫混亂，可能會影響可讀性與後續維護。  
-> - **SOLID 原則挑戰**：有些類別同時處理 UI 與硬體邏輯，或是繼承結構不易替換，這部分我有試著做一些抽象化與分離。  
-> - **測試與文件**：目前測試專案較少，文件也不完整，這讓我在理解元件用途時會有些困難。  
-> - **依賴管理**：部分 DLL 是手動放置在 bin/lib 中，未透過 NuGet 管理，可能會有版本衝突的風險。  
-> - **跨語言混用**：像 Python 腳本混入 C# 專案，這部分我不太確定是否是設計上的必要，或是暫時性的 workaround。  
->  
-> 整體來說，我覺得 SharedLibrary 的功能非常強大，也很適合工業機器人應用，但在架構設計上如果能再現代化一些（例如 DI 容器、單元測試），會更有助於後續擴充與維護。  
->  
-> 我也想請教您，目前我的架構之所以不被接受，是因為它與 AXM 或 BU18Screw 的既有模式不相容嗎？如果是的話，我可以再調整，讓它更貼近現有的設計風格。  
->  
-> 至於您提到我使用了較多的 `async/await`，我這邊的考量是為了避免像 Timer 或 I/O 操作造成主執行緒卡住。我有針對 thread-safety 和例外處理做過測試，也有確保不會在 UI thread 做跨 thread 操作。如果這部分的使用方式不符合團隊的風格，我也可以補一份簡單的設計說明，讓大家更容易理解這部分的邏輯與目的。  
->  
-> 很希望能聽聽您的建議，讓我在後續的開發中可以更貼近團隊的期待，也能維持程式的可維護性與穩定性。
+</Project>
+```
