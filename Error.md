@@ -22,37 +22,4 @@
 |錯誤|CS1061|'VirtualIOCard' 未包含 'GetInputState' 的定義，也找不到可接受類型 'VirtualIOCard' 第一個引數的可存取擴充方法 'GetInputState' (是否遺漏 using 指示詞或組件參考?)|
 |錯誤|CS1061|'VirtualIOCard' 未包含 'GetInputState' 的定義，也找不到可接受類型 'VirtualIOCard' 第一個引數的可存取擴充方法 'GetInputState' (是否遺漏 using 指示詞或組件參考?)|
 
-請問以下的錯誤要怎麼修正?
-
-```
-namespace TestCsharpMotion
-{
-    public class InputControl
-    {
-        private readonly VirtualIOCard _ioCard;
-        public string Name { get; }
-        public int CardIndex { get; }
-        public byte Port { get; }
-        public byte Bit { get; }
-        public string DeviceType { get; }
-
-        public InputControl(string name, int cardIndex, byte port, byte bit, string deviceType, VirtualIOCard ioCard)
-        {
-            Name = name;
-            CardIndex = cardIndex;
-            Port = port;
-            Bit = bit;
-            DeviceType = deviceType;
-            _ioCard = ioCard;
-        }
-
-        public async Task<bool> ReadStateAsync()
-        {
-            var result = await _ioCard.ReadInputBit(Port, out Bit); // 屬性或索引子不可以 out 或 ref 參數形式傳遞
-
-            return result.IsSuccess ? result.Value : false;
-        }
-    }
-}
-```
 
