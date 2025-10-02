@@ -22,61 +22,36 @@
 |錯誤|CS1061|'VirtualIOCard' 未包含 'GetInputState' 的定義，也找不到可接受類型 'VirtualIOCard' 第一個引數的可存取擴充方法 'GetInputState' (是否遺漏 using 指示詞或組件參考?)|
 |錯誤|CS1061|'VirtualIOCard' 未包含 'GetInputState' 的定義，也找不到可接受類型 'VirtualIOCard' 第一個引數的可存取擴充方法 'GetInputState' (是否遺漏 using 指示詞或組件參考?)|
 
+請問以下的錯誤要怎麼修正?
+
 ```
-        public async Task<ErrorCode> TriggerAlarmAsync(string buzzerName)
-        {
-            if (DigitalOutputCollection.TryGetValue(buzzerName, out var output))
-                return await output.SetStateAsync(true);
-            return ErrorCode.InvalidPortOrBit;
-        }
-```
-```
-namespace Automation.BDaq
+namespace TestCsharpMotion
 {
-    public enum ErrorCode
+    public class InputControl
     {
-        WarningIntrNotAvailable = -1610612736,
-        WarningParamOutOfRange = -1610612735,
-        WarningPropValueOutOfRange = -1610612734,
-        WarningPropValueNotSpted = -1610612733,
-        WarningPropValueConflict = -1610612732,
-        WarningVrgOfGroupNotSame = -1610612731,
-        ErrorHandleNotValid = -536870912,
-        ErrorParamOutOfRange = -536870911,
-        ErrorParamNotSpted = -536870910,
-        ErrorParamFmtUnexpted = -536870909,
-        ErrorMemoryNotEnough = -536870908,
-        ErrorBufferIsNull = -536870907,
-        ErrorBufferTooSmall = -536870906,
-        ErrorDataLenExceedLimit = -536870905,
-        ErrorFuncNotSpted = -536870904,
-        ErrorEventNotSpted = -536870903,
-        ErrorPropNotSpted = -536870902,
-        ErrorPropReadOnly = -536870901,
-        ErrorPropValueConflict = -536870900,
-        ErrorPropValueOutOfRange = -536870899,
-        ErrorPropValueNotSpted = -536870898,
-        ErrorPrivilegeNotHeld = -536870897,
-        ErrorPrivilegeNotAvailable = -536870896,
-        ErrorDriverNotFound = -536870895,
-        ErrorDriverVerMismatch = -536870894,
-        ErrorDriverCountExceedLimit = -536870893,
-        ErrorDeviceNotOpened = -536870892,
-        ErrorDeviceNotExist = -536870891,
-        ErrorDeviceUnrecognized = -536870890,
-        ErrorConfigDataLost = -536870889,
-        ErrorFuncNotInited = -536870888,
-        ErrorFuncBusy = -536870887,
-        ErrorIntrNotAvailable = -536870886,
-        ErrorDmaNotAvailable = -536870885,
-        ErrorDeviceIoTimeOut = -536870884,
-        ErrorSignatureNotMatch = -536870883,
-        ErrorFuncConflictWithBfdAi = -536870882,
-        ErrorVrgNotAvailableInSeMode = -536870881,
-        ErrorVrgNotAvailableIn50ohmMode = -536870880,
-        ErrorCouplingNotAvailableIn50ohmMode = -536870879,
-        ErrorUndefined = -536805377,
-        Success = 0
+        private readonly VirtualIOCard _ioCard;
+        public string Name { get; }
+        public int CardIndex { get; }
+        public byte Port { get; }
+        public byte Bit { get; }
+        public string DeviceType { get; }
+
+        public InputControl(string name, int cardIndex, byte port, byte bit, string deviceType, VirtualIOCard ioCard)
+        {
+            Name = name;
+            CardIndex = cardIndex;
+            Port = port;
+            Bit = bit;
+            DeviceType = deviceType;
+            _ioCard = ioCard;
+        }
+
+        public async Task<bool> ReadStateAsync()
+        {
+            var result = await _ioCard.ReadInputBit(Port, out Bit); // 屬性或索引子不可以 out 或 ref 參數形式傳遞
+
+            return result.IsSuccess ? result.Value : false;
+        }
     }
 }
 ```
