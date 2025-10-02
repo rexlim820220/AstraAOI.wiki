@@ -23,62 +23,57 @@
 |錯誤|CS1061|'VirtualIOCard' 未包含 'GetInputState' 的定義，也找不到可接受類型 'VirtualIOCard' 第一個引數的可存取擴充方法 'GetInputState' (是否遺漏 using 指示詞或組件參考?)|
 
 ```
-namespace TestCsharpMotion
+#region 組件 Automation.BDaq, Version=1.0.1.0, Culture=neutral, PublicKeyToken=463f5928d60183a0
+// D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-iocontrol\lib\Automation.BDaq.dll
+#endregion
+
+namespace Automation.BDaq
 {
-    public class IOManager
+    public enum ErrorCode
     {
-        private readonly VirtualIOCard _ioCard;
-        public Dictionary<string, InputControl> DigitalInputCollection { get; } = new Dictionary<string, InputControl>();
-        public Dictionary<string, OutputControl> DigitalOutputCollection { get; } = new Dictionary<string, OutputControl>();
-        public IOManager(VirtualIOCard ioCard)
-        {
-            _ioCard = ioCard ?? throw new ArgumentNullException(nameof(ioCard));
-            LoadIOTable();
-        }
-        private void LoadIOTable()
-        {
-            string csvPath = "D:/TestCsharpMotion/TestCsharpMotion/IOTable.csv"; // 硬編碼路徑
-            if (!File.Exists(csvPath))
-                throw new FileNotFoundException($"IOTable.csv not found at {csvPath}");
-            try
-            {
-                var lines = File.ReadAllLines(csvPath).Skip(1);
-                foreach (var line in lines)
-                {
-                    var parts = line.Split(',').Select(p => p.Trim()).ToArray();
-                    if (parts.Length < 6) continue; // 確保有 6 欄
-                    string key = parts[0];
-                    int cardIndex = int.Parse(parts[1]);
-                    bool isInput = parts[2].Equals("I", StringComparison.OrdinalIgnoreCase);
-                    int port = int.Parse(parts[3]);
-                    byte bit = byte.Parse(parts[4]);
-                    string deviceType = parts[5];
-                    if (isInput)
-                        DigitalInputCollection[key] = new InputControl(key, cardIndex, port, bit, deviceType, _ioCard);
-                    else
-                        DigitalOutputCollection[key] = new OutputControl(key, cardIndex, port, bit, deviceType, _ioCard);
-                }
-            }
-            catch (Exception ex)
-            {
-                throw new InvalidOperationException($"Failed to load IOTable.csv: {ex.Message}", ex);
-            }
-        }
-        public async Task<bool> HasItemAtPositionAsync(string sensorName)
-        {
-            return DigitalInputCollection.TryGetValue(sensorName, out var input)
-                ? await input.ReadStateAsync()
-                : false;
-        }
-        public async Task<ErrorCode> TriggerAlarmAsync(string buzzerName)
-        {
-            if (DigitalOutputCollection.TryGetValue(buzzerName, out var output))
-                return await output.SetStateAsync(true);
-            return ErrorCode.InvalidPortOrBit;
-        }
-        public VirtualIOCard GetIOCard() => _ioCard;
+        WarningIntrNotAvailable = -1610612736,
+        WarningParamOutOfRange = -1610612735,
+        WarningPropValueOutOfRange = -1610612734,
+        WarningPropValueNotSpted = -1610612733,
+        WarningPropValueConflict = -1610612732,
+        WarningVrgOfGroupNotSame = -1610612731,
+        ErrorHandleNotValid = -536870912,
+        ErrorParamOutOfRange = -536870911,
+        ErrorParamNotSpted = -536870910,
+        ErrorParamFmtUnexpted = -536870909,
+        ErrorMemoryNotEnough = -536870908,
+        ErrorBufferIsNull = -536870907,
+        ErrorBufferTooSmall = -536870906,
+        ErrorDataLenExceedLimit = -536870905,
+        ErrorFuncNotSpted = -536870904,
+        ErrorEventNotSpted = -536870903,
+        ErrorPropNotSpted = -536870902,
+        ErrorPropReadOnly = -536870901,
+        ErrorPropValueConflict = -536870900,
+        ErrorPropValueOutOfRange = -536870899,
+        ErrorPropValueNotSpted = -536870898,
+        ErrorPrivilegeNotHeld = -536870897,
+        ErrorPrivilegeNotAvailable = -536870896,
+        ErrorDriverNotFound = -536870895,
+        ErrorDriverVerMismatch = -536870894,
+        ErrorDriverCountExceedLimit = -536870893,
+        ErrorDeviceNotOpened = -536870892,
+        ErrorDeviceNotExist = -536870891,
+        ErrorDeviceUnrecognized = -536870890,
+        ErrorConfigDataLost = -536870889,
+        ErrorFuncNotInited = -536870888,
+        ErrorFuncBusy = -536870887,
+        ErrorIntrNotAvailable = -536870886,
+        ErrorDmaNotAvailable = -536870885,
+        ErrorDeviceIoTimeOut = -536870884,
+        ErrorSignatureNotMatch = -536870883,
+        ErrorFuncConflictWithBfdAi = -536870882,
+        ErrorVrgNotAvailableInSeMode = -536870881,
+        ErrorVrgNotAvailableIn50ohmMode = -536870880,
+        ErrorCouplingNotAvailableIn50ohmMode = -536870879,
+        ErrorUndefined = -536805377,
+        Success = 0
     }
 }
 ```
 
-<img width="1114" height="157" alt="{E39FA711-2E87-43DB-8C45-838A71588C99}" src="https://github.com/user-attachments/assets/f9fbd102-07e5-49e5-974f-65df9bfff53a" />
