@@ -23,10 +23,14 @@
 |錯誤|CS1061|'VirtualIOCard' 未包含 'GetInputState' 的定義，也找不到可接受類型 'VirtualIOCard' 第一個引數的可存取擴充方法 'GetInputState' (是否遺漏 using 指示詞或組件參考?)|
 
 ```
-#region 組件 Automation.BDaq, Version=1.0.1.0, Culture=neutral, PublicKeyToken=463f5928d60183a0
-// D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-iocontrol\lib\Automation.BDaq.dll
-#endregion
-
+        public async Task<ErrorCode> TriggerAlarmAsync(string buzzerName)
+        {
+            if (DigitalOutputCollection.TryGetValue(buzzerName, out var output))
+                return await output.SetStateAsync(true);
+            return ErrorCode.InvalidPortOrBit;
+        }
+```
+```
 namespace Automation.BDaq
 {
     public enum ErrorCode
