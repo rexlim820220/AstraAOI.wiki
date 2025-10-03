@@ -92,4 +92,57 @@ git commit -m "Fix virtualDio access in Assem_Form.cs by adding public methods t
 - Tested sensor simulation and automation flow with IOTable.csv (Upper_In_Sensor, Upper_Out_Sensor).
 ```
 
-全く思たないでください
+
+|嚴重性|程式碼|說明|專案|檔案|行|隱藏項目狀態|
+|-----|-----|---|---|----|--|----------|
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\MtdMotorControl\bin\Debug\MtdMotorControl.dll|MtdFramework|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdframework\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\MtdLibrary.Tool\bin\Debug\MtdLibrary.Tool.dll|MtdLibrary.Data|D:\TestCsharpMotion\SharedLibraries\MtdLibrary.Data\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\MtdLibrary.Tool\bin\Debug\MtdLibrary.Tool.dll|MtdLibrary.MqttComm|D:\TestCsharpMotion\SharedLibraries\MtdLibrary.MqttComm\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\MtdLibrary.Tool\bin\Debug\MtdLibrary.Tool.dll|MtdLibrary|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdlibrary\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\MtdLibrary.Tool\bin\Debug\MtdLibrary.Tool.dll|IoControl|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-iocontrol\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\MtdLibrary.Tool\bin\Debug\MtdLibrary.Tool.dll|MtdComponent|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdcomponent\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\MtdLibrary.Tool\bin\Debug\MtdLibrary.Tool.dll|MtdFramework|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdframework\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\MtdLibrary.Tool\bin\Debug\MtdLibrary.Tool.dll|MtdCV|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdcv\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\MtdLibrary.Tool\bin\Debug\MtdLibrary.Tool.dll|MotorControl|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-motorcontrol\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\MtdLibrary.Tool\bin\Debug\MtdLibrary.Tool.dll|MtdElectricGripper|D:\TestCsharpMotion\SharedLibraries\MtdElectricGripper\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\MtdLibrary.MqttComm\bin\Debug\MtdLibrary.MqttComm.dll|MtdLibrary|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdlibrary\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\MtdLibrary.MqttComm\bin\Debug\MtdLibrary.MqttComm.dll|IoControl|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-iocontrol\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\MtdLibrary.MqttComm\bin\Debug\MtdLibrary.MqttComm.dll|MtdComponent|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdcomponent\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\MtdLibrary.MqttComm\bin\Debug\MtdLibrary.MqttComm.dll|MtdFramework|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdframework\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\MtdLibrary.MqttComm\bin\Debug\MtdLibrary.MqttComm.dll|MtdStateMachine|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdstatemachine\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\MtdLibrary.MqttComm\bin\Debug\MtdLibrary.MqttComm.dll|TestCsharpMotion|D:\TestCsharpMotion\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\MtdLibrary.DisplayControl.Base\bin\Debug\MtdLibrary.DisplayControl.Base.dll|MtdFramework|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdframework\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\MtdLibrary.DisplayControl.Base\bin\Debug\MtdLibrary.DisplayControl.Base.dll|MtdCV|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdcv\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\MtdLibrary.DisplayControl.Base\bin\Debug\MtdLibrary.DisplayControl.Base.dll|MtdStateMachine|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdstatemachine\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\MtdLibrary.DisplayControl.Base\bin\Debug\MtdLibrary.DisplayControl.Base.dll|MtdElectricGripper|D:\TestCsharpMotion\SharedLibraries\MtdElectricGripper\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\MtdLibrary.Data\bin\Debug\MtdLibrary.Data.dll|MtdLibrary.MqttComm|D:\TestCsharpMotion\SharedLibraries\MtdLibrary.MqttComm\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\MtdLibrary.Data\bin\Debug\MtdLibrary.Data.dll|MtdLibrary|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdlibrary\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\MtdLibrary.Data\bin\Debug\MtdLibrary.Data.dll|IoControl|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-iocontrol\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\MtdLibrary.Data\bin\Debug\MtdLibrary.Data.dll|MtdComponent|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdcomponent\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\MtdLibrary.Data\bin\Debug\MtdLibrary.Data.dll|MtdFramework|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdframework\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\MtdLibrary.Data\bin\Debug\MtdLibrary.Data.dll|MtdCV|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdcv\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\MtdLibrary.Data\bin\Debug\MtdLibrary.Data.dll|MtdStateMachine|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdstatemachine\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\MtdLibrary.Data\bin\Debug\MtdLibrary.Data.dll|MtdElectricGripper|D:\TestCsharpMotion\SharedLibraries\MtdElectricGripper\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\MtdLibrary.Data\bin\Debug\MtdLibrary.Data.dll|TestCsharpMotion|D:\TestCsharpMotion\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\MtdElectricGripper\bin\Debug\MtdElectricGripper.dll|TestCsharpMotion|D:\TestCsharpMotion\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\MtdEditor.Library.VisionAlignment\bin\Debug\MtdVisionAlignment.dll|TestCsharpMotion|D:\TestCsharpMotion\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdstatemachine\bin\Debug\MtdStateMachine.dll|MotorControl|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-motorcontrol\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdstatemachine\bin\Debug\MtdStateMachine.dll|TestCsharpMotion|D:\TestCsharpMotion\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdlibrary\bin\Debug\MtdLibrary.dll|IoControl|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-iocontrol\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdlibrary\bin\Debug\MtdLibrary.dll|MtdComponent|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdcomponent\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdlibrary\bin\Debug\MtdLibrary.dll|MtdFramework|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdframework\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdlibrary\bin\Debug\MtdLibrary.dll|MtdCV|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdcv\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdlibrary\bin\Debug\MtdLibrary.dll|MtdStateMachine|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdstatemachine\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdlibrary\bin\Debug\MtdLibrary.dll|MotorControl|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-motorcontrol\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdlibrary\bin\Debug\MtdLibrary.dll|TestCsharpMotion|D:\TestCsharpMotion\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdframework\bin\Debug\MtdFramework.dll|MtdCV|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdcv\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdframework\bin\Debug\MtdFramework.dll|MtdStateMachine|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdstatemachine\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdframework\bin\Debug\MtdFramework.dll|TestCsharpMotion|D:\TestCsharpMotion\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdcv\bin\Debug\MtdCV.dll|TestCsharpMotion|D:\TestCsharpMotion\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdcomponent\bin\Debug\MtdComponent.dll|MtdFramework|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdframework\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdcomponent\bin\Debug\MtdComponent.dll|TestCsharpMotion|D:\TestCsharpMotion\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-motorcontrol\bin\Debug\MotorControl.dll|TestCsharpMotion|D:\TestCsharpMotion\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-iocontrol\bin\x64\Debug\IoControl.dll|MtdComponent|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdcomponent\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-iocontrol\bin\x64\Debug\IoControl.dll|MtdFramework|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdframework\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-iocontrol\bin\x64\Debug\IoControl.dll|MtdCV|D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-mtdcv\CSC|1|作用中
+|錯誤|CS0006|找不到中繼資料檔 D:\TestCsharpMotion\SharedLibraries\mtd-share-lib-iocontrol\bin\x64\Debug\IoControl.dll|TestCsharpMotion|D:\TestCsharpM
