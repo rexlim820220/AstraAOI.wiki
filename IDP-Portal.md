@@ -1,215 +1,26 @@
+在`TY_AXM25Form.cs`中，以下的語法:
+
 ```
-using System;
-using System.Threading;
-using AutoProcess;
-using MtdFramework;
-using System.Windows.Forms;
-
-namespace TestCsharpMotion
-{
-    public class SimpleArmMachine : ThreadStateMachine
-    {
-        private readonly SimpleIOManager _ioManager;
-        private readonly SimpleCamera _camera;
-        private readonly Assem_Form _mainForm;
-        private bool _running;
-
-        public string GripperStatus { get; private set; } = "Unknown";
-        public event EventHandler<StateChangeEventArgs> StateChanged;
-
-        public enum State_Arm
+        private void Assem_Form_Load(object sender, EventArgs e)
         {
-            Idle,
-            WaitForObjectAtA,
-            PickObject,
-            MoveToB,
-            CapturePhoto,
-            MoveToC,
-            PlaceObject,
-            ActivateBuzzer
-        }
-
-        private State_Arm _autoState = State_Arm.Idle;
-        protected override object AutoState
-        {
-            get => _autoState;
-            set => _autoState = (State_Arm)value;
-        }
-
-        public enum ErrorState_Arm
-        {
-            None,
-            SafetyTriggered,
-            GripperError
-        }
-
-        private ErrorState_Arm _errorState = ErrorState_Arm.None;
-        protected override object ErrorState
-        {
-            get => _errorState;
-            set => _errorState = (ErrorState_Arm)value;
-        }
-
-        public SimpleArmMachine(string name, AlarmState alarm, int alarmID, Assem_Form mainForm, MtdEquipmentBaseInterface equipment, SimpleIOManager ioManager, SimpleCamera camera)
-            : base(name, alarm, alarmID, mainForm, equipment, null)
-        {
-            _ioManager = ioManager;
-            _camera = camera;
-            _mainForm = mainForm;
-            threadStepRun = new ThreadStepRun(typeof(State_Arm));
-        }
-
-        public override bool IsReady()
-        {
-            if (_ioManager.GetInputStatus("Safety_EmergencyStop") || _ioManager.GetInputStatus("Safety_DoorSensor"))
+            // 動態生成 I/O 元件
+            foreach (var input in _ioManager.DigitalInputCollection)
             {
-                ShowMessegeBoxForResetError("安全門或急停觸發");
-                return false;
-            }
-            if (!_ioManager.GetOutputStatus("Gripper"))
-            {
-                _ioManager.SetOutputStatus("Gripper", false);
-                GripperStatus = "Open";
-            }
-            _ioManager.SetOutputStatus("Safety_Buzzer", false);
-            _autoState = State_Arm.WaitForObjectAtA;
-            return true;
-        }
-
-        protected override void WriteLogWhenAuto(object state, string optionalString)
-        {
-            switch ((State_Arm)state)
-            {
-                case State_Arm.WaitForObjectAtA:
-                    msgLog.MotionLog("手臂", Categories.ROBOT, "", "等待位置 A 物品", false);
-                    break;
-                case State_Arm.PickObject:
-                    msgLog.MotionLog("手臂", Categories.ROBOT, "", "在位置 A 夾取", false);
-                    break;
-                case State_Arm.MoveToB:
-                    msgLog.MotionLog("手臂", Categories.ROBOT, "", "移動至位置 B", false);
-                    break;
-                case State_Arm.CapturePhoto:
-                    msgLog.MotionLog("手臂", Categories.ROBOT, "", "拍照", false);
-                    break;
-                case State_Arm.MoveToC:
-                    msgLog.MotionLog("手臂", Categories.ROBOT, "", "移動至位置 C", false);
-                    break;
-                case State_Arm.PlaceObject:
-                    msgLog.MotionLog("手臂", Categories.ROBOT, "", "在位置 C 放置", false);
-                    break;
-                case State_Arm.ActivateBuzzer:
-                    msgLog.MotionLog("手臂", Categories.ROBOT, "", "啟動報警器", false);
-                    break;
-            }
-            StateChanged?.Invoke(this, new StateChangeEventArgs(((State_Arm)state).ToString()));
-        }
-
-        protected override void AutoSequence()
-        {
-            switch (_autoState)
-            {
-                case State_Arm.Idle:
-                    break;
-                case State_Arm.WaitForObjectAtA:
-                    if (_ioManager.GetInputStatus("Upper_In_Sensor"))
+                var label = new IoControl.InputLabel
+                {
+                    Name = $"inputLB_{input.Key}",
+                    InputLabelText = input.Key switch
                     {
-                        GoToNewAutoState(State_Arm.PickObject);
-                    }
-                    break;
-                case State_Arm.PickObject:
-                    if (_ioManager.GetInputStatus("Safety_EmergencyStop") || _ioManager.GetInputStatus("Safety_DoorSensor"))
-                    {
-                        GoToErrorState(ErrorState_Arm.SafetyTriggered);
-                        break;
-                    }
-                    _ioManager.SetOutputStatus("Gripper", true);
-                    GripperStatus = "Closed";
-                    Thread.Sleep(500);
-                    GoToNewAutoState(State_Arm.MoveToB);
-                    break;
-                case State_Arm.MoveToB:
-                    if (_ioManager.GetInputStatus("Safety_EmergencyStop") || _ioManager.GetInputStatus("Safety_DoorSensor"))
-                    {
-                        GoToErrorState(ErrorState_Arm.SafetyTriggered);
-                        break;
-                    }
-                    Thread.Sleep(1000);
-                    GoToNewAutoState(State_Arm.CapturePhoto);
-                    break;
-                case State_Arm.CapturePhoto:
-                    _camera.Capture();
-                    Thread.Sleep(500);
-                    GoToNewAutoState(State_Arm.MoveToC);
-                    break;
-                case State_Arm.MoveToC:
-                    if (_ioManager.GetInputStatus("Safety_EmergencyStop") || _ioManager.GetInputStatus("Safety_DoorSensor"))
-                    {
-                        GoToErrorState(ErrorState_Arm.SafetyTriggered);
-                        break;
-                    }
-                    Thread.Sleep(1000);
-                    GoToNewAutoState(State_Arm.PlaceObject);
-                    break;
-                case State_Arm.PlaceObject:
-                    _ioManager.SetOutputStatus("Gripper", false);
-                    GripperStatus = "Open";
-                    Thread.Sleep(500);
-                    GoToNewAutoState(State_Arm.ActivateBuzzer);
-                    break;
-                case State_Arm.ActivateBuzzer:
-                    _ioManager.SetOutputStatus("Safety_Buzzer", true);
-                    Thread.Sleep(500);
-                    _ioManager.SetOutputStatus("Safety_Buzzer", false);
-                    GoToNewAutoState(State_Arm.WaitForObjectAtA);
-                    break;
-            }
-        }
+                        "Safety_EmergencyStop" => "急停",
+                        "Safety_DoorSensor" => "安全門",
+                        "Upper_In_Sensor" => "位置 A 感測器",
+                        "Upper_Out_Sensor" => "位置 C 感測器",
+                        _ => input.Key
+                    },
+```
 
-        protected override void WriteLogWhenError(object errorState, out ErrInfo errInfo, string optionalString)
-        {
-            switch ((ErrorState_Arm)errorState)
-            {
-                case ErrorState_Arm.SafetyTriggered:
-                    errInfo = errTable.CreateError("A0001", "安全門或急停觸發");
-                    break;
-                case ErrorState_Arm.GripperError:
-                    errInfo = errTable.CreateError("A0002", "夾爪操作異常");
-                    break;
-                default:
-                    errInfo = ErrorInfo.Create(Levels.ERROR, Categories.ROBOT, "未知錯誤", $"找不到 {errorState} 的錯誤碼");
-                    break;
-            }
-        }
+觸發了以下的錯誤(CS8370):
 
-        protected override void ErrorHandle()
-        {
-            switch (_errorState)
-            {
-                case ErrorState_Arm.SafetyTriggered:
-                case ErrorState_Arm.GripperError:
-                    if (GetErrorMsgDialogResult() == DialogResult.Retry)
-                        GoBackToAutoFromError();
-                    break;
-            }
-        }
-
-        public override void Stop()
-        {
-            _running = false;
-            _ioManager.SetOutputStatus("Gripper", false);
-            _ioManager.SetOutputStatus("Safety_Buzzer", false);
-            GripperStatus = "Open";
-            _autoState = State_Arm.Idle;
-            StateChanged?.Invoke(this, new StateChangeEventArgs("Process stopped"));
-            base.stop_basic();
-        }
-    }
-
-    public class StateChangeEventArgs : EventArgs
-    {
-        public string Message { get; }
-        public StateChangeEventArgs(string message) => Message = message;
-    }
-}
+```
+在 C# 7.3 中無法使用 '遞迴模式' 功能。請使用語言版本 8.0 或更高的版本。
 ```
