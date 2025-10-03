@@ -1,31 +1,43 @@
-```
-private void Assem_Form_Load(object sender, EventArgs e)
-{
-    // 動態生成 I/O 元件
-    foreach (var input in _ioManager.DigitalInputCollection)
-    {
-        var label = new IoControl.InputLabel
-        {
-            Name = $"inputLB_{input.Key}",
-            InputLabelText = GetInputLabelText(input.Key)
-        };
-    }
-}
+這兩個部分也幫我改一下，好嗎?
 
-private string GetInputLabelText(string key)
-{
-    switch (key)
-    {
-        case "Safety_EmergencyStop":
-            return "急停";
-        case "Safety_DoorSensor":
-            return "安全門";
-        case "Upper_In_Sensor":
-            return "位置 A 感測器";
-        case "Upper_Out_Sensor":
-            return "位置 C 感測器";
-        default:
-            return key;
-    }
-}
+```
+foreach (var output in _ioManager.DigitalOutputCollection)
+            {
+                if (output.DeviceType == "cylinderCTRL_")
+                {
+                    var cylinder = new MtdComponent.CylinderControl
+                    {
+                        Name = $"cylinderCTRL_{output.Key}",
+                        CylinderDisplayText = output.Key switch
+                        {
+                            "Gripper" => "夾爪",
+                            _ => output.Key
+                        },
+                        CheckBoxInText = "開",
+                        CheckBoxOutText = "夾",
+                        CheckBoxReleaseText = "Release",
+                        Location = new System.Drawing.Point(20, 20 + 40 * dioPage.Controls.Count),
+                        Size = new System.Drawing.Size(150, 96),
+                    };
+                    dioPage.Controls.Add(cylinder);
+                }
+                else if (output.DeviceType == "outputLB_")
+                {
+                    var checkbox = new IoControl.OutputCheckBox
+                    {
+                        Name = $"outputCB_{output.Key}",
+                        OutputCheckBoxText = output.Key switch
+                        {
+                            "Safety_Buzzer" => "報警器",
+                            _ => output.Key
+                        },
+                        OutputCheckBoxOffText = "OFF",
+                        OutputCheckBoxOnText = "ON",
+                        OutputCheckBoxTextAlign = System.Drawing.ContentAlignment.MiddleCenter,
+                        Location = new System.Drawing.Point(20, 20 + 40 * dioPage.Controls.Count),
+                        Size = new System.Drawing.Size(150, 30),
+                    };
+                    dioPage.Controls.Add(checkbox);
+                }
+            }
 ```
