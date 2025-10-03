@@ -1,118 +1,138 @@
-好了，改完了`IOTable.csv`和`TY_AXM25Form.designer.cs`後，我們來重構原本的`TY_AXM25Form.cs`吧。以下是原本的`TY_AXM25Form.cs`的內容:
-
 ```
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Resources;
 using MtdFramework;
 using ConfigParameter;
-using AutoProcess;
 using MtdLibrary;
-using AMS.Profile;
 
-namespace TY_AXM25_DOE
+namespace TestCsharpMotion
 {
-    public partial class TY_AXM25Form : MtdFormBase
+    public partial class Assem_Form : MtdFormBase
     {
-        private AXM25Machine machine;
-        Ini config;
-        
+        private readonly IOManager _ioManager;
+        private readonly ArmController _armController;
+        private readonly HikCamera _hikCamera;
 
-        public int loopTimes = 30;
-        public int autoRetryTimes { get; set; }
-        public TY_AXM25Form()
+        public Assem_Form()
         {
-            machine = new AXM25Machine(this);
-            equipment = machine;
+            _ioManager = new IOManager();
+            _armController = new ArmController(_ioManager);
+            _hikCamera = new HikCamera();
             InitializeComponent();
-            //otherLanguageManager = new ResourceManager("TY_AXM25_DOE.Resources.Languange.TY_AXM25Form", typeof(TY_AXM25Form).Assembly);
-           
         }
 
         private void Assem_Form_Load(object sender, EventArgs e)
         {
-            numUD_LoopTimes.Value = loopTimes;
-            if (machine.StateMachine_Robot != null)
+            // 初始化 I/O 元件
+            foreach (var input in _ioManager.DigitalInputCollection)
             {
-                robotThreadCommunicationControl.LinkThreadCommunicationControl(typeof(Communication_Robot), machine.threadCommunicationVar);
-                robotThreadStepRunUI.LinkThreadStepRunUI(machine.StateMachine_Robot, null, this);
-                tbTimes.Text = Convert.ToString(0);
-                machine.UpdateText += update;
-            }
-            if (machine.StateMachine_Cable !=null)
-            {
-                clampThreadStepRunUI.LinkThreadStepRunUI(machine.StateMachine_Cable, null, this);
-
-            }
-            
-        }
-
-        private void numUD_LoopTimes_ValueChanged(object sender, EventArgs e)
-        {
-            loopTimes = (int)numUD_LoopTimes.Value;
-            autoRetryTimes = (int)numUD_LoopTimes.Value;
-        }
-        private void cbRobotStart_CheckedChanged(object sender, EventArgs e)
-        {
-            if (cbRobotStart.CheckState == CheckState.Checked)
-            {
-                DialogResult robotStart = MessageBox.Show("勾選\"手臂開始訊號\"手臂將會開始移動, 請注意!", "手臂開始訊號",
-                                                                    MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation,
-                                                                    MessageBoxDefaultButton.Button2, MessageBoxOptions.ServiceNotification);
-                if (robotStart == DialogResult.OK)
+                var label = new IoControl.InputLabel
                 {
-                    machine.threadCommunicationVar.robotStart = true;
+                    Name = $"inputLB_{input.Key}",
+                    InputLabelText = input.Key switch
+                    {
+                        "Safety_EmergencyStop" => "急停",
+                        "Safety_DoorSensor" => "安全門",
+                        "Upper_In_Sensor" => "位置 A 感測器",
+                        "Upper_Out_Sensor" => "位置 C 感測器",
+                        _ => input.Key
+                    },
+                    Location = new System.Drawing.Point(20, 20 + 40 * dioPage.Controls.Count),
+                    Size = new System.Drawing.Size(150, 30),
+                    OffColor = input.Key.StartsWith("Safety_") ? System.Drawing.Color.Red : System.Drawing.Color.Gray,
+                    OnColor = input.Key.StartsWith("Safety_") ? System.Drawing.Color.Gray : System.Drawing.Color.ForestGreen,
+                    InputLabelTextAlign = System.Drawing.ContentAlignment.MiddleCenter,
+                    Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Bold)
+                };
+                dioPage.Controls.Add(label);
+            }
+
+            foreach (var output in _ioManager.DigitalOutputCollection)
+            {
+                if (output.DeviceType == "cylinderCTRL_")
+                {
+                    var cylinder = new MtdComponent.CylinderControl
+                    {
+                        Name = $"cylinderCTRL_{output.Key}",
+                        CylinderDisplayText = output.Key switch
+                        {
+                            "Gripper" => "夾爪",
+                            _ => output.Key
+                        },
+                        CheckBoxInText = "開",
+                        CheckBoxOutText = "夾",
+                        CheckBoxReleaseText = "Release",
+                        Location = new System.Drawing.Point(20, 20 + 40 * dioPage.Controls.Count),
+                        Size = new System.Drawing.Size(150, 96),
+                    };
+                    dioPage.Controls.Add(cylinder);
                 }
-                else
+                else if (output.DeviceType == "outputLB_")
                 {
-                    machine.threadCommunicationVar.robotStart = false;
+                    var checkbox = new IoControl.OutputCheckBox
+                    {
+                        Name = $"outputCB_{output.Key}",
+                        OutputCheckBoxText = output.Key switch
+                        {
+                            "Safety_Buzzer" => "報警器",
+                            _ => output.Key
+                        },
+                        OutputCheckBoxOffText = "OFF",
+                        OutputCheckBoxOnText = "ON",
+                        OutputCheckBoxTextAlign = System.Drawing.ContentAlignment.MiddleCenter,
+                        Location = new System.Drawing.Point(20, 20 + 40 * dioPage.Controls.Count),
+                        Size = new System.Drawing.Size(150, 30),
+                    };
+                    dioPage.Controls.Add(checkbox);
                 }
             }
-            else
-            {
-                machine.threadCommunicationVar.robotStart = false;
-            }
 
-            string logMsg = (machine.threadCommunicationVar.robotStart) ? "勾選手臂開始訊號" : "未勾選手臂開始訊號";
-            MessageLog.GetMessageLog().MotionLog("主頁面", Categories.MANUAL, "", logMsg, false);
-        }
-
-        public void CancelCheck()
-        {
-            machine.threadCommunicationVar.robotStart = false;
-        }
-        public void ResetTimes()
-        {
-            tbTimes.Text = Convert.ToString(0);
-        }
-        public void update()
-        {
-            if (tbTimes.InvokeRequired)
+            // 綁定狀態機事件
+            _armController.StateChanged += (s, args) =>
             {
-                tbTimes.Invoke((MethodInvoker)delegate
+                Invoke((MethodInvoker)delegate
                 {
-                    tbTimes.Text = Convert.ToString(machine.threadCommunicationVar.robotTimes);
+                    lblGripperStatus.Text = $"Gripper: {_armController.GripperStatus}";
+                    lblPositionASensor.Text = $"Position A Sensor: {_ioManager.GetInputStatus("Upper_In_Sensor")}";
+                    lblPositionCSensor.Text = $"Position C Sensor: {_ioManager.GetInputStatus("Upper_Out_Sensor")}";
+                    lblCameraStatus.Text = $"Camera: {_hikCamera.Status}";
+                    lblBuzzerStatus.Text = $"Buzzer: {_ioManager.GetOutputStatus("Safety_Buzzer")}";
+                    txtLog.AppendText($"{DateTime.Now:yyyy-MM-dd HH:mm:ss}: {args.Message}{Environment.NewLine}");
                 });
-            }
-            else
-            {
-                tbTimes.Text = Convert.ToString(machine.threadCommunicationVar.robotTimes);
-            }
+            };
         }
-        private void mainPage_Click(object sender, EventArgs e)
+
+        private void BtnStart_Click(object sender, EventArgs e)
         {
+            if (_ioManager.GetInputStatus("Safety_EmergencyStop") == "On" || _ioManager.GetInputStatus("Safety_DoorSensor") == "On")
+            {
+                MessageBox.Show("安全門或急停觸發，無法啟動！", "安全警告", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
+            _armController.Start();
+            txtLog.AppendText($"{DateTime.Now:yyyy-MM-dd HH:mm:ss}: Process started{Environment.NewLine}");
         }
 
+        private void BtnStop_Click(object sender, EventArgs e)
+        {
+            _armController.Stop();
+            txtLog.AppendText($"{DateTime.Now:yyyy-MM-dd HH:mm:ss}: Process stopped{Environment.NewLine}");
+        }
+
+        private void BtnSimulateItemA_Click(object sender, EventArgs e)
+        {
+            bool currentStatus = _ioManager.GetInputStatus("Upper_In_Sensor") == "On";
+            _ioManager.SetInputStatus("Upper_In_Sensor", !currentStatus);
+            txtLog.AppendText($"{DateTime.Now:yyyy-MM-dd HH:mm:ss}: Position A Sensor set to {!currentStatus}{Environment.NewLine}");
+        }
+
+        private void BtnSimulateItemC_Click(object sender, EventArgs e)
+        {
+            bool currentStatus = _ioManager.GetInputStatus("Upper_Out_Sensor") == "On";
+            _ioManager.SetInputStatus("Upper_Out_Sensor", !currentStatus);
+            txtLog.AppendText($"{DateTime.Now:yyyy-MM-dd HH:mm:ss}: Position C Sensor set to {!currentStatus}{Environment.NewLine}");
+        }
     }
 }
 ```
-
-你可以根據我們剛剛的修改，判斷哪些是要保留的嗎?另外，如果你覺得有疑慮，或是有可能用到想要加回去`TY_AXM25Form.designer.cs`，你可以隨時跟我討論。
