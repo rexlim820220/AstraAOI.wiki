@@ -22,41 +22,117 @@
 |錯誤|CS1061|'VirtualIOCard' 未包含 'GetInputState' 的定義，也找不到可接受類型 'VirtualIOCard' 第一個引數的可存取擴充方法 'GetInputState' (是否遺漏 using 指示詞或組件參考?)|
 |錯誤|CS1061|'VirtualIOCard' 未包含 'GetInputState' 的定義，也找不到可接受類型 'VirtualIOCard' 第一個引數的可存取擴充方法 'GetInputState' (是否遺漏 using 指示詞或組件參考?)|
 
-謝謝你協助我修改了`_ioCard.ReadInputBit`。接下來，我要請你協助看一下以下的代碼:
+太好了!現在我的問題只剩下四個了!
+
+我想請你看一下`Assem_Form.cs`裡面的這兩個函式:
 
 ```
-    public class OutputControl
-    {
-        private readonly VirtualIOCard _ioCard;
-        public string Name { get; }
-        public int CardIndex { get; }
-        public byte Port { get; }
-        public byte Bit { get; }
-        public string DeviceType { get; }
-
-        public OutputControl(string name, int cardIndex, byte port, byte bit, string deviceType, VirtualIOCard ioCard)
+        private void BtnSimulateItemA_Click(object sender, EventArgs e)
         {
-            Name = name;
-            CardIndex = cardIndex;
-            Port = port;
-            Bit = bit;
-            DeviceType = deviceType;
-            _ioCard = ioCard;
+            if (_ioManager.DigitalInputCollection.TryGetValue("Upper_In_Sensor", out var input))
+            {
+                var ioCard = _ioManager.GetIOCard();
+                if (ioCard is VirtualIOCard virtualCard)
+                {
+                    bool currentState = virtualCard.virtualDio.GetInputState(input.CardIndex, input.Port, input.Bit); // 'VirtualIOCard.virtualDio' 由於其保護層級之故，所以無法存取
+                    virtualCard.virtualDio.SetInputState(input.CardIndex, input.Port, input.Bit, !currentState);  // 'VirtualIOCard.virtualDio' 由於其保護層級之故，所以無法存取
+                    Log($"Position A Sensor set to {(!currentState ? "On" : "Off")}");
+                }
+            }
         }
 
-        public async Task<ErrorCode> SetStateAsync(bool state)
+        private void BtnSimulateItemC_Click(object sender, EventArgs e)
         {
-            return await _ioCard.WriteOutputBit(Port, Bit, state); // 'ErrorCode' 未包含 'GetAwaiter' 的定義，也找不到可接受類型 'ErrorCode' 第一個引數的可存取擴充方法 'GetAwaiter' (是否遺漏 using 指示詞或組件參考?)
+            if (_ioManager.DigitalInputCollection.TryGetValue("Upper_Out_Sensor", out var input))
+            {
+                var ioCard = _ioManager.GetIOCard();
+                if (ioCard is VirtualIOCard virtualCard)
+                {
+                    bool currentState = virtualCard.virtualDio.GetInputState(input.CardIndex, input.Port, input.Bit); // 'VirtualIOCard.virtualDio' 由於其保護層級之故，所以無法存取
+                    virtualCard.virtualDio.SetInputState(input.CardIndex, input.Port, input.Bit, !currentState); // 'VirtualIOCard.virtualDio' 由於其保護層級之故，所以無法存取
+                    Log($"Position C Sensor set to {(!currentState ? "On" : "Off")}");
+                }
+            }
+        }
+```
+
+其中`VirtualIOCard.virtualDio`的實作如下:
+
+```
+namespace IoControl {
+    public class VirtualIOCard:IOCard {
+        VirtualDioForm virtualDio;
+
+        public VirtualIOCard(CardType cardType, int cardIndex, VirtualDioForm virtualDio) 
+            : base(cardType,cardIndex) {
+            this.virtualDio = virtualDio;
         }
 
-        public async Task<bool> ReadStateAsync()
+        protected override bool InitialIO(CardType cardType) {
+            switch (cardType) {
+                case CardType.PCI1733_32DI:  
+                case CardType.PCI1756_64DIO:                
+                    portNumDI = 4;
+                    break;
+                case CardType.PCI1754_64DI:
+                case CardType.PCI1758U_128DIO:
+                    portNumDI = 8;
+                    break;
+                case CardType.AMAX_4856:
+                    portNumDI = 4;
+                    break;
+            }
+            DIValue = new byte[portNumDI];
+            return true;
+        }
+
+        public override ErrorCode WriteOutputBit(byte port, int index, bool onoff) {
+            ErrorCode errCode = ErrorCode.Success;
+            mutex.WaitOne();
+            byte value;
+            ReadOutputPort(port, out value);
+            value = SetBitOfByte(value, index, onoff);
+            virtualDio.SetDoByte(cardIndex, port, value);
+            mutex.ReleaseMutex();
+            return errCode;
+        }
+
+        public override ErrorCode ReadOutputPort(byte port, out byte value) {
+            byte[] allBytes = new byte[4];
+            virtualDio.GetDoByteValue(cardIndex, ref allBytes);
+            value = allBytes[port];
+            return ErrorCode.Success;
+        }
+
+        public override void ReadInputBit(IOData ioData, out bool onoff) {
+            throw new NotImplementedException();
+        }
+
+        public override ErrorCode ReadOutputBit(byte port, int index, out bool onoff) {
+            onoff = virtualDio.GetBoolValue(cardIndex, index);
+            return ErrorCode.Success;
+        }
+
+        public override ErrorCode ReadAllInputPort(byte[] value) {
+            virtualDio.GetDiByteValue(cardIndex, ref value);
+            return ErrorCode.Success;
+        }
+        public override ErrorCode ReadAllOutputPort(byte[] value)
         {
-            bool bitValue = false;
-            var result = await Task.Run(() => _ioCard.ReadInputBit((byte)Port, Bit, out bitValue));
-            return result == ErrorCode.Success ? bitValue : false;
+            //virtualDio.GetDoByteValue(cardIndex, ref value);
+            return ErrorCode.Success;
+        }
+
+        public override ErrorCode ReadInputPort(byte port, out byte value) {
+            throw new NotImplementedException();
+        }
+
+        public override ErrorCode ReadInputBit(byte port, int index, out bool onoff) {
+            throw new NotImplementedException();
         }
     }
+}
+
 ```
 
-問題:為甚麼`OutputControl`要實作一個跟`InputControl`一模一樣的介面?它們之間的業務不能共用嗎?
-然後我在`SetStateAsync`裡面遇到了一個問題:「 'ErrorCode' 未包含 'GetAwaiter' 的定義，也找不到可接受類型 'ErrorCode' 第一個引數的可存取擴充方法 'GetAwaiter' (是否遺漏 using 指示詞或組件參考?)」我看不懂，要怎麼修改它?
+問題:你可以跟我解釋一下在`Assem_Form.cs`內呼叫`VirtualIOCard.virtualDio`的那四行代碼主要在負責的業務是什麼嗎?為了消除這個問題，我應該修改`Assem_Form.cs`的寫法，還是重構`VirtualIOCard`類別?
