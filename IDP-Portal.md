@@ -1,77 +1,81 @@
-
 ```
 using System;
-using System.Collections.Generic;
-using System.IO;
-using MtdFramework;
+using System.Threading;
+using AutoProcess;
 
 namespace TestCsharpMotion
 {
-    public class SimpleIOManager
+    public class SimpleArmMachine : StateMachine
     {
-        private readonly Dictionary<string, IOItem> _inputs = new Dictionary<string, IOItem>();
-        private readonly Dictionary<string, IOItem> _outputs = new Dictionary<string, IOItem>();
+        private readonly SimpleIOManager _ioManager;
+        private readonly SimpleCamera _camera;
+        private bool _running;
 
-        public class IOItem
+        public string GripperStatus { get; private set; } = "Unknown";
+        public event EventHandler<StateChangeEventArgs> StateChanged;
+
+        public SimpleArmMachine(SimpleIOManager ioManager, SimpleCamera camera)
         {
-            public string Key { get; set; }
-            public int CardIndex { get; set; }
-            public string Type { get; set; } // "I" or "O"
-            public int Port { get; set; }
-            public int Bit { get; set; }
-            public string DeviceType { get; set; }
-            public bool Status { get; set; }
+            _ioManager = ioManager;
+            _camera = camera;
         }
 
-        public SimpleIOManager()
+        public override void Start()
         {
-            LoadIOTable("IOTable.csv");
-        }
-
-        private void LoadIOTable(string path)
-        {
-            var lines = File.ReadAllLines(path);
-            foreach (var line in lines.Skip(1)) // Skip header
+            _running = true;
+            new Thread(() =>
             {
-                var parts = line.Split(',');
-                var item = new IOItem
+                while (_running)
                 {
-                    Key = parts[0],
-                    CardIndex = int.Parse(parts[1]),
-                    Type = parts[2],
-                    Port = int.Parse(parts[3]),
-                    Bit = int.Parse(parts[4]),
-                    DeviceType = parts[5],
-                    Status = false
-                };
-                if (item.Type == "I")
-                    _inputs[item.Key] = item;
-                else if (item.Type == "O")
-                    _outputs[item.Key] = item;
-            }
+                    if (_ioManager.GetInputStatus("Safety_EmergencyStop") || _ioManager.GetInputStatus("Safety_DoorSensor"))
+                    {
+                        StateChanged?.Invoke(this, new StateChangeEventArgs("Safety triggered, stopping"));
+                        break;
+                    }
+
+                    if (_ioManager.GetInputStatus("Upper_In_Sensor"))
+                    {
+                        StateChanged?.Invoke(this, new StateChangeEventArgs("Picking at A"));
+                        _ioManager.SetOutputStatus("Gripper", true);
+                        GripperStatus = "Closed";
+                        Thread.Sleep(1000);
+
+                        StateChanged?.Invoke(this, new StateChangeEventArgs("Moving to B"));
+                        Thread.Sleep(1000);
+
+                        StateChanged?.Invoke(this, new StateChangeEventArgs("Capturing photo"));
+                        _camera.Capture();
+                        Thread.Sleep(1000);
+
+                        StateChanged?.Invoke(this, new StateChangeEventArgs("Moving to C"));
+                        Thread.Sleep(1000);
+
+                        StateChanged?.Invoke(this, new StateChangeEventArgs("Placing at C"));
+                        _ioManager.SetOutputStatus("Gripper", false);
+                        GripperStatus = "Open";
+                        _ioManager.SetOutputStatus("Safety_Buzzer", true);
+                        Thread.Sleep(500);
+                        _ioManager.SetOutputStatus("Safety_Buzzer", false);
+                    }
+                    Thread.Sleep(100);
+                }
+            }).Start();
         }
 
-        public bool GetInputStatus(string key)
+        public override void Stop()
         {
-            return _inputs.TryGetValue(key, out var item) ? item.Status : false;
+            _running = false;
+            _ioManager.SetOutputStatus("Gripper", false);
+            _ioManager.SetOutputStatus("Safety_Buzzer", false);
+            GripperStatus = "Open";
+            StateChanged?.Invoke(this, new StateChangeEventArgs("Process stopped"));
         }
+    }
 
-        public void SetInputStatus(string key, bool status)
-        {
-            if (_inputs.TryGetValue(key, out var item))
-                item.Status = status;
-        }
-
-        public bool GetOutputStatus(string key)
-        {
-            return _outputs.TryGetValue(key, out var item) ? item.Status : false;
-        }
-
-        public void SetOutputStatus(string key, bool status)
-        {
-            if (_outputs.TryGetValue(key, out var item))
-                item.Status = status;
-        }
+    public class StateChangeEventArgs : EventArgs
+    {
+        public string Message { get; }
+        public StateChangeEventArgs(string message) => Message = message;
     }
 }
 ```
