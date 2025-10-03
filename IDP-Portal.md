@@ -1,137 +1,76 @@
+
 ```
 using System;
-using System.Windows.Forms;
+using System.Collections.Generic;
+using System.IO;
 using MtdFramework;
-using ConfigParameter;
-using MtdLibrary;
 
 namespace TestCsharpMotion
 {
-    public partial class Assem_Form : MtdFormBase
+    public class SimpleIOManager
     {
-        private readonly IOManager _ioManager;
-        private readonly ArmController _armController;
-        private readonly HikCamera _hikCamera;
+        private readonly Dictionary<string, IOItem> _inputs = new Dictionary<string, IOItem>();
+        private readonly Dictionary<string, IOItem> _outputs = new Dictionary<string, IOItem>();
 
-        public Assem_Form()
+        public class IOItem
         {
-            _ioManager = new IOManager();
-            _armController = new ArmController(_ioManager);
-            _hikCamera = new HikCamera();
-            InitializeComponent();
+            public string Key { get; set; }
+            public int CardIndex { get; set; }
+            public string Type { get; set; } // "I" or "O"
+            public int Port { get; set; }
+            public int Bit { get; set; }
+            public string DeviceType { get; set; }
+            public bool Status { get; set; }
         }
 
-        private void Assem_Form_Load(object sender, EventArgs e)
+        public SimpleIOManager()
         {
-            // 初始化 I/O 元件
-            foreach (var input in _ioManager.DigitalInputCollection)
+            LoadIOTable("IOTable.csv");
+        }
+
+        private void LoadIOTable(string path)
+        {
+            var lines = File.ReadAllLines(path);
+            foreach (var line in lines.Skip(1)) // Skip header
             {
-                var label = new IoControl.InputLabel
+                var parts = line.Split(',');
+                var item = new IOItem
                 {
-                    Name = $"inputLB_{input.Key}",
-                    InputLabelText = input.Key switch
-                    {
-                        "Safety_EmergencyStop" => "急停",
-                        "Safety_DoorSensor" => "安全門",
-                        "Upper_In_Sensor" => "位置 A 感測器",
-                        "Upper_Out_Sensor" => "位置 C 感測器",
-                        _ => input.Key
-                    },
-                    Location = new System.Drawing.Point(20, 20 + 40 * dioPage.Controls.Count),
-                    Size = new System.Drawing.Size(150, 30),
-                    OffColor = input.Key.StartsWith("Safety_") ? System.Drawing.Color.Red : System.Drawing.Color.Gray,
-                    OnColor = input.Key.StartsWith("Safety_") ? System.Drawing.Color.Gray : System.Drawing.Color.ForestGreen,
-                    InputLabelTextAlign = System.Drawing.ContentAlignment.MiddleCenter,
-                    Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Bold)
+                    Key = parts[0],
+                    CardIndex = int.Parse(parts[1]),
+                    Type = parts[2],
+                    Port = int.Parse(parts[3]),
+                    Bit = int.Parse(parts[4]),
+                    DeviceType = parts[5],
+                    Status = false
                 };
-                dioPage.Controls.Add(label);
+                if (item.Type == "I")
+                    _inputs[item.Key] = item;
+                else if (item.Type == "O")
+                    _outputs[item.Key] = item;
             }
-
-            foreach (var output in _ioManager.DigitalOutputCollection)
-            {
-                if (output.DeviceType == "cylinderCTRL_")
-                {
-                    var cylinder = new MtdComponent.CylinderControl
-                    {
-                        Name = $"cylinderCTRL_{output.Key}",
-                        CylinderDisplayText = output.Key switch
-                        {
-                            "Gripper" => "夾爪",
-                            _ => output.Key
-                        },
-                        CheckBoxInText = "開",
-                        CheckBoxOutText = "夾",
-                        CheckBoxReleaseText = "Release",
-                        Location = new System.Drawing.Point(20, 20 + 40 * dioPage.Controls.Count),
-                        Size = new System.Drawing.Size(150, 96),
-                    };
-                    dioPage.Controls.Add(cylinder);
-                }
-                else if (output.DeviceType == "outputLB_")
-                {
-                    var checkbox = new IoControl.OutputCheckBox
-                    {
-                        Name = $"outputCB_{output.Key}",
-                        OutputCheckBoxText = output.Key switch
-                        {
-                            "Safety_Buzzer" => "報警器",
-                            _ => output.Key
-                        },
-                        OutputCheckBoxOffText = "OFF",
-                        OutputCheckBoxOnText = "ON",
-                        OutputCheckBoxTextAlign = System.Drawing.ContentAlignment.MiddleCenter,
-                        Location = new System.Drawing.Point(20, 20 + 40 * dioPage.Controls.Count),
-                        Size = new System.Drawing.Size(150, 30),
-                    };
-                    dioPage.Controls.Add(checkbox);
-                }
-            }
-
-            // 綁定狀態機事件
-            _armController.StateChanged += (s, args) =>
-            {
-                Invoke((MethodInvoker)delegate
-                {
-                    lblGripperStatus.Text = $"Gripper: {_armController.GripperStatus}";
-                    lblPositionASensor.Text = $"Position A Sensor: {_ioManager.GetInputStatus("Upper_In_Sensor")}";
-                    lblPositionCSensor.Text = $"Position C Sensor: {_ioManager.GetInputStatus("Upper_Out_Sensor")}";
-                    lblCameraStatus.Text = $"Camera: {_hikCamera.Status}";
-                    lblBuzzerStatus.Text = $"Buzzer: {_ioManager.GetOutputStatus("Safety_Buzzer")}";
-                    txtLog.AppendText($"{DateTime.Now:yyyy-MM-dd HH:mm:ss}: {args.Message}{Environment.NewLine}");
-                });
-            };
         }
 
-        private void BtnStart_Click(object sender, EventArgs e)
+        public bool GetInputStatus(string key)
         {
-            if (_ioManager.GetInputStatus("Safety_EmergencyStop") == "On" || _ioManager.GetInputStatus("Safety_DoorSensor") == "On")
-            {
-                MessageBox.Show("安全門或急停觸發，無法啟動！", "安全警告", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            _armController.Start();
-            txtLog.AppendText($"{DateTime.Now:yyyy-MM-dd HH:mm:ss}: Process started{Environment.NewLine}");
+            return _inputs.TryGetValue(key, out var item) ? item.Status : false;
         }
 
-        private void BtnStop_Click(object sender, EventArgs e)
+        public void SetInputStatus(string key, bool status)
         {
-            _armController.Stop();
-            txtLog.AppendText($"{DateTime.Now:yyyy-MM-dd HH:mm:ss}: Process stopped{Environment.NewLine}");
+            if (_inputs.TryGetValue(key, out var item))
+                item.Status = status;
         }
 
-        private void BtnSimulateItemA_Click(object sender, EventArgs e)
+        public bool GetOutputStatus(string key)
         {
-            bool currentStatus = _ioManager.GetInputStatus("Upper_In_Sensor") == "On";
-            _ioManager.SetInputStatus("Upper_In_Sensor", !currentStatus);
-            txtLog.AppendText($"{DateTime.Now:yyyy-MM-dd HH:mm:ss}: Position A Sensor set to {!currentStatus}{Environment.NewLine}");
+            return _outputs.TryGetValue(key, out var item) ? item.Status : false;
         }
 
-        private void BtnSimulateItemC_Click(object sender, EventArgs e)
+        public void SetOutputStatus(string key, bool status)
         {
-            bool currentStatus = _ioManager.GetInputStatus("Upper_Out_Sensor") == "On";
-            _ioManager.SetInputStatus("Upper_Out_Sensor", !currentStatus);
-            txtLog.AppendText($"{DateTime.Now:yyyy-MM-dd HH:mm:ss}: Position C Sensor set to {!currentStatus}{Environment.NewLine}");
+            if (_outputs.TryGetValue(key, out var item))
+                item.Status = status;
         }
     }
 }
