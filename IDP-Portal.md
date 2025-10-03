@@ -1,55 +1,15 @@
+現在在`Assem_Form.cs`內還有三個問題:
+
+1. 未提供任何可對應到 'SimpleArmMachine.SimpleArmMachine(string, AlarmState, int, Assem_Form, MtdEquipmentBaseInterface, SimpleIOManager, SimpleCamera)' 之必要型式參數 'alarmID' 的引數
+2. 'SimpleIOManager' 未包含 'DigitalInputCollection' 的定義，也找不到可接受類型 'SimpleIOManager' 第一個引數的可存取擴充方法 'DigitalInputCollection' (是否遺漏 using 指示詞或組件參考?)
+3. 'SimpleIOManager' 未包含 'DigitalOutputCollection' 的定義，也找不到可接受類型 'SimpleIOManager' 第一個引數的可存取擴充方法 'DigitalOutputCollection' (是否遺漏 using 指示詞或組件參考?)
+
+關於問題2和3，我查到了`DigitalInputCollection`和'DigitalOutputCollection' 有定義在`IO_Components.cs`內，如下:
+
 ```
-foreach (var output in _ioManager.DigitalOutputCollection)
-{
-    if (output.DeviceType == "cylinderCTRL_")
+namespace MtdComponent
+    public class BasicComponent
     {
-        var cylinder = new MtdComponent.CylinderControl
-        {
-            Name = $"cylinderCTRL_{output.Key}",
-            CylinderDisplayText = GetCylinderDisplayText(output.Key),
-            CheckBoxInText = "開",
-            CheckBoxOutText = "夾",
-            CheckBoxReleaseText = "Release",
-            Location = new System.Drawing.Point(20, 20 + 40 * dioPage.Controls.Count),
-            Size = new System.Drawing.Size(150, 96),
-        };
-        dioPage.Controls.Add(cylinder);
-    }
-    else if (output.DeviceType == "outputLB_")
-    {
-        var checkbox = new IoControl.OutputCheckBox
-        {
-            Name = $"outputCB_{output.Key}",
-            OutputCheckBoxText = GetOutputCheckBoxText(output.Key),
-            OutputCheckBoxOffText = "OFF",
-            OutputCheckBoxOnText = "ON",
-            OutputCheckBoxTextAlign = System.Drawing.ContentAlignment.MiddleCenter,
-            Location = new System.Drawing.Point(20, 20 + 40 * dioPage.Controls.Count),
-            Size = new System.Drawing.Size(150, 30),
-        };
-        dioPage.Controls.Add(checkbox);
-    }
-}
-
-private string GetCylinderDisplayText(string key)
-{
-    switch (key)
-    {
-        case "Gripper":
-            return "夾爪";
-        default:
-            return key;
-    }
-}
-
-private string GetOutputCheckBoxText(string key)
-{
-    switch (key)
-    {
-        case "Safety_Buzzer":
-            return "報警器";
-        default:
-            return key;
-    }
-}
+        public Dictionary<string, InputControl> DigitalInputCollection { get; protected set; } = null;//All DI 
+        public Dictionary<string, OutputControl> DigitalOutputCollection { get; private set; } = null;//All DO
 ```
