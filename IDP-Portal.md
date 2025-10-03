@@ -1,13 +1,4 @@
-你是怎麼查到`MachineComponent`這個類別名稱的呢?事實上，他僅被定義在`SharedLibraries\mtd-share-lib-mtdframework\MtdEquipmentBase.cs`中，但是無法引用，原因是:
-```
-        /// <summary>
-        /// 初始化IO，請呼叫SetMachineComponent，並執行initDio，
-        /// 請確保equimentBase 中的 basicComponents 為 MachineComponent的父類別 ( basicComponents = MachineComponent)，
-        /// 程式建構時用
-        /// </summary>
-```
-
-我直接給你看`MtdEquipmentBase.cs`的內容吧，或多或少對你有幫助:
+``原本已經存在了啦，它的內容如下:
 
 ```
 using System;
@@ -15,425 +6,313 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using MtdComponent;
-using MtdLibrary;
+using System.IO;
 using System.Windows.Forms;
+using ConfigParameter;
+using MtdFramework;
+using EpsonRobotClass;
+using MtdCV;
+using MtdAlignment;
+using AutoProcess;
+using System.Diagnostics;
+using MtdLibrary;
+using IO;
 using System.Reflection;
 
-namespace MtdFramework
+namespace TY_AXM25_DOE
 {
-    public interface MtdEquipmentBaseInterface
+    class AXM25Machine : MtdEquipmentBase
     {
-        object Invoke(Delegate method);
-        object Invoke(Delegate method, params object[] args);
-        object BeginInvoke(Delegate method);
-        object BeginInvoke(Delegate method, params object[] args);
 
-        bool StartMachine();
-        bool ResumeMachine();
-        bool StopMachine(MtdEquipmentBase.StopType stopType);
-        bool PauseMachine(MtdEquipmentBase.PauseType pauseType);
-        bool ResetMachine();
+        private Assem_Form mainForm = null;
+        // Config
+        private readonly string CONFIG_FILE_PATH = @"D:\TY_AXM25_DOE_Para\Para\config.ini";
+        public MachineConfig machineConfig = null;
+        public MachineComponent machineComponent = null;
+        // EpsonRobot
+        public EpsonRobot epsonRobot = null;
 
-    }
-    public abstract class MtdEquipmentBase: MtdEquipmentBaseInterface
-    {
-        protected MtdFormBase mtdFormBase = null;
-        protected PassWordCheck passWordCheckForm = null;
-        //Event
-        public event EventHandler<EventArgs> stopEventHandler;
-        public event EventHandler<EventArgs> resumeEventHandler;
-        public event EventHandler<EventArgs> pauseEventHandler;
-        //IO Components
-        public BasicComponent basicComponents = null;
+        private PhysicalControlButton physicalButtons = null;
+        // StateMachine
+        public ThreadCommunicationVar threadCommunicationVar = null;
+        public event Action UpdateGripperState;
 
-        //System Check
-        public SystemCheck systemCheck = null;
-        public ErrTable errTable = null;
-        public AlarmState alarm = null;
+        public StateMachine_Robot StateMachine_Robot = null;
+        public StateMachine_Clamp StateMachine_Cable = null;
 
-        //Delete Log Timer
-        private static TimeSpan deleteLogTimeSpan = new TimeSpan(1, 0, 0, 0);
-        private System.Timers.Timer deleteLogTimer = new System.Timers.Timer(deleteLogTimeSpan.TotalMilliseconds);
-
-        //CT Counter
-        protected ConfigBase configBase = null;
-        public CTcounter mCTcounter = null;
-        public ProductNumberCounter productCounter = null;
-        public MessageLog msgLog = null;
-
-        //System Status
-        private bool bInitialDone = false;
-
-        /// <summary>
-        /// 更新畫面上的Model選項，程式建構時用
-        /// </summary>
-        protected abstract void initGui();
-        /// <summary>
-        /// 回傳程式版本號，程式建構時用
-        /// </summary>
-        protected abstract Version ReturnSoftwareVersion();
-        /// <summary>
-        /// 運行database程式，程式建構時用
-        /// </summary>
-        protected abstract bool RunDatabaseProgram();
-        /// <summary>
-        /// 將Config儲存於軟體中，請確定在之前有呼叫SetMachineConfig，程式建構時用
-        /// </summary>
-        protected abstract bool ReadConfigFile();
-        /// <summary>
-        /// 設定不良品種類，顯示於主畫面中，程式建構時用
-        /// </summary>
-        protected abstract string[] SetFailType();
-        /// <summary>
-        /// 初始化IO，請呼叫SetMachineComponent，並執行initDio，
-        /// 請確保equimentBase 中的 basicComponents 為 MachineComponent的父類別 ( basicComponents = MachineComponent)，
-        /// 程式建構時用
-        /// </summary>
-        protected abstract bool InitialDIOComponents();
-        /// <summary>
-        /// 初始化其他設備，Ex. 手臂、相機等，程式建構時用
-        /// </summary>
-        protected abstract bool InitialOtherDevices();
-        /// <summary>
-        /// 初始化各個StateMachine，包含各流程需要用的參數，程式建構時用
-        /// </summary>
-        protected abstract bool InitThreads();
-        private void DeleteLogTimer_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
+        public event Action UpdateText;
+        public AXM25Machine(Assem_Form mainForm)
         {
-            msgLog.DeleteOldLogFiles();
+            this.mainForm = mainForm;
+            threadCommunicationVar = new ThreadCommunicationVar();
+            machineConfig = MachineConfig.SetMachineConfig(CONFIG_FILE_PATH);
+            configBase = machineConfig;
+            
         }
 
-        public bool InitialEquipment(MtdFormBase mtdFormBase)
+        protected override bool InitialDIOComponents()
         {
-            this.mtdFormBase = mtdFormBase;
             try
             {
-                mCTcounter = new CTcounter(mtdFormBase.tbCycleTime);                
-                Version version = ReturnSoftwareVersion();
-                string stationInfo;
-                ErrInfo errorInfo = new ErrInfo();
-                if (ReadConfigFile())
+                machineComponent = MachineComponent.SetMachineComponent(machineConfig.IOTable, mainForm.Controls, machineConfig);
+                basicComponents = machineComponent;
+                if (!machineComponent.InitDio())
                 {
-                    RunDatabaseProgram();
-                    try
-                    {
-                        //Pass Word Form initial
-                        passWordCheckForm = PassWordCheck.SetPassWordCheck(configBase.PassWord);
-                        //Log File Path
-                        msgLog = MessageLog.SetMessageLog(mtdFormBase.tbMsg, mtdFormBase.tbErrBox,
-                                                          configBase.LogPath, configBase.TestLogPath,
-                                                          configBase.TestResultPath, configBase.BigDataPath,
-                                                          configBase.DeviceId, mtdFormBase.lbMsg);
-                        //Error Table
-                        errTable = ErrTable.SetErrTable(configBase.ErrTable);
-                        stationInfo = string.Format("{0}-{1} [ v{2} ]", configBase.Line, configBase.StationName, version);
-                        //Program Version Information
-                        mtdFormBase.lbVersionNum.Text = string.Format("Version {0}", version);
-                        msgLog.Log(ErrorInfo.Create(ErrorInfo.Initial.SoftwareVerion, stationInfo));
-                        //Initial Product Counter
-                        productCounter = new ProductNumberCounter(SetFailType(), configBase.NumberLogPath, mtdFormBase.lbInputQty, mtdFormBase.lbPassQty, mtdFormBase.lbFailQty, mtdFormBase.dataGridView1, mtdFormBase.btnCleanCountNumber);
-                        //productCounter.AutoResetDayNight(8, 20);
-                        productCounter.ReadNumberLog();
-                        productCounter.UpdateUI();
-                        //Initial deleteLogTimer
-                        msgLog.DeleteOldLogFiles();
-                        deleteLogTimer.AutoReset = false;
-                        deleteLogTimer.Elapsed += DeleteLogTimer_Elapsed;
-                        deleteLogTimer.Start();
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show("讀取config檔異常\n\r" + ex, "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error,
-                                MessageBoxDefaultButton.Button1, MessageBoxOptions.ServiceNotification);
-                        return false;
-                    }
-                }
-                else
-                {
-                    try
-                    {
-                        msgLog = MessageLog.SetMessageLog(mtdFormBase.tbMsg, mtdFormBase.tbErrBox,
-                                                          configBase.LogPath, configBase.TestLogPath,
-                                                          configBase.TestResultPath, configBase.BigDataPath,
-                                                          configBase.DeviceId,mtdFormBase.lbMsg);
-                        msgLog.Log(errorInfo = ErrorInfo.Create(ErrorInfo.Initial.OpenConfigFile));
-                        MessageBox.Show(errorInfo.Display, Categories.INITIAL.ToString(), MessageBoxButtons.OK, MessageBoxIcon.Error,
-                                    MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show("讀取config檔異常\n\r" + ex, "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error,
-                            MessageBoxDefaultButton.Button1, MessageBoxOptions.ServiceNotification);
-                    }
+                    MessageBox.Show("DIO初始化異常", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Hand, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
                     return false;
                 }
-                if (!InitialDIOComponents())
-                {
-                    MessageBox.Show("IO初始化異常", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error,
-                                MessageBoxDefaultButton.Button1, MessageBoxOptions.ServiceNotification);
-                    return false;
-                }
-
-                alarm = new AlarmState(basicComponents.colorLight, mtdFormBase.lbErrorMsg, mtdFormBase.lbState);
-                systemCheck = SystemCheck.SetSystemCheck(basicComponents, alarm, configBase);
-                systemCheck.stopEventHandler += SystemCheck_stopEventHandler;
-                systemCheck.pauseEventHandler += SystemCheck_pauseEventHandler;
-                systemCheck.resumeEventHandler += SystemCheck_resumeEventHandler;
-
-                if (!InitialOtherDevices())
-                {
-                    MessageBox.Show("其他裝置初始化異常", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error,
-                                MessageBoxDefaultButton.Button1, MessageBoxOptions.ServiceNotification);
-                    return false;
-                }
-
-                if (!InitThreads())
-                {
-                    MessageBox.Show("流程初始化異常", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error,
-                                         MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
-                    return false;
-                }
-
-                if (!InitModel())
-                {
-                    MessageBox.Show("模組初始化異常", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error,
-                                         MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
-                    return false;
-                }
-
-                initGui();
-                alarm.Alarm(ErrorInfo.Create(ErrorInfo.Initial.SoftwareVerion), 0);
-                bInitialDone = true;
-                systemCheck.StartCheck();
-
                 return true;
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Initial System Exception Error\n\r" + ex.ToString(), "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error,
-                    MessageBoxDefaultButton.Button1, MessageBoxOptions.ServiceNotification);
-                return false;
-            }
-        }
-        /// <summary>
-        /// 所有設備回初始狀態，切換機種用
-        /// </summary> 
-        /// <returns></returns>
-        protected abstract bool AllDeviceGoHome();
-        /// <summary>
-        /// 初始化Model，程式建構時用
-        /// </summary>
-        protected abstract bool InitModel();
-        /// <summary>
-        /// 切換機種時會執行，切換機種用
-        /// </summary>
-        /// <returns></returns>
-        protected abstract bool ReceipeChange();
-
-        public void ModelChangeWithGoHome()
-        {
-            if (!bInitialDone) { return; }//not trigger when initial
-
-            if (MessageBox.Show("是否確定切換機種?\n\r機種切換時Robot將先回HOME點,請注意", "提示", MessageBoxButtons.OKCancel, MessageBoxIcon.Question,
-                MessageBoxDefaultButton.Button1, MessageBoxOptions.ServiceNotification) == DialogResult.Cancel)
-            {
-                return;
-            }
-            if (!AllDeviceGoHome())
-            {
-                MessageBox.Show("切換模組前復歸失敗", "錯誤", MessageBoxButtons.OK);
-                return;
-            }
-            if (ReceipeChange())
-            {
-                configBase.LastReceipe = mtdFormBase.cbModel.SelectedItem.ToString();
-                if (!AllDeviceGoHome())
-                {
-                    MessageBox.Show("切換模組後復歸失敗", "錯誤", MessageBoxButtons.OK);
-                    return;
-                }
-            }
-            else
-            {
-                MessageBox.Show("切換模組失敗", "錯誤", MessageBoxButtons.OK);
-                for (int i = 0; i < mtdFormBase.cbModel.Items.Count; i++)
-                {
-                    if (configBase.LastReceipe == mtdFormBase.cbModel.Items[i].ToString())
-                    {
-                        mtdFormBase.cbModel.SelectedIndex = i;
-                    }
-                }
-                ReceipeChange();
-                return;
-            }
-        }
-
-        private void SystemCheck_resumeEventHandler(object sender, EventArgs e)
-        {
-            ResumeMachine();
-        }
-
-        private void SystemCheck_pauseEventHandler(object sender, EventArgs e)
-        {
-            PauseMachine(PauseType.safety);
-        }
-
-        private void SystemCheck_stopEventHandler(object sender, EventArgs e)
-        {
-            StopMachine(StopType.safety);
-        }
-
-        /// <summary>
-        /// 開始流程，UI上的按鈕觸發
-        /// </summary>
-        /// <returns></returns>
-        public abstract bool StartThread();  
-        public bool StartMachine()
-        {
-            systemCheck.Start();
-            alarm.Alarm(ErrorInfo.Create(ErrorInfo.Manual.StartOk), 0);
-            alarm.Alarm(ErrorInfo.Create(), 0);
-            mCTcounter.CTStart();
-            if (!StartThread())
-            {
-                systemCheck.ManualStop();
-                return false;
+                MessageBox.Show("InitDIO發生例外異常" + Environment.NewLine + ex.ToString(), "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Hand, MessageBoxDefaultButton.Button1, MessageBoxOptions.ServiceNotification);
             }
             return true;
         }
-        public enum StopType
+        private bool InitRobot()
         {
-            manual = 0,
-            safety
+            try
+            {
+                AutoInitialRobot.BuildRobots(CONFIG_FILE_PATH, mainForm.Controls);
+                epsonRobot = AutoInitialRobot.Robots["EpsonRobot"];
+                epsonRobot.SetTCPIPTimeout(3 * 60 * 1000);  //3 Mins
+                //robotPositionTunerManager = new RobotPositionTunerManager(@"D:\P10_TELabelMachine_Para\Para\PointOffset", epsonRobot.Setting.PointList);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("InitRobot 發生例外異常" + Environment.NewLine + ex.ToString(), "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Hand, MessageBoxDefaultButton.Button1, MessageBoxOptions.ServiceNotification);
+                return false;
+            }
         }
 
-        /// <summary>
-        /// 停止流程後需要做的事
-        /// </summary>
-        /// <returns></returns>
-        public virtual bool StopThread() { return true; }
-        public bool StopMachine(StopType stopType)
+#region Other DeviceInitFunction
+        //private bool InitCCD()
+        //{
+        //    try
+        //    {
+        //        // CCD_Light Module Build
+        //        AutoInitialCCD.BuildCameras(CONFIG_FILE_PATH, machineForm.Controls);
+        //        AutoInitialLightController.BuildLightControllers(CONFIG_FILE_PATH, null);
+        //        AutoInitialCCD_LightModule.BuildCCDLightModules(CONFIG_FILE_PATH, machineForm.Controls);
+        //        module_LookUpA = AutoInitialCCD_LightModule.ccdlightmodules["Module_LookUpA"];
+        //        module_LookUpB = AutoInitialCCD_LightModule.ccdlightmodules["Module_LookUpB"];
+        //        module_LabelA = AutoInitialCCD_LightModule.ccdlightmodules["Module_LabelA"];
+        //        module_LabelB = AutoInitialCCD_LightModule.ccdlightmodules["Module_LabelB"];
+        //        module_Inspect = AutoInitialCCD_LightModule.ccdlightmodules["Module_Inspect"];
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        MessageBox.Show("InitCCD發生例外異常" + Environment.NewLine + ex.ToString(), "錯誤",
+        //            MessageBoxButtons.OK, MessageBoxIcon.Hand, MessageBoxDefaultButton.Button1, MessageBoxOptions.ServiceNotification);
+        //        return false;
+        //    }
+        //    return true;
+        //}
+
+        //private bool InitImgProcess()
+        //{
+        //    try
+        //    {
+        //        // Process Build
+        //        AutoInitialImageProcess.BuildProcessSessionBuilder(CONFIG_FILE_PATH, machineForm.Controls);
+        //        imgProcessBuildLookUpA = AutoInitialImageProcess.processSessionBuilders["Builder_LookUpA"];
+        //        imgProcessBuildLookUpB = AutoInitialImageProcess.processSessionBuilders["Builder_LookUpB"];
+        //        imgProcessBuildLabelA = AutoInitialImageProcess.processSessionBuilders["Builder_LabelA"];
+        //        imgProcessBuildLabelB = AutoInitialImageProcess.processSessionBuilders["Builder_LabelB"];
+        //        imgProcessBuildInspect = AutoInitialImageProcess.processSessionBuilders["Builder_Inspect"];
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        MessageBox.Show("InitImgProcess發生例外異常" + Environment.NewLine + ex.ToString(), "錯誤",
+        //            MessageBoxButtons.OK, MessageBoxIcon.Hand, MessageBoxDefaultButton.Button1, MessageBoxOptions.ServiceNotification);
+
+        //        return false;
+        //    }
+        //    return true;
+        //}
+
+        //private bool InitAlign()
+        //{
+        //    try
+        //    {
+        //        AutoInitialAlignment.BuildAlignment(CONFIG_FILE_PATH,
+        //                                            machineForm.Controls,
+        //                                            AutoInitialCCD_LightModule.ccdlightmodules,
+        //                                            AutoInitialRobot.Robots,
+        //                                            AutoInitialImageProcess.processSessionBuilders);
+        //        Align_LabelA = (FixCameraLookUpWithFixCameraLookDown)AutoInitialAlignment.alignments["Alignment_LabelA"];
+        //        Align_LabelB = (FixCameraLookUpWithFixCameraLookDown)AutoInitialAlignment.alignments["Alignment_LabelB"];
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        MessageBox.Show("InitAlign發生例外異常" + Environment.NewLine + ex.ToString(), "錯誤",
+        //            MessageBoxButtons.OK, MessageBoxIcon.Hand, MessageBoxDefaultButton.Button1, MessageBoxOptions.ServiceNotification);
+
+        //        return false;
+        //    }
+        //    return true;
+        //}
+#endregion
+        protected override bool InitialOtherDevices()
         {
-            switch(stopType)
+            //physicalButtons = new PhysicalControlButton(this, mainForm,
+            //                               machineComponent.input_Button_Start,
+            //                               machineComponent.input_Button_Stop,
+            //                               machineComponent.input_Button_Pause_Continue,
+            //                               machineComponent.input_Button_Reset,
+            //                               mainForm.MtdOpForm.btnStartStop, mainForm.MtdOpForm.btnPauseResume, mainForm.MtdOpForm.btnReset);
+            //physicalButtons.LinkButtonLights(machineComponent.output_ManualLight_Start, machineComponent.output_ManualLight_Stop, machineComponent.output_ManualLight_Pause_Continue, machineComponent.output_ManualLight_Reset);
+#if(Robot_OK)
+            if ( !InitRobot())
             {
-                case StopType.manual:
-                    systemCheck.ManualStop();
-                    alarm.Alarm(ErrorInfo.Create(ErrorInfo.Manual.StopOk), 0);
-                    break;
-                case StopType.safety:
-                    systemCheck.SafetyStop();
-                    break;
+                return false;
             }
+#endif
+#if (CCD_OK)
+            AutoInitialCCD.BuildNiViewers(CONFIG_FILE_PATH, machineForm.Controls);
+
+            if (!InitCCD())
+            {
+                return false;
+            }
+#endif
+#if (ImgProcess_OK)
+            if (!InitImgProcess())
+            {
+                return false;
+            }
+#endif
+#if (Align_OK)
+            if (!InitAlign())
+            {
+                return false;
+            }
+#endif
+            return true;
+        }
+        public override bool ResetMachine()
+        {
+            if (!StateMachine_Robot.IsReady()) { return false; }
+            else if (!StateMachine_Cable.IsReady()) { return false; }
+            
+            return true;
+        }
+        public override bool StartThread()
+        {
+            StateMachine_Robot.Start();
+            StateMachine_Cable.Start();
+            return true;
+        }
+
+        public override bool DisposeSystem()
+        {
             if (!StopThread()) return false;
-            if (stopEventHandler != null)
-                stopEventHandler(this, new EventArgs());
-            mCTcounter.CTstop();
             return true;
         }
-        
-        public enum PauseType
+
+        public override bool SetAutoRunningHighSpeed()
         {
-            manual = 0,
-            safety
+            return (epsonRobot.Fcn08_SetSpeedFactor(30).IsSuccess);
         }
-        /// <summary>
-        /// 暫停流程後需要做的事
-        /// </summary>
-        /// <returns></returns>      
-        public virtual bool PauseThread() { return true; }
-        public bool PauseMachine(PauseType pauseType)
-        { 
-            switch (pauseType)
+
+        public override bool SetAutoRunningLowSpeed()
+        {
+            return (epsonRobot.Fcn08_SetSpeedFactor(10).IsSuccess);
+        }        
+
+        protected override bool AllDeviceGoHome()
+        {
+            return true;
+        }
+
+        protected override void initGui()
+        {
+        }
+
+       
+
+        protected override bool InitModel()
+        {
+            return true;
+        }
+
+        protected override bool InitThreads()
+        {
+            threadCommunicationVar = new ThreadCommunicationVar();
+            StateMachine_Robot = new StateMachine_Robot("StateMachine_Robot", alarm, 1, mainForm, this);
+            StateMachine_Robot.SetThreadStepRun(typeof(StateMachine_Robot.State_Robot));
+
+            StateMachine_Cable = new StateMachine_Clamp("StateMachine_Clamp", alarm, 1, mainForm, this);
+            StateMachine_Cable.SetThreadStepRun(typeof(StateMachine_Clamp.State_Clamp));
+            return true;
+        }
+
+        protected override bool ReadConfigFile()
+        {
+            return true;
+        }
+
+        protected override Version ReturnSoftwareVersion()
+        {
+            return Assembly.GetExecutingAssembly().GetName().Version;
+        }
+        public void OnTimesUpdate()
+        {
+            if (this.UpdateText != null)
             {
-                case PauseType.manual:
-                    systemCheck.ManualPause();
-                    alarm.Alarm(ErrorInfo.Create(ErrorInfo.Manual.PauseOk), 0);
-                    break;
-                case PauseType.safety:
-                    systemCheck.SafetyPause();
-                    break;
+                this.UpdateText();
             }
-            if (!PauseThread()) return false;
-            if (pauseEventHandler != null)
-                pauseEventHandler(this, new EventArgs());
+        }
+        protected override bool RunDatabaseProgram()
+        {
+#if (DB_OK)
+            if (Process.GetProcessesByName(dbUploadProgramName).Length == 0)
+            {
+                try
+                {
+                    Process dbProcess = new Process();
+                    dbProcess.StartInfo.WorkingDirectory = Path.GetDirectoryName(dbProgramFile);
+                    dbProcess.StartInfo.FileName = dbProgramFile;
+                    dbProcess.StartInfo.WindowStyle = ProcessWindowStyle.Normal;
+                    dbProcess.Start();
+                    return true;
+                }
+                catch (Exception)
+                {
+                    MessageBox.Show("啟動DataBase程式失敗", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error,
+                        MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
+                    return false;
+                }
+            }
+            else { return false; }
+#else
             return true;
-        }
-        /// <summary>
-        /// 繼續流程後需要做的事
-        /// </summary>
-        /// <returns></returns>
-        public virtual bool ResumeThread() { return true; }      
-        public bool ResumeMachine()
-        {
-            if (!ResumeThread()) return false;
-            if (resumeEventHandler != null)
-                resumeEventHandler(this, new EventArgs());
-            systemCheck.Start();
-            alarm.Alarm(ErrorInfo.Create(ErrorInfo.Manual.ResumeOk), 0);
-            alarm.Alarm(ErrorInfo.Create(), 0);
-            return true;
-        }
-        /// <summary>
-        /// 復歸流程，UI上的按鈕觸發
-        /// </summary>
-        /// <returns></returns>
-        public abstract bool ResetMachine();
-        /// <summary>
-        /// 結束程式時關閉設備，UI上的按鈕觸發
-        /// </summary>
-        /// <returns></returns>
-        public abstract bool DisposeSystem();
-        /// <summary>
-        /// 設定流程低速度，UI上的按鈕觸發
-        /// </summary>
-        /// <returns></returns>
-        public abstract bool SetAutoRunningLowSpeed();
-        /// <summary>
-        /// 設定流程高速度，UI上的按鈕觸發
-        /// </summary>
-        /// <returns></returns>
-        public abstract bool SetAutoRunningHighSpeed();
-
-        public object Invoke(Delegate method)
-        {
-            if (mtdFormBase != null)
-                return mtdFormBase.Invoke(method);
-            else
-                return null;
+#endif
         }
 
-        public object Invoke(Delegate method, params object[] args)
+        protected override string[] SetFailType()
         {
-            if (mtdFormBase != null)
-                return mtdFormBase.Invoke(method, args);
-            else
-                return null;
+            string[] failType = new string[] {
+                "Fail"};
+            return failType;
         }
 
-        public object BeginInvoke(Delegate method)
+        public void OnUpdate()
         {
-            if (mtdFormBase != null)
-                return mtdFormBase.BeginInvoke(method);
-            else
-                return null;
+            if (this.UpdateGripperState != null)
+            {
+                this.UpdateGripperState();
+            }
         }
 
-        public object BeginInvoke(Delegate method, params object[] args)
+        protected override bool ReceipeChange()
         {
-            if (mtdFormBase != null)
-                return mtdFormBase.BeginInvoke(method, args);
-            else
-                return null;
+            throw new NotImplementedException();
         }
     }
 }
+
 ```
 
-這樣現在還剩5個問題了，加油:
-
-1. 找不到類型或命名空間名稱 'MachineComponent' (是否遺漏了 using 指示詞或組件參考?) (SimpleArmMachine.cs)
-2. 找不到類型或命名空間名稱 'MachineComponent' (是否遺漏了 using 指示詞或組件參考?) (SimpleArmMachine.cs)
-3. 找不到類型或命名空間名稱 'MachineComponent' (是否遺漏了 using 指示詞或組件參考?) (TY_AXM25Form.cs)
-4. 名稱 'MachineComponent' 不存在於目前的內容中 (TY_AXM25Form.cs)
-5. 'AlarmState' 未包含 'None' 的定義 (TY_AXM25Form.cs)
+這樣看來，你需要用到這份檔案，因為她會把`IOTable.csv`給load進來。(透過`private readonly string CONFIG_FILE_PATH = @"D:\TY_AXM25_DOE_Para\Para\config.ini";`)希望這對你有幫助，你應該可以這次寫出正確的答案了吧!
