@@ -91,3 +91,5 @@ git commit -m "Fix virtualDio access in Assem_Form.cs by adding public methods t
 - Updated BtnSimulateItemA_Click and BtnSimulateItemC_Click in Assem_Form.cs to use new public methods.
 - Tested sensor simulation and automation flow with IOTable.csv (Upper_In_Sensor, Upper_Out_Sensor).
 ```
+
+全く思たないでください
