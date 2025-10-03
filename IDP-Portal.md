@@ -83,3 +83,11 @@ git commit -m "Apply .gitignore to remove build artifacts from version control"
 ---
 
 這樣你的 Git 專案就會乾淨許多，只保留原始碼與必要設定。如果你有特殊的資料夾（例如 `Para/` 或 `Database/`）想保留 `.ini` 或 `.csv`，我也可以幫你加上例外條件。要不要我幫你加上「保留 config.ini」的設定？
+
+```
+git commit -m "Fix virtualDio access in Assem_Form.cs by adding public methods to VirtualIOCard
+
+- Added GetInputState and SetInputState to VirtualIOCard to encapsulate virtualDio operations.
+- Updated BtnSimulateItemA_Click and BtnSimulateItemC_Click in Assem_Form.cs to use new public methods.
+- Tested sensor simulation and automation flow with IOTable.csv (Upper_In_Sensor, Upper_Out_Sensor).
+```
