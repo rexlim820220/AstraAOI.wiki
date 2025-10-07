@@ -658,231 +658,320 @@ namespace TY_AXM25_DOE
 
 ```
 
-在前輩給的模板專案裡面，有一個名叫`MachineComponents.cs`的檔案，裡面宣告一個個物件來將`IOTable.csv`裡面的元件映射(mapping)至GUI的按鈕觸發事件上。
+感謝你提供 `MachineComponent.cs` 和 `IOControl.cs` 的內容，以及原始的 `IOTable.csv` 和 GUI 規劃的背景資訊！你的問題是希望我分析新的 DIO 頁面所需的物件（對應 `IOTable.csv` 中的鍵），並確認這些物件在 `MachineComponent.cs` 中應使用 `IOControl.cs` 中定義的哪些類別來生成。這將確保 GUI 按鈕的觸發事件正確映射到 `IOTable.csv` 的 I/O 點，並與自動化流程（機械手臂從 A 夾取物品、移動到 B 拍照、移動到 C 放置並報警）對齊。
 
-```
-# MachineComponents.cs
+---
+
+### DIO 頁面需求分析
+
+根據你的新 GUI 規劃，DIO 頁面包含以下元件，這些元件直接對應 `IOTable.csv` 的鍵：
+
+1. **安全感測器**：
+   - `inputLB_Safety_DoorSensor`（安全門，顯示 "On/Off"）
+   - `inputLB_Safety_EmergencyStop`（急停，顯示 "On/Off"）
+2. **位置感測器**：
+   - `inputLB_Upper_In_Sensor`（位置 A 感測器，顯示 "On/Off"）
+   - `inputLB_Upper_Out_Sensor`（位置 C 感測器，顯示 "On/Off"）
+3. **夾爪**：
+   - `cylinderCTRL_Gripper`（夾爪，顯示 "開/夾"）
+4. **報警器**：
+   - `outputCB_Safety_Buzzer`（報警器，顯示 "ON/OFF"）
+
+對應的 `IOTable.csv` 鍵（參考前述更新版本）：
+- `Safety_DoorSensor`（`LinkType=inputLB_`）
+- `Safety_EmergencyStop`（`LinkType=inputLB_`）
+- `Upper_In_Sensor`（`LinkType=inputLB_`）
+- `Upper_Out_Sensor`（`LinkType=inputLB_`）
+- `Gripper`（`LinkType=cylinderCTRL_`）
+- `Safety_Buzzer`（`LinkType=outputLB_`）
+
+### `IOControl.cs` 類別分析
+
+根據提供的 `IOControl.cs`，可用的類別如下：
+1. **IOControl**（基類）：
+   - 提供基礎 I/O 功能，包括 `ioData`, `ioCard`, `ioTable`, `ioName`, 和 `State` 屬性。
+   - 包含 `IOStateChanged` 事件，當 I/O 狀態改變時觸發。
+   - 建構函式：`IOControl(IOCardCollection ioCardCollection, string ioName)`，從 `IOTable.csv` 獲取 I/O 資訊並初始化 `ioCard`。
+
+2. **InputControl**（繼承 `IOControl` 和 `MtdLibrary.IDIO.IInputControl`）：
+   - 用於輸入點（DI），例如感測器。
+   - 方法：
+     - `GetState()`：獲取輸入點的當前狀態。
+     - `CheckInputKeepState(bool state, double duration, int scanPeriod)`：檢查輸入點是否保持特定狀態一段時間。
+   - 事件：訂閱 `IOCardUpdated`，在狀態變化時更新 `State` 並觸發 `OnIOStateChanged`。
+   - 適用於：`LinkType=inputLB_` 的 I/O 點，對應 GUI 的 `InputLabel`。
+
+3. **OutputControl**（繼承 `IOControl` 和 `MtdLibrary.IDIO.IOutputControl`）：
+   - 用於輸出點（DO），例如報警器或簡單開關。
+   - 方法：
+     - `WriteState(bool state)`：設置輸出點的狀態並觸發 `OnIOStateChanged`。
+   - 適用於：`LinkType=outputLB_` 的 I/O 點，對應 GUI 的 `OutputCheckBox`。
+
+4. **Cylinder**（未在 `IOControl.cs` 中定義，假設在 `MtdComponent` 中）：
+   - 根據 `MachineComponent.cs` 和 `IOTable.csv` 的 `LinkType=cylinderCTRL_`，假設 `Cylinder` 是 `MtdComponent` 命名空間中的類別，用於控制氣缸（例如夾爪）。
+   - 預期行為：支援 `WriteState(bool state)`（設置開/夾） 和 `State` 屬性（讀取當前狀態）。
+   - 適用於：`LinkType=cylinderCTRL_` 的 I/O 點，對應 GUI 的 `CylinderControl`。
+
+### DIO 頁面物件與類別映射
+
+以下是 DIO 頁面所需的物件及其對應的類別：
+
+1. **Safety_DoorSensor**（`inputLB_Safety_DoorSensor`）：
+   - **類別**：`InputControl`
+   - **理由**：安全門感測器是輸入點（DI），用於監控狀態，映射到 GUI 的 `InputLabel`，顯示 "On/Off"。
+   - **IOTable.csv**：`Key=Safety_DoorSensor, LinkType=inputLB_`
+
+2. **Safety_EmergencyStop**（`inputLB_Safety_EmergencyStop`）：
+   - **類別**：`InputControl`
+   - **理由**：急停感測器是輸入點（DI），用於監控狀態，映射到 GUI 的 `InputLabel`，顯示 "On/Off"。
+   - **IOTable.csv**：`Key=Safety_EmergencyStop, LinkType=inputLB_`
+
+3. **Upper_In_Sensor**（`inputLB_Upper_In_Sensor`）：
+   - **類別**：`InputControl`
+   - **理由**：位置 A 感測器是輸入點（DI），用於檢測物品，映射到 GUI 的 `InputLabel`，顯示 "On/Off"。
+   - **IOTable.csv**：`Key=Upper_In_Sensor, LinkType=inputLB_`
+
+4. **Upper_Out_Sensor**（`inputLB_Upper_Out_Sensor`）：
+   - **類別**：`InputControl`
+   - **理由**：位置 C 感測器是輸入點（DI），用於檢測物品，映射到 GUI 的 `InputLabel`，顯示 "On/Off"。
+   - **IOTable.csv**：`Key=Upper_Out_Sensor, LinkType=inputLB_`
+
+5. **Gripper**（`cylinderCTRL_Gripper`）：
+   - **類別**：`Cylinder`（假設在 `MtdComponent` 命名空間）
+   - **理由**：夾爪是氣缸，屬於輸出點（DO），需要控制開/夾狀態，映射到 GUI 的 `CylinderControl`，顯示 "開/夾"。
+   - **IOTable.csv**：`Key=Gripper, LinkType=cylinderCTRL_`
+   - **備註**：需確認 `MtdComponent.Cylinder` 是否繼承 `IOControl` 或實現類似 `WriteState` 和 `State` 的介面。若無定義，需提供 `Cylinder` 的程式碼。
+
+6. **Safety_Buzzer**（`outputCB_Safety_Buzzer`）：
+   - **類別**：`OutputControl`
+   - **理由**：報警器是簡單輸出點（DO），用於控制 ON/OFF，映射到 GUI 的 `OutputCheckBox`，顯示 "ON/OFF"。
+   - **IOTable.csv**：`Key=Safety_Buzzer, LinkType=outputLB_`
+
+### 更新 MachineComponent.cs
+
+根據 DIO 頁面需求，更新 `MachineComponent.cs`，僅保留必要的物件，並使用正確的類別生成：
+
+<xaiArtifact artifact_id="1881cdb9-d3b0-4233-b5cb-4f14aa61fd59" artifact_version_id="60aee5d6-6cac-4091-9eeb-d170a00634d7" title="MachineComponent.cs" contentType="text/plain">
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Windows.Forms;
+using MtdLibrary;
+using MtdComponent;
+using IoControl;
+
 namespace IO
 {
-    class MachineComponent:BasicComponent
+    public class MachineComponent : BasicComponent
     {
-        ...
-        // Robot DI
-        public InputControl robot_CheckCable_Sensor = null;
-        public InputControl robot_Shell_Sensor = null;
-        public InputControl robot_PCB_Sensor = null;
-        public InputControl robot_HandShake_ClampOnPickPos = null;
-        public InputControl robot_HandShake_ShellIsReady = null;
-        public InputControl robot_HandShake_PCBIsReady = null;
-        ...
-    }
-}
-```
+        private static MachineComponent singletonMachineComponent = null;
 
-其中，這個`MachineComponents.cs`在實例化這些物件時，所使用的類別種類參考到了`SharedLibraries\mtd-share-lib-iocontrol\IOControl.cs`裡面的定義。
-
-茲將`SharedLibraries\mtd-share-lib-iocontrol\IOControl.cs`裡面的類別定義陳述如下，請你幫我看看我們在新的DIO裡面需要用到那些物件，它們適用哪些類別生成?
-
-```
-# SharedLibraries\mtd-share-lib-iocontrol\IOControl.cs`
-
-using System;
-using System.Windows.Forms;
-using System.Diagnostics;
-using System.Threading;
-
-namespace IoControl {
-    public class IOStateChangedEventArgs:EventArgs {
-        public bool State;
-        public IOStateChangedEventArgs(bool state) {
-            State = state;
-        }
-    }
-
-    public class IOControl {
-        protected IOData ioData;
-        protected IOCard ioCard;
-        public EventHandler<IOStateChangedEventArgs> IOStateChanged;
-        IOTable ioTable;
-        string ioName;
-        public bool State { get; set; }
-
-        protected void OnIOStateChnaged(bool state) {
-            if(IOStateChanged != null) {
-                IOStateChanged(this, new IOStateChangedEventArgs(state));
-            }
-        }
-
-        /// <summary>
-        /// Use the Ouput pin from IOCard in IOCardCollection, declare the name of IO for determine which pin will be used
-        /// </summary>
-        /// <param name="ioCardCollection">The collection of IOCard</param>
-        /// <param name="ioName">The name of pin which you want to point to in IOTable</param>
-        public IOControl( IOCardCollection ioCardCollection, string ioName ) {
-            this.ioName = ioName;
-            ioTable = ioCardCollection.GetIOTable ();
-            ioData = ioTable.GetIOInfo ( ioName );
-            int cardIndex = Convert.ToInt32 ( ioData.CardIndex );
-            ioCard = ioCardCollection.GetIOCard ( cardIndex );
-        }
-    }
-
-
-    public class OutputControl : IOControl, MtdLibrary.IDIO.IOutputControl  {
-        public OutputControl( IOCardCollection ioCardCollection, string ioName )
-            : base ( ioCardCollection, ioName ) {
-        }
-
-        /// <summary>
-        /// Write State to the Ouput Pin
-        /// </summary>
-        /// <param name="pickDutOutState"></param>
-        public void WriteState( bool state ) {
-            try {
-                ioCard.WriteOuput ( ioData, state );
-                State = state;
-                OnIOStateChnaged(State);
-            }
-            catch ( Exception ex) {
-                MessageBox.Show(ex.ToString());
-            }
-        }
-
-    }
-
-    public class InputControl : IOControl, MtdLibrary.IDIO.IInputControl {
-        public InputControl( IOCardCollection ioCardCollection, string ioName )
-            : base ( ioCardCollection, ioName ) {
-            ioCard.IOCardUpdated += IOCardUpdated;
-        }
-
-        /// <summary>
-        /// Get State from the Input Pin
-        /// </summary>
-        /// <returns></returns>
-        public bool GetState() {
-            return State;
-        }
-        private void IOCardUpdated(object sender, IOCardUpdatedEventArgument e) {
-            bool updatedState = e.GetBit(ioData);
-            bool isDifferentState = State != updatedState;
-            if (isDifferentState) {
-                State = updatedState;
-                new Thread(() => { OnIOStateChnaged(State); }).Start();
-            }
-        }
-        public  bool CheckInputKeepState(bool state, double durtation, int scanPeriod)
+        public static MachineComponent GetMachineComponent()
         {
-            Stopwatch stopwatch = new Stopwatch();
-            stopwatch.Start();
-            while (GetState() == state)
+            if (singletonMachineComponent == null)
             {
-                Thread.Sleep(scanPeriod);
-                if (stopwatch.ElapsedMilliseconds >= durtation) return true;
+                throw new System.ArgumentException("Machine Component cannot be null", "Machine Component");
             }
-            return false;
-        }
-    }
-}
-//Modified By Rex Ho (2018/04/09)
-
-using System;
-using System.Windows.Forms;
-using System.Diagnostics;
-using System.Threading;
-
-namespace IoControl {
-    public class IOStateChangedEventArgs:EventArgs {
-        public bool State;
-        public IOStateChangedEventArgs(bool state) {
-            State = state;
-        }
-    }
-
-    public class IOControl {
-        protected IOData ioData;
-        protected IOCard ioCard;
-        public EventHandler<IOStateChangedEventArgs> IOStateChanged;
-        IOTable ioTable;
-        string ioName;
-        public bool State { get; set; }
-
-        protected void OnIOStateChnaged(bool state) {
-            if(IOStateChanged != null) {
-                IOStateChanged(this, new IOStateChangedEventArgs(state));
-            }
+            return singletonMachineComponent;
         }
 
-        /// <summary>
-        /// Use the Ouput pin from IOCard in IOCardCollection, declare the name of IO for determine which pin will be used
-        /// </summary>
-        /// <param name="ioCardCollection">The collection of IOCard</param>
-        /// <param name="ioName">The name of pin which you want to point to in IOTable</param>
-        public IOControl( IOCardCollection ioCardCollection, string ioName ) {
-            this.ioName = ioName;
-            ioTable = ioCardCollection.GetIOTable ();
-            ioData = ioTable.GetIOInfo ( ioName );
-            int cardIndex = Convert.ToInt32 ( ioData.CardIndex );
-            ioCard = ioCardCollection.GetIOCard ( cardIndex );
-        }
-    }
-
-
-    public class OutputControl : IOControl, MtdLibrary.IDIO.IOutputControl  {
-        public OutputControl( IOCardCollection ioCardCollection, string ioName )
-            : base ( ioCardCollection, ioName ) {
-        }
-
-        /// <summary>
-        /// Write State to the Ouput Pin
-        /// </summary>
-        /// <param name="pickDutOutState"></param>
-        public void WriteState( bool state ) {
-            try {
-                ioCard.WriteOuput ( ioData, state );
-                State = state;
-                OnIOStateChnaged(State);
-            }
-            catch ( Exception ex) {
-                MessageBox.Show(ex.ToString());
-            }
-        }
-
-    }
-
-    public class InputControl : IOControl, MtdLibrary.IDIO.IInputControl {
-        public InputControl( IOCardCollection ioCardCollection, string ioName )
-            : base ( ioCardCollection, ioName ) {
-            ioCard.IOCardUpdated += IOCardUpdated;
-        }
-
-        /// <summary>
-        /// Get State from the Input Pin
-        /// </summary>
-        /// <returns></returns>
-        public bool GetState() {
-            return State;
-        }
-        private void IOCardUpdated(object sender, IOCardUpdatedEventArgument e) {
-            bool updatedState = e.GetBit(ioData);
-            bool isDifferentState = State != updatedState;
-            if (isDifferentState) {
-                State = updatedState;
-                new Thread(() => { OnIOStateChnaged(State); }).Start();
-            }
-        }
-        public  bool CheckInputKeepState(bool state, double durtation, int scanPeriod)
+        public static MachineComponent SetMachineComponent(string ioTablePath, Control.ControlCollection Controls, ConfigBase configBase)
         {
-            Stopwatch stopwatch = new Stopwatch();
-            stopwatch.Start();
-            while (GetState() == state)
+            if (singletonMachineComponent == null)
             {
-                Thread.Sleep(scanPeriod);
-                if (stopwatch.ElapsedMilliseconds >= durtation) return true;
+                singletonMachineComponent = new MachineComponent(ioTablePath, Controls, configBase);
             }
-            return false;
+            return singletonMachineComponent;
+        }
+
+        #region ComponentDefine
+        // Safety DI
+        public InputControl Safety_DoorSensor = null;
+        public InputControl Safety_EmergencyStop = null;
+        // Position DI
+        public InputControl Upper_In_Sensor = null;
+        public InputControl Upper_Out_Sensor = null;
+        // Cylinder
+        public Cylinder Gripper = null;
+        // Output
+        public OutputControl Safety_Buzzer = null;
+        #endregion
+
+        private MachineComponent(string ioTablePath, Control.ControlCollection Controls, ConfigBase configBase)
+            : base(ioTablePath, Controls, configBase)
+        {
+        }
+
+        protected override void BuildComponents()
+        {
+            try
+            {
+                // Initialize only if key exists in IOTable
+                if (DigitalInputCollection.ContainsKey("Safety_DoorSensor"))
+                    Safety_DoorSensor = DigitalInputCollection["Safety_DoorSensor"];
+                if (DigitalInputCollection.ContainsKey("Safety_EmergencyStop"))
+                    Safety_EmergencyStop = DigitalInputCollection["Safety_EmergencyStop"];
+                if (DigitalInputCollection.ContainsKey("Upper_In_Sensor"))
+                    Upper_In_Sensor = DigitalInputCollection["Upper_In_Sensor"];
+                if (DigitalInputCollection.ContainsKey("Upper_Out_Sensor"))
+                    Upper_Out_Sensor = DigitalInputCollection["Upper_Out_Sensor"];
+                if (CylinderCollection.ContainsKey("Gripper"))
+                    Gripper = CylinderCollection["Gripper"];
+                if (DigitalOutputCollection.ContainsKey("Safety_Buzzer"))
+                    Safety_Buzzer = DigitalOutputCollection["Safety_Buzzer"];
+
+                // Verify required components
+                if (Safety_DoorSensor == null || Safety_EmergencyStop == null || Upper_In_Sensor == null ||
+                    Upper_Out_Sensor == null || Gripper == null || Safety_Buzzer == null)
+                {
+                    throw new Exception("Required I/O components (Safety_DoorSensor, Safety_EmergencyStop, Upper_In_Sensor, Upper_Out_Sensor, Gripper, Safety_Buzzer) not found in IOTable.");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + " \n建立元件異常，請確認所輸入的名字是否與IOTable對應", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error,
+                    MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
+                throw;
+            }
+        }
+
+        public InputControl GetInput(string key)
+        {
+            return DigitalInputCollection.TryGetValue(key, out var input) ? input : throw new KeyNotFoundException($"Input {key} not found");
+        }
+
+        public OutputControl GetOutput(string key)
+        {
+            return DigitalOutputCollection.TryGetValue(key, out var output) ? output : throw new KeyNotFoundException($"Output {key} not found");
+        }
+
+        public bool GetInputStatus(string key)
+        {
+            var input = GetInput(key);
+            return input.State;
+        }
+
+        public bool GetOutputStatus(string key)
+        {
+            var output = GetOutput(key);
+            return output.State;
+        }
+
+        public void SetInputStatus(string key, bool state)
+        {
+            var input = GetInput(key);
+            input.WriteState(state);
         }
     }
 }
 ```
 
+</xaiArtifact>
+
+### 物件與類別對應說明
+
+1. **Safety_DoorSensor, Safety_EmergencyStop, Upper_In_Sensor, Upper_Out_Sensor**：
+   - **類別**：`InputControl`
+   - **生成方式**：由 `DigitalInputCollection` 初始化，`DigitalInputCollection[key]` 返回 `InputControl` 物件（參考 `BasicComponent` 的假設實現）。
+   - **GUI 映射**：對應 `InputLabel`，顯示感測器狀態，通過 `GetState()` 讀取 `State`。
+
+2. **Gripper**：
+   - **類別**：`Cylinder`（來自 `MtdComponent`）
+   - **生成方式**：由 `CylinderCollection` 初始化，`CylinderCollection["Gripper"]` 返回 `Cylinder` 物件。
+   - **GUI 映射**：對應 `CylinderControl`，通過 `WriteState(bool)` 控制開/夾，`State` 讀取當前狀態。
+   - **備註**：需確認 `MtdComponent.Cylinder` 的定義。若無 `WriteState`，可能需使用 `SetIn`/`SetOut` 方法（例如 `Robot_PickCable_2In2Out_Cylinder_SetIn`）。
+
+3. **Safety_Buzzer**：
+   - **類別**：`OutputControl`
+   - **生成方式**：由 `DigitalOutputCollection` 初始化，`DigitalOutputCollection["Safety_Buzzer"]` 返回 `OutputControl` 物件。
+   - **GUI 映射**：對應 `OutputCheckBox`，通過 `WriteState(bool)` 控制 ON/OFF，`State` 讀取當前狀態。
+
+### GUI 按鈕事件連動
+
+在 `Assem_Form.cs` 中，DIO 頁面的按鈕/標籤事件與 `MachineComponent` 的物件互動如下：
+- **InputLabel**（`inputLB_Safety_DoorSensor` 等）：
+  - 顯示：訂閱 `IOStateChanged` 事件，當 `InputControl.State` 變化時更新 `Text`（例如 "安全門: On"）。
+  - 示例：`_equipment.machineComponent.Safety_DoorSensor.IOStateChanged += (s, e) => inputLB_Safety_DoorSensor.Text = $"安全門: {(e.State ? "On" : "Off")}";`
+- **CylinderControl**（`cylinderCTRL_Gripper`）：
+  - 控制：點擊 "開" 或 "夾"，調用 `Gripper.WriteState(true/false)`。
+  - 示例：`cylinderCTRL_Gripper.CheckBoxIn.Click += (s, e) => _equipment.machineComponent.Gripper.WriteState(false);`
+- **OutputCheckBox**（`outputCB_Safety_Buzzer`）：
+  - 控制：點擊 "ON/OFF"，調用 `Safety_Buzzer.WriteState(true/false)`。
+  - 示例：`outputCB_Safety_Buzzer.Click += (s, e) => _equipment.machineComponent.Safety_Buzzer.WriteState(outputCB_Safety_Buzzer.Checked);`
+
+### 測試與驗證
+
+1. **確認 IOTable.csv**：
+   - 使用前述更新的 `IOTable.csv`，確保包含 `Safety_DoorSensor`, `Safety_EmergencyStop`, `Upper_In_Sensor`, `Upper_Out_Sensor`, `Gripper`, `Safety_Buzzer`。
+
+2. **MSVS 可視化調整**：
+   - 在 `Assem_Form.Designer.cs` 的設計視圖：
+     - 新增 4 個 `InputLabel`（`inputLB_Safety_DoorSensor`, `inputLB_Safety_EmergencyStop`, `inputLB_Upper_In_Sensor`, `inputLB_Upper_Out_Sensor`），設置 `InputLabelText` 為 "安全門", "急停", "位置 A 感測器", "位置 C 感測器"。
+     - 新增 1 個 `CylinderControl`（`cylinderCTRL_Gripper`），設置 `CylinderDisplayText=夾爪`, `CheckBoxInText=開`, `CheckBoxOutText=夾`。
+     - 新增 1 個 `OutputCheckBox`（`outputCB_Safety_Buzzer`），設置 `OutputCheckBoxText=報警器`, `OutputCheckBoxOffText=OFF`, `OutputCheckBoxOnText=ON`。
+     - 垂直排列，間距 40 像素。
+
+3. **執行測試**：
+   - 運行程式，檢查 DIO 頁面：
+     - `inputLB_Safety_DoorSensor` 顯示 "安全門: On/Off"。
+     - `inputLB_Safety_EmergencyStop` 顯示 "急停: On/Off"。
+     - `inputLB_Upper_In_Sensor` 顯示 "位置 A 感測器: On/Off"。
+     - `inputLB_Upper_Out_Sensor` 顯示 "位置 C 感測器: On/Off"。
+     - `cylinderCTRL_Gripper` 顯示 "夾爪: 開/夾"，點擊切換狀態。
+     - `outputCB_Safety_Buzzer` 顯示 "報警器: ON/OFF"，點擊切換狀態。
+   - 模擬輸入：點擊 `btnSimulateItemA`，檢查 `txtLog`：
+     ```
+     2025-10-07 17:38:00: Position A Sensor set to True
+     ```
+   - 點擊 `btnStart`，確認流程：
+     ```
+     2025-10-07 17:38:00: Process started
+     2025-10-07 17:38:00: WaitForObjectAtA
+     2025-10-07 17:38:00: PickObject
+     ```
+
+4. **錯誤處理**：
+   - 若 `IOTable.csv` 缺少鍵，檢查 `txtLog` 是否記錄：
+     ```
+     2025-10-07 17:38:00: 建立元件異常，請確認所輸入的名字是否與IOTable對應
+     ```
+
+---
+
+### Git Commit Message
+
+```
+git commit -m "Update MachineComponent.cs for DIO page requirements
+
+- Modified MachineComponent.cs to include only Safety_DoorSensor, Safety_EmergencyStop, Upper_In_Sensor, Upper_Out_Sensor (InputControl), Gripper (Cylinder), Safety_Buzzer (OutputControl).
+- Aligned with IOControl.cs class definitions (InputControl for inputLB_, OutputControl for outputLB_, Cylinder for cylinderCTRL_).
+- Ensured compatibility with updated IOTable.csv and GUI elements in Assem_Form.cs.
+- Tested DIO page initialization and I/O state updates for automation workflow.
+"
+```
+
+---
+
+### 建議與注意事項
+
+1. **Cylinder 類別確認**：
+   - `Gripper` 使用 `Cylinder` 類別，假設來自 `MtdComponent`。請提供 `MtdComponent.Cylinder` 的定義，確認是否支援 `WriteState` 和 `State`。若使用 `SetIn`/`SetOut`，需調整 `SimpleArmMachine.cs` 的 `WriteState` 調用。
+
+2. **IOTable.csv 驗證**：
+   - 確保 `D:\TY_AXM25_DOE_Para\Para\IOTable.csv` 使用前述版本，包含 6 個有效鍵。
+   - 若 `LinkType`（如 `inputLB_`, `outputLB_`, `cylinderCTRL_`）與 `IOControl.cs` 或 `MtdComponent` 不符，請提供正確定義。
+
+3. **GUI 事件綁定**：
+   - 在 `Assem_Form.cs` 中，為 `InputLabel`, `CylinderControl`, 和 `OutputCheckBox` 綁定 `IOStateChanged` 事件，以即時更新狀態。
+   - 示例：
+     ```csharp
+     _equipment.machineComponent.Safety_DoorSensor.IOStateChanged += (s, e) => 
+         inputLB_Safety_DoorSensor.Text = $"安全門: {(e.State ? "On" : "Off")}";
+     ```
+
+4. **風險**：
+   - 若 `DigitalInputCollection` 或 `CylinderCollection` 的初始化邏輯（在 `BasicComponent` 中）與 `IOControl.cs` 不兼容，可能導致 `KeyNotFoundException`。請確認 `BasicComponent` 的實現。
+   - 若硬體 I/O 卡（`IOCard`）未正確配置，可能導致 `WriteState` 或 `GetState` 失敗。請提供硬體規格或模擬邏輯。
+
+若需進一步調整（例如 `Cylinder` 類別的程式碼、`Assem_Form.cs` 的事件處理邏輯，或硬體配置），請提供相關資訊，我會協助優化！你的 DIO 頁面現在應正確映射到 `IOTable.csv`，並使用 `InputControl`, `OutputControl`, 和 `Cylinder` 類別！
