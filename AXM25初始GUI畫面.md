@@ -216,3 +216,444 @@ Safety_Buzzer,0,O,0,1,outputLB_
 [C0_O030],0,O,3,6,None
 [C0_O031],0,O,3,7,None
 ```
+
+```
+
+namespace TY_AXM25_DOE
+{
+    partial class TY_AXM25Form
+    {
+        /// <summary>
+        /// 設計工具所需的變數。
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// 清除任何使用中的資源。
+        /// </summary>
+        /// <param name="disposing">如果應該處置受控資源則為 true，否則為 false。</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form 設計工具產生的程式碼
+
+        /// <summary>
+        /// 此為設計工具支援所需的方法 - 請勿使用程式碼編輯器修改
+        /// 這個方法的內容。
+        /// </summary>
+        private void InitializeComponent()
+        {
+            this.robotPage = new System.Windows.Forms.TabPage();
+            this.robotUiControl_EpsonRobot = new RobotUiLibrary.RobotUiControl();
+            this.singleRunPage = new System.Windows.Forms.TabPage();
+            this.groupBox4 = new System.Windows.Forms.GroupBox();
+            this.clampThreadStepRunUI = new AutoProcess.ThreadStepRunUI();
+            this.robotThreadCommunicationControl = new AutoProcess.ThreadCommunicationControl();
+            this.gbSingleRunRobot = new System.Windows.Forms.GroupBox();
+            this.robotThreadStepRunUI = new AutoProcess.ThreadStepRunUI();
+            this.gbChoice = new System.Windows.Forms.GroupBox();
+            this.label1 = new System.Windows.Forms.Label();
+            this.tbTimes = new System.Windows.Forms.TextBox();
+            this.numUD_LoopTimes = new System.Windows.Forms.NumericUpDown();
+            this.lbLoopTimes = new System.Windows.Forms.Label();
+            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.inputLB_Safety_DoorSensor = new IoControl.InputLabel();
+            this.inputLB_Safety_EmergencyStop = new IoControl.InputLabel();
+            this.dioPage2 = new System.Windows.Forms.TabPage();
+            this.HandShake = new System.Windows.Forms.GroupBox();
+            this.outputCB_Robot_HandShake_ReadyToInsert = new IoControl.OutputCheckBox();
+            this.outputCB_Robot_HandShake_ReadyToPlace = new IoControl.OutputCheckBox();
+            this.outputCB_Robot_HandShake_ReadyToPick = new IoControl.OutputCheckBox();
+            this.inputLB_Robot_HandShake_ShellIsReady = new IoControl.InputLabel();
+            this.inputLB_Robot_HandShake_PCBIsReady = new IoControl.InputLabel();
+            this.inputLB_Robot_HandShake_ClampOnPiskPos = new IoControl.InputLabel();
+            this.cylinderCTRL_Robot_PickCable_2In2Out_Cylinder = new MtdComponent.CylinderControl();
+            this.gbResult.SuspendLayout();
+            this.mainPage.SuspendLayout();
+            this.dioPage.SuspendLayout();
+            this.tabControl.SuspendLayout();
+            this.robotPage.SuspendLayout();
+            this.singleRunPage.SuspendLayout();
+            this.groupBox4.SuspendLayout();
+            this.gbSingleRunRobot.SuspendLayout();
+            this.gbChoice.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.numUD_LoopTimes)).BeginInit();
+            this.HandShake.SuspendLayout();
+            this.SuspendLayout();
+            // 
+            // mainPage
+            // 
+            this.mainPage.Size = new System.Drawing.Size(808, 503);
+            this.mainPage.Click += new System.EventHandler(this.mainPage_Click);
+            // 
+            // dioPage
+            // 
+            this.dioPage.Controls.Add(this.cylinderCTRL_Robot_PickCable_2In2Out_Cylinder);
+            this.dioPage.Controls.Add(this.HandShake);
+            this.dioPage.Controls.Add(this.inputLB_Safety_DoorSensor);
+            this.dioPage.Controls.Add(this.inputLB_Safety_EmergencyStop);
+            this.dioPage.Controls.Add(this.gbChoice);
+            this.dioPage.Size = new System.Drawing.Size(808, 503);
+            this.dioPage.Text = "RobotDIO";
+            // 
+            // tabControl
+            // 
+            this.tabControl.Controls.Add(this.dioPage2);
+            this.tabControl.Controls.Add(this.robotPage);
+            this.tabControl.Controls.Add(this.singleRunPage);
+            this.tabControl.Size = new System.Drawing.Size(816, 536);
+            this.tabControl.Controls.SetChildIndex(this.singleRunPage, 0);
+            this.tabControl.Controls.SetChildIndex(this.robotPage, 0);
+            this.tabControl.Controls.SetChildIndex(this.dioPage2, 0);
+            this.tabControl.Controls.SetChildIndex(this.dioPage, 0);
+            this.tabControl.Controls.SetChildIndex(this.mainPage, 0);
+            // 
+            // lbMsg
+            // 
+            this.lbMsg.Size = new System.Drawing.Size(630, 928);
+            // 
+            // robotPage
+            // 
+            this.robotPage.Controls.Add(this.robotUiControl_EpsonRobot);
+            this.robotPage.Location = new System.Drawing.Point(4, 29);
+            this.robotPage.Name = "robotPage";
+            this.robotPage.Size = new System.Drawing.Size(808, 503);
+            this.robotPage.TabIndex = 2;
+            this.robotPage.Text = "Robot";
+            this.robotPage.UseVisualStyleBackColor = true;
+            // 
+            // robotUiControl_EpsonRobot
+            // 
+            this.robotUiControl_EpsonRobot.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.robotUiControl_EpsonRobot.ForeColor = System.Drawing.Color.Transparent;
+            this.robotUiControl_EpsonRobot.Location = new System.Drawing.Point(8, 13);
+            this.robotUiControl_EpsonRobot.Margin = new System.Windows.Forms.Padding(4);
+            this.robotUiControl_EpsonRobot.Name = "robotUiControl_EpsonRobot";
+            this.robotUiControl_EpsonRobot.Size = new System.Drawing.Size(700, 493);
+            this.robotUiControl_EpsonRobot.TabIndex = 0;
+            // 
+            // singleRunPage
+            // 
+            this.singleRunPage.Controls.Add(this.groupBox4);
+            this.singleRunPage.Controls.Add(this.robotThreadCommunicationControl);
+            this.singleRunPage.Controls.Add(this.gbSingleRunRobot);
+            this.singleRunPage.Location = new System.Drawing.Point(4, 29);
+            this.singleRunPage.Name = "singleRunPage";
+            this.singleRunPage.Size = new System.Drawing.Size(808, 503);
+            this.singleRunPage.TabIndex = 3;
+            this.singleRunPage.Text = "單動測試";
+            this.singleRunPage.UseVisualStyleBackColor = true;
+            // 
+            // groupBox4
+            // 
+            this.groupBox4.Controls.Add(this.clampThreadStepRunUI);
+            this.groupBox4.Font = new System.Drawing.Font("微軟正黑體", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.groupBox4.ForeColor = System.Drawing.SystemColors.HotTrack;
+            this.groupBox4.Location = new System.Drawing.Point(20, 189);
+            this.groupBox4.Name = "groupBox4";
+            this.groupBox4.Size = new System.Drawing.Size(429, 139);
+            this.groupBox4.TabIndex = 10;
+            this.groupBox4.TabStop = false;
+            this.groupBox4.Text = "Clamp單動測試";
+            // 
+            // clampThreadStepRunUI
+            // 
+            this.clampThreadStepRunUI.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.clampThreadStepRunUI.Location = new System.Drawing.Point(5, 24);
+            this.clampThreadStepRunUI.Name = "clampThreadStepRunUI";
+            this.clampThreadStepRunUI.Size = new System.Drawing.Size(418, 109);
+            this.clampThreadStepRunUI.TabIndex = 12;
+            // 
+            // robotThreadCommunicationControl
+            // 
+            this.robotThreadCommunicationControl.Location = new System.Drawing.Point(453, 33);
+            this.robotThreadCommunicationControl.Margin = new System.Windows.Forms.Padding(2);
+            this.robotThreadCommunicationControl.Name = "robotThreadCommunicationControl";
+            this.robotThreadCommunicationControl.Size = new System.Drawing.Size(330, 132);
+            this.robotThreadCommunicationControl.TabIndex = 11;
+            this.robotThreadCommunicationControl.ThreadName = "ThreadVarName";
+            // 
+            // gbSingleRunRobot
+            // 
+            this.gbSingleRunRobot.Controls.Add(this.robotThreadStepRunUI);
+            this.gbSingleRunRobot.Font = new System.Drawing.Font("微軟正黑體", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.gbSingleRunRobot.ForeColor = System.Drawing.SystemColors.HotTrack;
+            this.gbSingleRunRobot.Location = new System.Drawing.Point(20, 25);
+            this.gbSingleRunRobot.Name = "gbSingleRunRobot";
+            this.gbSingleRunRobot.Size = new System.Drawing.Size(429, 139);
+            this.gbSingleRunRobot.TabIndex = 9;
+            this.gbSingleRunRobot.TabStop = false;
+            this.gbSingleRunRobot.Text = "Robot單動測試";
+            // 
+            // robotThreadStepRunUI
+            // 
+            this.robotThreadStepRunUI.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.robotThreadStepRunUI.Location = new System.Drawing.Point(5, 22);
+            this.robotThreadStepRunUI.Name = "robotThreadStepRunUI";
+            this.robotThreadStepRunUI.Size = new System.Drawing.Size(418, 109);
+            this.robotThreadStepRunUI.TabIndex = 0;
+            // 
+            // gbChoice
+            // 
+            this.gbChoice.Controls.Add(this.label1);
+            this.gbChoice.Controls.Add(this.tbTimes);
+            this.gbChoice.Controls.Add(this.numUD_LoopTimes);
+            this.gbChoice.Controls.Add(this.lbLoopTimes);
+            this.gbChoice.Font = new System.Drawing.Font("微軟正黑體", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.gbChoice.ForeColor = System.Drawing.SystemColors.HotTrack;
+            this.gbChoice.Location = new System.Drawing.Point(453, 15);
+            this.gbChoice.Name = "gbChoice";
+            this.gbChoice.Size = new System.Drawing.Size(241, 134);
+            this.gbChoice.TabIndex = 1;
+            this.gbChoice.TabStop = false;
+            this.gbChoice.Text = "其他";
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("微軟正黑體", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.label1.ForeColor = System.Drawing.SystemColors.Desktop;
+            this.label1.Location = new System.Drawing.Point(6, 100);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(91, 24);
+            this.label1.TabIndex = 4;
+            this.label1.Text = "完成次數:";
+            // 
+            // tbTimes
+            // 
+            this.tbTimes.Location = new System.Drawing.Point(103, 89);
+            this.tbTimes.Name = "tbTimes";
+            this.tbTimes.Size = new System.Drawing.Size(128, 35);
+            this.tbTimes.TabIndex = 3;
+            // 
+            // numUD_LoopTimes
+            // 
+            this.numUD_LoopTimes.Font = new System.Drawing.Font("微軟正黑體", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.numUD_LoopTimes.Location = new System.Drawing.Point(132, 38);
+            this.numUD_LoopTimes.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            this.numUD_LoopTimes.Name = "numUD_LoopTimes";
+            this.numUD_LoopTimes.Size = new System.Drawing.Size(99, 33);
+            this.numUD_LoopTimes.TabIndex = 2;
+            this.numUD_LoopTimes.Value = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            this.numUD_LoopTimes.ValueChanged += new System.EventHandler(this.numUD_LoopTimes_ValueChanged);
+            // 
+            // lbLoopTimes
+            // 
+            this.lbLoopTimes.AutoSize = true;
+            this.lbLoopTimes.Font = new System.Drawing.Font("微軟正黑體", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.lbLoopTimes.ForeColor = System.Drawing.SystemColors.Desktop;
+            this.lbLoopTimes.Location = new System.Drawing.Point(6, 45);
+            this.lbLoopTimes.Name = "lbLoopTimes";
+            this.lbLoopTimes.Size = new System.Drawing.Size(129, 24);
+            this.lbLoopTimes.TabIndex = 1;
+            this.lbLoopTimes.Text = "測試次數設定:";
+            // 
+            // groupBox1
+            // 
+            this.groupBox1.Font = new System.Drawing.Font("微軟正黑體", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.groupBox1.Location = new System.Drawing.Point(28, 30);
+            this.groupBox1.Name = "groupBox1";
+            this.groupBox1.Size = new System.Drawing.Size(222, 110);
+            this.groupBox1.TabIndex = 2;
+            this.groupBox1.TabStop = false;
+            this.groupBox1.Text = "InputSensor";
+            // 
+            // inputLB_Safety_DoorSensor
+            // 
+            this.inputLB_Safety_DoorSensor.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.inputLB_Safety_DoorSensor.ForeColor = System.Drawing.SystemColors.Highlight;
+            this.inputLB_Safety_DoorSensor.InputLabelText = "門檢";
+            this.inputLB_Safety_DoorSensor.InputLabelTextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.inputLB_Safety_DoorSensor.Location = new System.Drawing.Point(477, 212);
+            this.inputLB_Safety_DoorSensor.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.inputLB_Safety_DoorSensor.Name = "inputLB_Safety_DoorSensor";
+            this.inputLB_Safety_DoorSensor.OffColor = System.Drawing.Color.Red;
+            this.inputLB_Safety_DoorSensor.OnColor = System.Drawing.Color.Gray;
+            this.inputLB_Safety_DoorSensor.Size = new System.Drawing.Size(150, 33);
+            this.inputLB_Safety_DoorSensor.TabIndex = 8;
+            // 
+            // inputLB_Safety_EmergencyStop
+            // 
+            this.inputLB_Safety_EmergencyStop.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.inputLB_Safety_EmergencyStop.ForeColor = System.Drawing.SystemColors.Highlight;
+            this.inputLB_Safety_EmergencyStop.InputLabelText = "急停";
+            this.inputLB_Safety_EmergencyStop.InputLabelTextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.inputLB_Safety_EmergencyStop.Location = new System.Drawing.Point(477, 246);
+            this.inputLB_Safety_EmergencyStop.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.inputLB_Safety_EmergencyStop.Name = "inputLB_Safety_EmergencyStop";
+            this.inputLB_Safety_EmergencyStop.OffColor = System.Drawing.Color.Red;
+            this.inputLB_Safety_EmergencyStop.OnColor = System.Drawing.Color.Gray;
+            this.inputLB_Safety_EmergencyStop.Size = new System.Drawing.Size(150, 30);
+            this.inputLB_Safety_EmergencyStop.TabIndex = 9;
+            // 
+            // HandShake
+            // 
+            this.HandShake.Controls.Add(this.outputCB_Robot_HandShake_ReadyToInsert);
+            this.HandShake.Controls.Add(this.outputCB_Robot_HandShake_ReadyToPlace);
+            this.HandShake.Controls.Add(this.outputCB_Robot_HandShake_ReadyToPick);
+            this.HandShake.Controls.Add(this.inputLB_Robot_HandShake_ShellIsReady);
+            this.HandShake.Controls.Add(this.inputLB_Robot_HandShake_PCBIsReady);
+            this.HandShake.Controls.Add(this.inputLB_Robot_HandShake_ClampOnPiskPos);
+            this.HandShake.Font = new System.Drawing.Font("微軟正黑體", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.HandShake.Location = new System.Drawing.Point(15, 180);
+            this.HandShake.Name = "HandShake";
+            this.HandShake.Size = new System.Drawing.Size(433, 184);
+            this.HandShake.TabIndex = 11;
+            this.HandShake.TabStop = false;
+            this.HandShake.Text = "HandShake";
+            // 
+            // outputCB_Robot_HandShake_ReadyToInsert
+            // 
+            this.outputCB_Robot_HandShake_ReadyToInsert.Location = new System.Drawing.Point(241, 117);
+            this.outputCB_Robot_HandShake_ReadyToInsert.Margin = new System.Windows.Forms.Padding(2);
+            this.outputCB_Robot_HandShake_ReadyToInsert.Name = "outputCB_Robot_HandShake_ReadyToInsert";
+            this.outputCB_Robot_HandShake_ReadyToInsert.OutputCheckBoxOffText = "OFF";
+            this.outputCB_Robot_HandShake_ReadyToInsert.OutputCheckBoxOnText = "ON";
+            this.outputCB_Robot_HandShake_ReadyToInsert.OutputCheckBoxText = "ReadyToInsert";
+            this.outputCB_Robot_HandShake_ReadyToInsert.OutputCheckBoxTextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.outputCB_Robot_HandShake_ReadyToInsert.Size = new System.Drawing.Size(225, 45);
+            this.outputCB_Robot_HandShake_ReadyToInsert.TabIndex = 5;
+            // 
+            // outputCB_Robot_HandShake_ReadyToPlace
+            // 
+            this.outputCB_Robot_HandShake_ReadyToPlace.Location = new System.Drawing.Point(241, 75);
+            this.outputCB_Robot_HandShake_ReadyToPlace.Margin = new System.Windows.Forms.Padding(2);
+            this.outputCB_Robot_HandShake_ReadyToPlace.Name = "outputCB_Robot_HandShake_ReadyToPlace";
+            this.outputCB_Robot_HandShake_ReadyToPlace.OutputCheckBoxOffText = "OFF";
+            this.outputCB_Robot_HandShake_ReadyToPlace.OutputCheckBoxOnText = "ON";
+            this.outputCB_Robot_HandShake_ReadyToPlace.OutputCheckBoxText = "ReadyToPlace";
+            this.outputCB_Robot_HandShake_ReadyToPlace.OutputCheckBoxTextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.outputCB_Robot_HandShake_ReadyToPlace.Size = new System.Drawing.Size(225, 45);
+            this.outputCB_Robot_HandShake_ReadyToPlace.TabIndex = 4;
+            // 
+            // outputCB_Robot_HandShake_ReadyToPick
+            // 
+            this.outputCB_Robot_HandShake_ReadyToPick.Location = new System.Drawing.Point(241, 32);
+            this.outputCB_Robot_HandShake_ReadyToPick.Margin = new System.Windows.Forms.Padding(2);
+            this.outputCB_Robot_HandShake_ReadyToPick.Name = "outputCB_Robot_HandShake_ReadyToPick";
+            this.outputCB_Robot_HandShake_ReadyToPick.OutputCheckBoxOffText = "OFF";
+            this.outputCB_Robot_HandShake_ReadyToPick.OutputCheckBoxOnText = "ON";
+            this.outputCB_Robot_HandShake_ReadyToPick.OutputCheckBoxText = "ReadyToPick";
+            this.outputCB_Robot_HandShake_ReadyToPick.OutputCheckBoxTextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.outputCB_Robot_HandShake_ReadyToPick.Size = new System.Drawing.Size(225, 45);
+            this.outputCB_Robot_HandShake_ReadyToPick.TabIndex = 3;
+            // 
+            // inputLB_Robot_HandShake_ShellIsReady
+            // 
+            this.inputLB_Robot_HandShake_ShellIsReady.InputLabelText = "ShellIsReady";
+            this.inputLB_Robot_HandShake_ShellIsReady.InputLabelTextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.inputLB_Robot_HandShake_ShellIsReady.Location = new System.Drawing.Point(7, 74);
+            this.inputLB_Robot_HandShake_ShellIsReady.Margin = new System.Windows.Forms.Padding(4);
+            this.inputLB_Robot_HandShake_ShellIsReady.Name = "inputLB_Robot_HandShake_ShellIsReady";
+            this.inputLB_Robot_HandShake_ShellIsReady.OffColor = System.Drawing.Color.Gray;
+            this.inputLB_Robot_HandShake_ShellIsReady.OnColor = System.Drawing.Color.ForestGreen;
+            this.inputLB_Robot_HandShake_ShellIsReady.Size = new System.Drawing.Size(226, 46);
+            this.inputLB_Robot_HandShake_ShellIsReady.TabIndex = 2;
+            // 
+            // inputLB_Robot_HandShake_PCBIsReady
+            // 
+            this.inputLB_Robot_HandShake_PCBIsReady.InputLabelText = "PCBIsReady";
+            this.inputLB_Robot_HandShake_PCBIsReady.InputLabelTextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.inputLB_Robot_HandShake_PCBIsReady.Location = new System.Drawing.Point(7, 117);
+            this.inputLB_Robot_HandShake_PCBIsReady.Margin = new System.Windows.Forms.Padding(4);
+            this.inputLB_Robot_HandShake_PCBIsReady.Name = "inputLB_Robot_HandShake_PCBIsReady";
+            this.inputLB_Robot_HandShake_PCBIsReady.OffColor = System.Drawing.Color.Gray;
+            this.inputLB_Robot_HandShake_PCBIsReady.OnColor = System.Drawing.Color.ForestGreen;
+            this.inputLB_Robot_HandShake_PCBIsReady.Size = new System.Drawing.Size(226, 46);
+            this.inputLB_Robot_HandShake_PCBIsReady.TabIndex = 1;
+            // 
+            // inputLB_Robot_HandShake_ClampOnPiskPos
+            // 
+            this.inputLB_Robot_HandShake_ClampOnPiskPos.InputLabelText = "ClampOnPickPos";
+            this.inputLB_Robot_HandShake_ClampOnPiskPos.InputLabelTextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.inputLB_Robot_HandShake_ClampOnPiskPos.Location = new System.Drawing.Point(7, 32);
+            this.inputLB_Robot_HandShake_ClampOnPiskPos.Margin = new System.Windows.Forms.Padding(4);
+            this.inputLB_Robot_HandShake_ClampOnPiskPos.Name = "inputLB_Robot_HandShake_ClampOnPiskPos";
+            this.inputLB_Robot_HandShake_ClampOnPiskPos.OffColor = System.Drawing.Color.Gray;
+            this.inputLB_Robot_HandShake_ClampOnPiskPos.OnColor = System.Drawing.Color.ForestGreen;
+            this.inputLB_Robot_HandShake_ClampOnPiskPos.Size = new System.Drawing.Size(226, 46);
+            this.inputLB_Robot_HandShake_ClampOnPiskPos.TabIndex = 0;
+            // 
+            // cylinderCTRL_Robot_PickCable_2In2Out_Cylinder
+            // 
+            this.cylinderCTRL_Robot_PickCable_2In2Out_Cylinder.CheckBoxInText = "開";
+            this.cylinderCTRL_Robot_PickCable_2In2Out_Cylinder.CheckBoxOutText = "夾";
+            this.cylinderCTRL_Robot_PickCable_2In2Out_Cylinder.CheckBoxReleaseText = "Release";
+            this.cylinderCTRL_Robot_PickCable_2In2Out_Cylinder.CylinderDisplayText = "夾爪";
+            this.cylinderCTRL_Robot_PickCable_2In2Out_Cylinder.Location = new System.Drawing.Point(477, 280);
+            this.cylinderCTRL_Robot_PickCable_2In2Out_Cylinder.Margin = new System.Windows.Forms.Padding(2);
+            this.cylinderCTRL_Robot_PickCable_2In2Out_Cylinder.Name = "cylinderCTRL_Robot_PickCable_2In2Out_Cylinder";
+            this.cylinderCTRL_Robot_PickCable_2In2Out_Cylinder.Size = new System.Drawing.Size(173, 96);
+            this.cylinderCTRL_Robot_PickCable_2In2Out_Cylinder.TabIndex = 38;
+            // 
+            // TY_AXM25Form
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(1484, 771);
+            this.Name = "TY_AXM25Form";
+            this.Text = "AXM25_DOE";
+            this.Load += new System.EventHandler(this.TY_AXM25Form_Load);
+            this.gbResult.ResumeLayout(false);
+            this.gbResult.PerformLayout();
+            this.mainPage.ResumeLayout(false);
+            this.dioPage.ResumeLayout(false);
+            this.tabControl.ResumeLayout(false);
+            this.robotPage.ResumeLayout(false);
+            this.singleRunPage.ResumeLayout(false);
+            this.groupBox4.ResumeLayout(false);
+            this.gbSingleRunRobot.ResumeLayout(false);
+            this.gbChoice.ResumeLayout(false);
+            this.gbChoice.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.numUD_LoopTimes)).EndInit();
+            this.HandShake.ResumeLayout(false);
+            this.ResumeLayout(false);
+            this.PerformLayout();
+
+        }
+
+        #endregion
+
+        public System.Windows.Forms.TabPage robotPage;
+        public System.Windows.Forms.TabPage singleRunPage;
+        private System.Windows.Forms.GroupBox gbSingleRunRobot;
+        public AutoProcess.ThreadStepRunUI robotThreadStepRunUI;
+        private System.Windows.Forms.GroupBox gbChoice;
+        private RobotUiLibrary.RobotUiControl robotUiControl_EpsonRobot;
+        private System.Windows.Forms.NumericUpDown numUD_LoopTimes;
+        private System.Windows.Forms.Label lbLoopTimes;
+        private System.Windows.Forms.GroupBox groupBox1;
+        private AutoProcess.ThreadCommunicationControl robotThreadCommunicationControl;
+        private IoControl.InputLabel inputLB_Safety_DoorSensor;
+        private IoControl.InputLabel inputLB_Safety_EmergencyStop;
+        public System.Windows.Forms.TextBox tbTimes;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.TabPage dioPage2;
+        private System.Windows.Forms.GroupBox groupBox4;
+        public AutoProcess.ThreadStepRunUI clampThreadStepRunUI;
+        private System.Windows.Forms.GroupBox HandShake;
+        private MtdComponent.CylinderControl cylinderCTRL_Robot_PickCable_2In2Out_Cylinder;
+        private IoControl.OutputCheckBox outputCB_Robot_HandShake_ReadyToInsert;
+        private IoControl.OutputCheckBox outputCB_Robot_HandShake_ReadyToPlace;
+        private IoControl.OutputCheckBox outputCB_Robot_HandShake_ReadyToPick;
+        private IoControl.InputLabel inputLB_Robot_HandShake_ShellIsReady;
+        private IoControl.InputLabel inputLB_Robot_HandShake_PCBIsReady;
+        private IoControl.InputLabel inputLB_Robot_HandShake_ClampOnPiskPos;
+    }
+}
+
+```
