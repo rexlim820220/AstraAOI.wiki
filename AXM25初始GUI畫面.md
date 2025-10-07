@@ -147,4 +147,70 @@ git commit -m "Update TY_AXM25Form.Designer.cs for automation workflow
    - 若 `MachineComponent` 的 `BuildComponents` 仍拋出異常（例如缺少 `Gripper` 的 `CylinderCollection`），需檢查 `IOTable.csv` 的 `LinkType` 是否正確。
    - 若 `IOTable.csv` 的路徑（`D:\TY_AXM25_DOE_Para\Para\IOTable.csv`）無效，需確認 `machineConfig.IOTable` 的值。
 
-如果有其他問題（例如 `LinkType` 的實際名稱、`IOTable.csv` 的完整內容、或相機整合需求），請提供詳細資訊，我會進一步優化！你的程式現在應能成功初始化 GUI 並執行自動化流程！
+
+|Key|CardIndex|Type|Port|Bit|LinkType|
+|-----------------------------------------|---|---|---|---|-------------------|
+| Safety_DoorSensor                       | 0 | I | 0 | 0 | inputLB_          |
+| Safety_EmergencyStop                    | 0 | I | 0 | 1 | inputLB_          |
+| Safety_Total_2In_PressureSensor_Warn    | 0 | I | 0 | 2 | pressureSensorLB_ |
+| Safety_Total_2In_PressureSensor_Arrive  | 0 | I | 0 | 3 | pressureSensorLB_ |
+| Robot_CheckCable_Sensor                 | 0 | I | 0 | 4 | inputLB_          |
+| Robot_Shell_Sensor                      | 0 | I | 0 | 5 | inputLB_          |
+| Robot_PCB_Sensor                        | 0 | I | 0 | 6 | inputLB_          |
+| [C0_I0007]                              | 0 | I | 0 | 7 | None              |
+| Robot_PickCable_2In2Out_Cylinder_In     | 0 | I | 1 | 0 | cylinderCTRL_     |
+| Robot_PickCable_2In2Out_Cylinder_Out    | 0 | I | 1 | 1 | cylinderCTRL_     |
+| [C0_I0010]                              | 0 | I | 1 | 2 | None              |
+| [C0_I0011]                              | 0 | I | 1 | 3 | None              |
+| [C0_I0012]                              | 0 | I | 1 | 4 | None              |
+| Robot_HandShake_ClampOnPiskPos          | 0 | I | 1 | 5 | inputLB_          |
+| Robot_HandShake_ShellIsReady            | 0 | I | 1 | 6 | inputLB_          |
+| Robot_HandShake_PCBIsReady              | 0 | I | 1 | 7 | inputLB_          |
+| Clamp_ClampZ_2In2Out_Cylinder_In        | 0 | I | 2 | 0 | cylinderCTRL_     |
+| Clamp_ClampZ_2In2Out_Cylinder_Out       | 0 | I | 2 | 1 | cylinderCTRL_     |
+| Clamp_ClampX_2In2Out_Cylinder_In        | 0 | I | 2 | 2 | cylinderCTRL_     |
+| Clamp_ClampX_2In2Out_Cylinder_Out       | 0 | I | 2 | 3 | cylinderCTRL_     |
+| Clamp_PickCable_2In2Out_Cylinder_In     | 0 | I | 2 | 4 | cylinderCTRL_     |
+| Clamp_PickCable_2In2Out_Cylinder_Out    | 0 | I | 2 | 5 | cylinderCTRL_     |
+| [C0_I0022]                              | 0 | I | 2 | 6 | None              |
+| [C0_I0023]                              | 0 | I | 2 | 7 | None              |
+| Clamp_HandShake_RbReadyToPick           | 0 | I | 3 | 0 | inputLB_          |
+| [C0_I0025]                              | 0 | I | 3 | 1 | None              |
+| [C0_I0026]                              | 0 | I | 3 | 2 | None              |
+| [C0_I0027]                              | 0 | I | 3 | 3 | None              |
+| Clamp_OPReady                           | 0 | I | 3 | 4 | inputLB_          |
+| Clamp_CheckCable_Sensor                 | 0 | I | 3 | 5 | inputLB_          |
+| Clamp_In_Sensor                         | 0 | I | 3 | 6 | inputLB_          |
+| Clamp_Out_Sensor                        | 0 | I | 3 | 7 | inputLB_          |
+| [C0_O000]                               | 0 | O | 0 | 0 | None              |
+| [C0_O001]                               | 0 | O | 0 | 1 | None              |
+| [C0_O002]                               | 0 | O | 0 | 2 | None              |
+| [C0_O003]                               | 0 | O | 0 | 3 | None              |
+| [C0_O004]                               | 0 | O | 0 | 4 | None              |
+| [C0_O005]                               | 0 | O | 0 | 5 | None              |
+| [C0_O006]                               | 0 | O | 0 | 6 | None              |
+| [C0_O007]                               | 0 | O | 0 | 7 | None              |
+| Robot_PickCable_2In2Out_Cylinder_SetIn  | 0 | O | 1 | 0 | cylinderCTRL_     |
+| Robot_PickCable_2In2Out_Cylinder_SetOut | 0 | O | 1 | 1 | cylinderCTRL_     |
+| [C0_O010]                               | 0 | O | 1 | 2 | None              |
+| [C0_O011]                               | 0 | O | 1 | 3 | None              |
+| [C0_O012]                               | 0 | O | 1 | 4 | None              |
+| Robot_HandShake_ReadyToPick             | 0 | O | 1 | 5 | outputCB_         |
+| Robot_HandShake_ReadyToPlace            | 0 | O | 1 | 6 | outputCB_         |
+| Robot_HandShake_ReadyToInsert           | 0 | O | 1 | 7 | outputCB_         |
+| Clamp_ClampZ_2In2Out_Cylinder_SetIn     | 0 | O | 2 | 0 | cylinderCTRL_     |
+| Clamp_ClampZ_2In2Out_Cylinder_SetOut    | 0 | O | 2 | 1 | cylinderCTRL_     |
+| Clamp_ClampX_2In2Out_Cylinder_SetIn     | 0 | O | 2 | 2 | cylinderCTRL_     |
+| Clamp_ClampX_2In2Out_Cylinder_SetOut    | 0 | O | 2 | 3 | cylinderCTRL_     |
+| Clamp_PickCable_2In2Out_Cylinder_SetIn  | 0 | O | 2 | 4 | cylinderCTRL_     |
+| Clamp_PickCable_2In2Out_Cylinder_SetOut | 0 | O | 2 | 5 | cylinderCTRL_     |
+| [C0_O022]                               | 0 | O | 2 | 6 | None              |
+| [C0_O023]                               | 0 | O | 2 | 7 | None              |
+| Clamp_HandShake_WaitCable               | 0 | O | 3 | 0 | outputCB_         |
+| Clamp_HandShake_OnPickPos               | 0 | O | 3 | 1 | outputCB_         |
+| Clamp_HandShake_ReadyToPlace            | 0 | O | 3 | 2 | outputCB_         |
+| [C0_O027]                               | 0 | O | 3 | 3 | None              |
+| [C0_O028]                               | 0 | O | 3 | 4 | None              |
+| [C0_O029]                               | 0 | O | 3 | 5 | None              |
+| [C0_O030]                               | 0 | O | 3 | 6 | None              |
+| [C0_O031]                               | 0 | O | 3 | 7 | None              |
