@@ -657,3 +657,232 @@ namespace TY_AXM25_DOE
 }
 
 ```
+
+在前輩給的模板專案裡面，有一個名叫`MachineComponents.cs`的檔案，裡面宣告一個個物件來將`IOTable.csv`裡面的元件映射(mapping)至GUI的按鈕觸發事件上。
+
+```
+# MachineComponents.cs
+namespace IO
+{
+    class MachineComponent:BasicComponent
+    {
+        ...
+        // Robot DI
+        public InputControl robot_CheckCable_Sensor = null;
+        public InputControl robot_Shell_Sensor = null;
+        public InputControl robot_PCB_Sensor = null;
+        public InputControl robot_HandShake_ClampOnPickPos = null;
+        public InputControl robot_HandShake_ShellIsReady = null;
+        public InputControl robot_HandShake_PCBIsReady = null;
+        ...
+    }
+}
+```
+
+其中，這個`MachineComponents.cs`在實例化這些物件時，所使用的類別種類參考到了`SharedLibraries\mtd-share-lib-iocontrol\IOControl.cs`裡面的定義。
+
+茲將`SharedLibraries\mtd-share-lib-iocontrol\IOControl.cs`裡面的類別定義陳述如下，請你幫我看看我們在新的DIO裡面需要用到那些物件，它們適用哪些類別生成?
+
+```
+# SharedLibraries\mtd-share-lib-iocontrol\IOControl.cs`
+
+using System;
+using System.Windows.Forms;
+using System.Diagnostics;
+using System.Threading;
+
+namespace IoControl {
+    public class IOStateChangedEventArgs:EventArgs {
+        public bool State;
+        public IOStateChangedEventArgs(bool state) {
+            State = state;
+        }
+    }
+
+    public class IOControl {
+        protected IOData ioData;
+        protected IOCard ioCard;
+        public EventHandler<IOStateChangedEventArgs> IOStateChanged;
+        IOTable ioTable;
+        string ioName;
+        public bool State { get; set; }
+
+        protected void OnIOStateChnaged(bool state) {
+            if(IOStateChanged != null) {
+                IOStateChanged(this, new IOStateChangedEventArgs(state));
+            }
+        }
+
+        /// <summary>
+        /// Use the Ouput pin from IOCard in IOCardCollection, declare the name of IO for determine which pin will be used
+        /// </summary>
+        /// <param name="ioCardCollection">The collection of IOCard</param>
+        /// <param name="ioName">The name of pin which you want to point to in IOTable</param>
+        public IOControl( IOCardCollection ioCardCollection, string ioName ) {
+            this.ioName = ioName;
+            ioTable = ioCardCollection.GetIOTable ();
+            ioData = ioTable.GetIOInfo ( ioName );
+            int cardIndex = Convert.ToInt32 ( ioData.CardIndex );
+            ioCard = ioCardCollection.GetIOCard ( cardIndex );
+        }
+    }
+
+
+    public class OutputControl : IOControl, MtdLibrary.IDIO.IOutputControl  {
+        public OutputControl( IOCardCollection ioCardCollection, string ioName )
+            : base ( ioCardCollection, ioName ) {
+        }
+
+        /// <summary>
+        /// Write State to the Ouput Pin
+        /// </summary>
+        /// <param name="pickDutOutState"></param>
+        public void WriteState( bool state ) {
+            try {
+                ioCard.WriteOuput ( ioData, state );
+                State = state;
+                OnIOStateChnaged(State);
+            }
+            catch ( Exception ex) {
+                MessageBox.Show(ex.ToString());
+            }
+        }
+
+    }
+
+    public class InputControl : IOControl, MtdLibrary.IDIO.IInputControl {
+        public InputControl( IOCardCollection ioCardCollection, string ioName )
+            : base ( ioCardCollection, ioName ) {
+            ioCard.IOCardUpdated += IOCardUpdated;
+        }
+
+        /// <summary>
+        /// Get State from the Input Pin
+        /// </summary>
+        /// <returns></returns>
+        public bool GetState() {
+            return State;
+        }
+        private void IOCardUpdated(object sender, IOCardUpdatedEventArgument e) {
+            bool updatedState = e.GetBit(ioData);
+            bool isDifferentState = State != updatedState;
+            if (isDifferentState) {
+                State = updatedState;
+                new Thread(() => { OnIOStateChnaged(State); }).Start();
+            }
+        }
+        public  bool CheckInputKeepState(bool state, double durtation, int scanPeriod)
+        {
+            Stopwatch stopwatch = new Stopwatch();
+            stopwatch.Start();
+            while (GetState() == state)
+            {
+                Thread.Sleep(scanPeriod);
+                if (stopwatch.ElapsedMilliseconds >= durtation) return true;
+            }
+            return false;
+        }
+    }
+}
+//Modified By Rex Ho (2018/04/09)
+
+using System;
+using System.Windows.Forms;
+using System.Diagnostics;
+using System.Threading;
+
+namespace IoControl {
+    public class IOStateChangedEventArgs:EventArgs {
+        public bool State;
+        public IOStateChangedEventArgs(bool state) {
+            State = state;
+        }
+    }
+
+    public class IOControl {
+        protected IOData ioData;
+        protected IOCard ioCard;
+        public EventHandler<IOStateChangedEventArgs> IOStateChanged;
+        IOTable ioTable;
+        string ioName;
+        public bool State { get; set; }
+
+        protected void OnIOStateChnaged(bool state) {
+            if(IOStateChanged != null) {
+                IOStateChanged(this, new IOStateChangedEventArgs(state));
+            }
+        }
+
+        /// <summary>
+        /// Use the Ouput pin from IOCard in IOCardCollection, declare the name of IO for determine which pin will be used
+        /// </summary>
+        /// <param name="ioCardCollection">The collection of IOCard</param>
+        /// <param name="ioName">The name of pin which you want to point to in IOTable</param>
+        public IOControl( IOCardCollection ioCardCollection, string ioName ) {
+            this.ioName = ioName;
+            ioTable = ioCardCollection.GetIOTable ();
+            ioData = ioTable.GetIOInfo ( ioName );
+            int cardIndex = Convert.ToInt32 ( ioData.CardIndex );
+            ioCard = ioCardCollection.GetIOCard ( cardIndex );
+        }
+    }
+
+
+    public class OutputControl : IOControl, MtdLibrary.IDIO.IOutputControl  {
+        public OutputControl( IOCardCollection ioCardCollection, string ioName )
+            : base ( ioCardCollection, ioName ) {
+        }
+
+        /// <summary>
+        /// Write State to the Ouput Pin
+        /// </summary>
+        /// <param name="pickDutOutState"></param>
+        public void WriteState( bool state ) {
+            try {
+                ioCard.WriteOuput ( ioData, state );
+                State = state;
+                OnIOStateChnaged(State);
+            }
+            catch ( Exception ex) {
+                MessageBox.Show(ex.ToString());
+            }
+        }
+
+    }
+
+    public class InputControl : IOControl, MtdLibrary.IDIO.IInputControl {
+        public InputControl( IOCardCollection ioCardCollection, string ioName )
+            : base ( ioCardCollection, ioName ) {
+            ioCard.IOCardUpdated += IOCardUpdated;
+        }
+
+        /// <summary>
+        /// Get State from the Input Pin
+        /// </summary>
+        /// <returns></returns>
+        public bool GetState() {
+            return State;
+        }
+        private void IOCardUpdated(object sender, IOCardUpdatedEventArgument e) {
+            bool updatedState = e.GetBit(ioData);
+            bool isDifferentState = State != updatedState;
+            if (isDifferentState) {
+                State = updatedState;
+                new Thread(() => { OnIOStateChnaged(State); }).Start();
+            }
+        }
+        public  bool CheckInputKeepState(bool state, double durtation, int scanPeriod)
+        {
+            Stopwatch stopwatch = new Stopwatch();
+            stopwatch.Start();
+            while (GetState() == state)
+            {
+                Thread.Sleep(scanPeriod);
+                if (stopwatch.ElapsedMilliseconds >= durtation) return true;
+            }
+            return false;
+        }
+    }
+}
+```
+
