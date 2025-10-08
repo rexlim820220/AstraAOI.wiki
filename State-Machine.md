@@ -1,14 +1,3 @@
-謝謝您的確認。為了避免遺漏，我想進一步確認 A/B/C 三點的完整配置：
-
-    A 點與 C 點： 您提到有 DI Sensor 負責檢測物品有無。我會將這兩個點的感測器加入 IOTable.csv，它們的 LinkType 應為 inputLB_ 或類似的數位輸入類型。
-
-    B 點： 由於您說明 B 點僅用於拍照，且未涉及直接的 I/O 控制，因此它無需加入 IOTable.csv。
-
-請問除了我們剛確認的 A 點和 C 點的物品有無感測器之外，是否還有任何需要加入的數位輸入/輸出點位（DI/DO/壓力/氣缸）？
-
-----
-
-
 <xaiArtifact artifact_id="6e4e716d-9b9c-4c0d-96c2-fbe8b4d0fb03" artifact_version_id="d4e259af-fe0b-41a2-8331-3066d2fdedfb" title="StateMachine_Robot.cs" contentType="text/plain">
 
 ```csharp
