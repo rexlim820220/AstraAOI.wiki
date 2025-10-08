@@ -1,74 +1,20 @@
-我現在已經完成第一階段的「IOTable↔️UI」映射了。以下是我的IOTable的內容，想請你幫我看看這樣是否有缺漏的。
+<html><head></head><body><div _ngcontent-ng-c2915119677="" class="markdown markdown-main-panel stronger enable-updated-hr-color" style="--animation-duration: 400ms; --fade-animation-function: linear; font-family: Google Sans Text, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;" id="model-response-message-contentr_52787f3b341e30d5" dir="ltr"><p style="font-family: Google Sans Text, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">好的，這是一份根據您的要求重新撰寫的<b style="font-family: Google Sans Text, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">報告或確認信件</b>，用來向主管報告並尋求對 <code style="font-family: Google Sans Text, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">IOTable.csv</code> 修改的指示。</p><hr style="font-family: Google Sans Text, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p style="font-family: Google Sans Text, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><h2 style="font-family: Google Sans, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">IOTable.csv 最終確認與建議修改報告</h2><p style="font-family: Google Sans Text, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><p style="font-family: Google Sans Text, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b style="font-family: Google Sans Text, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">主管您好：</b></p><p style="font-family: Google Sans Text, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">在進行下一階段的底層邏輯（如 <code style="font-family: Google Sans Text, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">MachineComponent.cs</code> 與流程 <code style="font-family: Google Sans Text, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">SimpleArmMachine.cs</code>）對應前，我想要<b style="font-family: Google Sans Text, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">針對目前 <code style="font-family: Google Sans Text, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">IOTable.csv</code> 的內容正確性進行最終確認（final check）</b>，以確保未來開發的穩定性與一致性。</p><p style="font-family: Google Sans Text, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><h3 style="font-family: Google Sans, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">現有的 IOTable.csv 內容概覽</h3><p style="font-family: Google Sans Text, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><p style="font-family: Google Sans Text, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">以下是目前 <code style="font-family: Google Sans Text, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">IOTable.csv</code> 包含的<b style="font-family: Google Sans Text, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">所有有效鍵及其對應型態</b>（非 <code style="font-family: Google Sans Text, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">LinkType=None</code> 的項目）：</p>
+類別 | 鍵名 | LinkType | 備註/功能
+-- | -- | -- | --
+輸入 (DI) | Safety_DoorSensor | inputLB_ | 安全門
+  | Safety_EmergencyStop | inputLB_ | 急停
+  | Safety_Total_2In_PressureSensor_Warn | pressureSensorLB_ | 壓力警告
+  | Safety_Total_2In_PressureSensor_Arrive | pressureSensorLB_ | 壓力到達
+  | Clamp_PickCable_2In2Out_Cylinder_In | cylinderCTRL_ | 氣缸輸入（In）
+  | Clamp_PickCable_2In2Out_Cylinder_Out | cylinderCTRL_ | 氣缸輸入（Out）
+輸出 (DO) | Safety_GreenLight | outputCB_ | 綠燈
+  | Safety_YellowLight | outputCB_ | 黃燈
+  | Safety_RedLight | outputCB_ | 紅燈
+  | Safety_Buzzer | outputBTN_ | 報警器
+  | Clamp_PickCable_2In2Out_Cylinder_SetIn | cylinderCTRL_ | 氣缸設置輸出（Set In）
+  | Clamp_PickCable_2In2Out_Cylinder_SetOut | cylinderCTRL_ | 氣缸設置輸出（Set Out）
 
-Key | CardIndex | DI(I)/DO(O) | Port | Bit | LinkType
--- | -- | -- | -- | -- | --
-Safety_DoorSensor | 0 | I | 0 | 0 | inputLB_
-Safety_EmergencyStop | 0 | I | 0 | 1 | inputLB_
-Safety_Total_2In_PressureSensor_Warn | 0 | I | 0 | 2 | pressureSensorLB_
-Safety_Total_2In_PressureSensor_Arrive | 0 | I | 0 | 3 | pressureSensorLB_
-[C0_I0004] | 0 | I | 0 | 4 | None
-Clamp_PickCable_2In2Out_Cylinder_In | 0 | I | 0 | 5 | cylinderCTRL_
-Clamp_PickCable_2In2Out_Cylinder_Out | 0 | I | 0 | 6 | cylinderCTRL_
-[C0_I0007] | 0 | I | 0 | 7 | None
-[C0_I0008] | 0 | I | 1 | 0 | None
-[C0_I0009] | 0 | I | 1 | 1 | None
-[C0_I0010] | 0 | I | 1 | 2 | None
-[C0_I0011] | 0 | I | 1 | 3 | None
-[C0_I0012] | 0 | I | 1 | 4 | None
-[C0_I0013] | 0 | I | 1 | 5 | None
-[C0_I0014] | 0 | I | 1 | 6 | None
-[C0_I0015] | 0 | I | 1 | 7 | None
-[C0_I0016] | 0 | I | 2 | 0 | None
-[C0_I0017] | 0 | I | 2 | 1 | None
-[C0_I0018] | 0 | I | 2 | 2 | None
-[C0_I0019] | 0 | I | 2 | 3 | None
-[C0_I0020] | 0 | I | 2 | 4 | None
-[C0_I0021] | 0 | I | 2 | 5 | None
-[C0_I0022] | 0 | I | 2 | 6 | None
-[C0_I0023] | 0 | I | 2 | 7 | None
-[C0_I0024] | 0 | I | 3 | 0 | None
-[C0_I0025] | 0 | I | 3 | 1 | None
-[C0_I0026] | 0 | I | 3 | 2 | None
-[C0_I0027] | 0 | I | 3 | 3 | None
-[C0_I0028] | 0 | I | 3 | 4 | None
-[C0_I0029] | 0 | I | 3 | 5 | None
-[C0_I0030] | 0 | I | 3 | 6 | None
-[C0_I0031] | 0 | I | 3 | 7 | None
-Safety_GreenLight | 0 | O | 0 | 0 | outputCB_
-Safety_YellowLight | 0 | O | 0 | 1 | outputCB_
-Safety_RedLight | 0 | O | 0 | 2 | outputCB_
-Safety_Buzzer | 0 | O | 0 | 3 | outputBTN_
-Clamp_PickCable_2In2Out_Cylinder_SetIn | 0 | O | 0 | 4 | cylinderCTRL_
-Clamp_PickCable_2In2Out_Cylinder_SetOut | 0 | O | 0 | 5 | cylinderCTRL_
-[C0_O006] | 0 | O | 0 | 6 | None
-[C0_O007] | 0 | O | 0 | 7 | None
-[C0_O008] | 0 | O | 1 | 0 | None
-[C0_O009] | 0 | O | 1 | 1 | None
-[C0_O010] | 0 | O | 1 | 2 | None
-[C0_O011] | 0 | O | 1 | 3 | None
-[C0_O012] | 0 | O | 1 | 4 | None
-[C0_O013] | 0 | O | 1 | 5 | None
-[C0_O014] | 0 | O | 1 | 6 | None
-[C0_O015] | 0 | O | 1 | 7 | None
-[C0_O016] | 0 | O | 2 | 0 | None
-[C0_O017] | 0 | O | 2 | 1 | None
-[C0_O018] | 0 | O | 2 | 2 | None
-[C0_O019] | 0 | O | 2 | 3 | None
-[C0_O020] | 0 | O | 2 | 4 | None
-[C0_O021] | 0 | O | 2 | 5 | None
-[C0_O022] | 0 | O | 2 | 6 | None
-[C0_O023] | 0 | O | 2 | 7 | None
-[C0_O024] | 0 | O | 3 | 0 | None
-[C0_O025] | 0 | O | 3 | 1 | None
-[C0_O026] | 0 | O | 3 | 2 | None
-[C0_O027] | 0 | O | 3 | 3 | None
-[C0_O028] | 0 | O | 3 | 4 | None
-[C0_O029] | 0 | O | 3 | 5 | None
-[C0_O030] | 0 | O | 3 | 6 | None
-[C0_O031] | 0 | O | 3 | 7 | None
-
-
-P.S. 機器手臂本身不用特別加入IOTable，需要加入的是手臂上的元件，如Digitial Input/Output等等。LinkType為「None」的欄位為留白位，系統不會讀入。
+<p style="font-family: Google Sans Text, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b style="font-family: Google Sans Text, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">請您指示看法。</b> 若您同意此調整，我將立刻在 <code style="font-family: Google Sans Text, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">IOTable.csv</code> 中進行修改（未使用的鍵將設定為 <code style="font-family: Google Sans Text, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">LinkType=None</code>），並開始進行底層邏輯程式碼的對應工作。</p><p style="font-family: Google Sans Text, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">感謝您的時間。</p></div><!----></body></html>
 
 ----
 
