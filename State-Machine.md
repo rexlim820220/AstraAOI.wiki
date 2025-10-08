@@ -68,7 +68,7 @@ Clamp_PickCable_2In2Out_Cylinder_SetOut | 0 | O | 0 | 5 | cylinderCTRL_
 [C0_O031] | 0 | O | 3 | 7 | None
 
 
-P.S. 機器手臂本身不用特別加入IOTable，需要加入的是手臂上的元件，如Digitial Input/Output等等。
+P.S. 機器手臂本身不用特別加入IOTable，需要加入的是手臂上的元件，如Digitial Input/Output等等。LinkType為「None」的欄位為留白位，系統不會讀入。
 
 ----
 
