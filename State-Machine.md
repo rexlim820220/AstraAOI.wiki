@@ -55,3 +55,6 @@
 - 驗證方式涵蓋檔案檢查、GUI 顯示、流程執行及錯誤處理，確保主管能快速確認功能。
 - 開放回饋空間，方便主管提出硬體或其他需求。
 
+https://github.com/user-attachments/assets/c6ed5e8d-fe29-453e-a3d3-cbd378b46698
+
+
