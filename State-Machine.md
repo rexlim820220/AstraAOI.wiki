@@ -1,4 +1,38 @@
-### 分析你的 staged changes
+不好意思，我發現即便你放寬了限制，專案好像還是缺少某些套件，以致建置無法成功。
+
+這是我在執行時，系統顯示的動態錯誤訊息:
+
+```
+
+System.DIINotFoundException: Unable to load DLL 'BioDaq.dll': The specified module could not be found. (
+
+Exception at HRESULT: 0x8007007E)
+
+於 Automation.BDaq.BDaqApi.AdxDeviceGetLinkageInfo(Int32 deviceParent, Int32 index, Int32& deviceNumber, StringBuilder description, Int32& subDeviceCount)
+
+於 Automation.BDaq.BDaqDevice.Open(String deviceDescription, AccessMode mode, BDaqDevice& device)
+
+於 Automation.BDaq.DeviceCtrlBase.InitializeDevice()
+
+於Automation.BDaq.DeviceCtrlBase.InitializeControl)
+
+於Automation.BDaq. DioCtrlBase.InitializeControl)
+
+於Automation.BDaq. DiCtrlBase.InitializeControl()
+
+於Automation.BDaq.InstantDiCtrl.InitializeControl)
+
+於 Automation.BDaq. DeviceCtrlBase.set_SelectedDevice (DeviceInformation value)
+
+In loControl.ReallOCard.CreateDaqDI(String cardName) create a new folder in D:\
+
+\axm\TY_AXM25_DOE\SharedLibraries\mtd-share-lib-iocontrol\IOCard\RealIOCard.cs: line 22
+
+```
+
+我還有哪些設定檔或是dll應該要載入的嗎?
+
+
 你的問題是因為先前 .gitignore 設定太嚴格，導致 clone 後缺少 DLL 無法 build。現在移除 .gitignore 後，git status 顯示大量檔案被 staged，這些大多是建置產物（build artifacts）、中間檔案或 VS 生成的暫存檔。在 C#/.NET 專案中，標準做法是**不要 commit 建置輸出檔案**（如 bin/ 和 obj/ 下的東西），因為這些可以透過 build 重新生成。只有源碼、專案檔 (.csproj) 和必要的第三方依賴（external DLLs，如果不是用 NuGet 管理）才需要 commit。
 
 基於標準 .NET .gitignore 規則（我參考了 GitHub、Stack Overflow 和 Microsoft 的建議），我將你的檔案分類為：
