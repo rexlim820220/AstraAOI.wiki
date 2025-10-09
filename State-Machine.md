@@ -112,4 +112,13 @@ Get-ChildItem -Path . -Recurse -File -Include pingme.txt,download.error,.nomedia
 - `pingme.txt`、`download.error`、`.nomedia`
 
 使用上述 PowerShell 指令可以快速刪除這些檔案。請在執行前確認專案需求，並做好備份以確保安全。如果有其他特定檔案需要確認是否可刪除，請提供更多上下文，我可以進一步分析！
+
+Remove unnecessary build artifacts and temporary files
+
+- Deleted bin and obj directories to clean up build outputs
+- Removed .pdb, .vshost.*, and .suo files to reduce repository clutter
+- Cleared .vs directory, FileListAbsolute.txt, CopyComplete, build.force, and TempPE
+- Removed RawData log files, pingme.txt, download.error, and .nomedia
+- Ensures a leaner project structure without affecting build or execution
 ```
+
