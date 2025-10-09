@@ -1,8 +1,64 @@
-### 錯誤分析
-從你提供的錯誤訊息來看，這是一個典型的 **DLL 載入失敗** 問題（`DllNotFoundException`），具體是系統找不到或無法載入 `BioDaq.dll` 檔案。錯誤碼 `HRESULT: 0x8007007E` 表示「指定的模組找不到」，這通常發生在：
-- 依賴 DLL 遺失、損壞，或路徑不對（例如，DLL 不在系統 PATH 中）。
-- 架構不匹配（32-bit vs 64-bit）。
-- 第三方 SDK（如 Advantech DAQNavi）未正確安裝。
+不，我很確定就是`.gitignore`規定太嚴格的問題。因為我有一個可以成功建置執行的原始檔案，但它很龐大。以下是它有，但我這個缺少`BDaq.dll`沒有的一些路徑檔案:
+
+```
+        TY_AXM25_DOE/.vs/
+        TY_AXM25_DOE/SharedLibraries/AdvMotProject/AdvMotProject.csproj.vspscc
+        TY_AXM25_DOE/SharedLibraries/AdvMotProject/bin/
+        TY_AXM25_DOE/SharedLibraries/AdvMotProject/obj/
+        TY_AXM25_DOE/SharedLibraries/RobotMath/RobotMath.csproj.vspscc
+        TY_AXM25_DOE/SharedLibraries/RobotMath/bin/
+        TY_AXM25_DOE/SharedLibraries/RobotMath/obj/
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-iocontrol/.vs/
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-iocontrol/IoControl.csproj.vspscc
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-iocontrol/bin/
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-iocontrol/obj/
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-motorcontrol/MotorControl.csproj.user
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-motorcontrol/MotorControl.csproj.vspscc
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-motorcontrol/bin/
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-motorcontrol/obj/
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdalignment/MtdAlignment.csproj.vspscc
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdalignment/System.Data.DataSetExtensions.pdb/
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdalignment/bin/
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdalignment/obj/
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcomponent/BarcodeReader/Keyence_SR_SDK/SDK/x86/
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcomponent/MtdComponent.csproj.user
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcomponent/MtdComponent.csproj.vspscc
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcomponent/StyleCop.Cache
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcomponent/System.EnterpriseServices.pdb/
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcomponent/bin/
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcomponent/obj/
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcv/.vs/
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcv/MtdCV.csproj.vspscc
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcv/bin/
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcv/obj/
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdframework/Microsoft.VisualStudio.HostingProcess.Utilities.Sync.pdb/
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdframework/Microsoft.VisualStudio.HostingProcess.Utilities.pdb/
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdframework/MtdFramework.csproj.vspscc
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdframework/System.Data.DataSetExtensions.pdb/
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdframework/System.EnterpriseServices.pdb/
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdframework/bin/
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdframework/obj/
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdlibrary/.vs/
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdlibrary/MtdLibrary.csproj.vspscc
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdlibrary/bin/
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdlibrary/obj/
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdstatemachine/.vs/
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdstatemachine/MtdStateMachine.csproj.vspscc
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdstatemachine/bin/
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdstatemachine/obj/
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/.vs/
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUITest/bin/
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUITest/obj/
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/RobotUiLibrary.csproj.vspscc
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/bin/
+        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/obj/
+        TY_AXM25_DOE/TY_AXM25_DOE/bin/
+        TY_AXM25_DOE/TY_AXM25_DOE/obj/
+        TY_AXM25_DOE/packages/MathNet.Numerics.4.1.0/MathNet.Numerics.4.1.0.nupkg
+        TY_AXM25_DOE_Para/Para/Number.log
+```
+
+請你再仔細的想一想，是不識有哪個資料夾或檔案還是需要的?不然，我可能就要在創一個新的branch，把所有的中繼檔案都丟上去來比較。你可以幫我命名該branch的名稱嗎(不會推回master)?這樣的架構是不是非常耦合?
 
 你的程式碼在 `RealIOCard.cs` 第 22 行呼叫 `IoControl.ReallOCard.CreateDaqDI`，這會觸發 `Automation.BDaq.InstantDiCtrl.InitializeControl()`，進而嘗試載入 Advantech 的 DAQ 驅動程式。從先前 staged 檔案中，我看到你已經有 `Automation.BDaq.dll`（這是 .NET 包裝），但缺少底層的 native DLL `BioDaq.dll`（Advantech 的核心驅動）。
 
