@@ -1,28 +1,119 @@
-以下是一段簡潔的訊息，概述對 `AXM25Machine.cs`, `StateMachine_Clamp.cs`, `StateMachine_Robot.cs`, 和 `MachineComponent.cs` 的修改內容，並提出驗證方式，供你向主管報告：
+### 分析你的 staged changes
+你的問題是因為先前 .gitignore 設定太嚴格，導致 clone 後缺少 DLL 無法 build。現在移除 .gitignore 後，git status 顯示大量檔案被 staged，這些大多是建置產物（build artifacts）、中間檔案或 VS 生成的暫存檔。在 C#/.NET 專案中，標準做法是**不要 commit 建置輸出檔案**（如 bin/ 和 obj/ 下的東西），因為這些可以透過 build 重新生成。只有源碼、專案檔 (.csproj) 和必要的第三方依賴（external DLLs，如果不是用 NuGet 管理）才需要 commit。
+
+基於標準 .NET .gitignore 規則（我參考了 GitHub、Stack Overflow 和 Microsoft 的建議），我將你的檔案分類為：
+- **必要（應 commit）**：第三方 DLL 或 SDK 檔案，通常放在 lib/ 或 Library/ 資料夾，這些是外部依賴，如果不 commit，clone 後會缺檔無法 build。例如 AdvMotAPI.dll、Automation.BDaq.dll 等，看起來是硬體相關的 SDK（Advantech、National Instruments、Basler 等）。
+- **不必要（應 unstage，並加入 .gitignore 忽略）**：建置輸出 (bin/、obj/)、VS 特定檔 (.vspscc)、生成檔 (.AssemblyAttributes.cs、.FileListAbsolute.txt、.resources 等)、config 在 bin/ 下的，以及重複的 Debug/Release/VirtualIO/x86 配置。
+
+如果你 commit 所有，repo 會變得很大且髒亂。建議：
+1. 使用 `git restore --staged <file>` unstage 不必要的檔案。
+2. 新增或更新 .gitignore 來忽略這些（見下方建議）。
+3. 只 commit 必要的，然後 push。
+
+#### 必要檔案（共 約 30 個，主要是外部 DLL）
+這些看起來是專案依賴的第三方庫檔，放在 lib/ 或 Library/ 資料夾。如果你的專案沒有用 NuGet 管理這些，則需要 commit 以確保 clone 後可 build。
+
+| 類別 | 檔案路徑 |
+|------|----------|
+| AdvMotProject/lib | TY_AXM25_DOE/SharedLibraries/AdvMotProject/lib/AdvMotAPI.dll<br>TY_AXM25_DOE/SharedLibraries/AdvMotProject/lib/Automation.BDaq.dll |
+| mtd-share-lib-iocontrol/lib | TY_AXM25_DOE/SharedLibraries/mtd-share-lib-iocontrol/lib/AdvMotAPI.dll<br>TY_AXM25_DOE/SharedLibraries/mtd-share-lib-iocontrol/lib/Automation.BDaq.dll |
+| mtd-share-lib-motorcontrol/Library | TY_AXM25_DOE/SharedLibraries/mtd-share-lib-motorcontrol/Library/AMS.Profile.dll<br>TY_AXM25_DOE/SharedLibraries/mtd-share-lib-motorcontrol/Library/AdvMotAPI.dll |
+| mtd-share-lib-mtdalignment/Library | TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdalignment/Library/AMS.Profile.dll<br>TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdalignment/Library/NationalInstruments.Common.dll<br>TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdalignment/Library/NationalInstruments.Vision.Acquisition.Imaqdx.dll<br>TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdalignment/Library/NationalInstruments.Vision.Common.dll<br>TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdalignment/Library/NationalInstruments.Vision.dll |
+| mtd-share-lib-mtdcomponent/BarcodeReader/Keyence_SR_SDK/SDK/** | TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcomponent/BarcodeReader/Keyence_SR_SDK/SDK/AnyCPU/Communication.dll<br>TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcomponent/BarcodeReader/Keyence_SR_SDK/SDK/AnyCPU/Keyence.AutoID.SDK.dll<br>TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcomponent/BarcodeReader/Keyence_SR_SDK/SDK/AnyCPU/VncClientControlCommon.dll<br>TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcomponent/BarcodeReader/Keyence_SR_SDK/SDK/x86/Communication.dll<br>TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcomponent/BarcodeReader/Keyence_SR_SDK/SDK/x86/Keyence.AutoID.SDK.dll<br>TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcomponent/BarcodeReader/Keyence_SR_SDK/SDK/x86/VncClientControlCommon.dll<br>TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcomponent/BarcodeReader/Keyence_SR_SDK/SDK/x86/VncClientControlCommonLib.dll |
+| mtd-share-lib-mtdcomponent/Library | TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcomponent/Library/AMS.Profile.dll<br>TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcomponent/Library/AdvMotAPI.dll |
+| mtd-share-lib-mtdcv/lib | TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcv/lib/AMS.Profile.dll<br>TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcv/lib/Basler.Pylon.dll<br>TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcv/lib/MvCameraControl.Net.dll<br>TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcv/lib/NationalInstruments.Common.dll<br>TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcv/lib/NationalInstruments.Vision.Common.dll<br>TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcv/lib/NationalInstruments.Vision.dll<br>TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcv/lib/OPTController.dll<br>TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcv/lib/PylonC.NET.dll<br>TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcv/lib/PylonC.NETSupportLibrary.dll<br>TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcv/lib/libiconv-2.dll<br>TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcv/lib/libzbar-cil.dll<br>TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcv/lib/libzbar.dll |
+| mtd-share-lib-mtdlibrary/Library | TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdlibrary/Library/AMS.Profile.dll |
+
+#### 不必要檔案（剩餘所有，約 500+ 個，應 unstage）
+這些是建置產物或暫存檔，commit 會污染 repo，且 clone 後可重新 build 生成。包括：
+- 所有 bin/ 下的 DLL、.config（如 bin/Debug/AdvMotAPI.dll, bin/Release/IoControl.dll 等）。
+- 所有 obj/ 下的 .cs、.txt、.resources、.dll（如 obj/Debug/.NETFramework,Version=v4.5.2.AssemblyAttributes.cs, obj/Debug/IoControl.InputLabel.resources 等）。
+- .vspscc 檔（如 AdvMotProject.csproj.vspscc），這些是 VS 舊版團隊設定，現代專案通常忽略。
+- TempPE/、build.force 等生成檔。
+- 重複的 Debug/Release/VirtualIO/x86 配置下的 DLL。
+- 任何在 bin/ 或 obj/ 下的第三方 DLL 複本（只 commit lib/ 下的原版）。
+
+### 建議的 .gitignore 內容
+為了避免未來問題，新增或更新 .gitignore 檔案，使用標準 .NET 模板。你可以用 `dotnet new gitignore` 生成一個，以下是基於搜尋結果的簡化版（涵蓋 Visual Studio、C#、bin/obj 等）：
+
+```
+## Ignore Visual Studio temporary files, build results, and files generated by popular Visual Studio add-ons.
+
+# User-specific files
+*.user
+*.userosscache
+*.sln.docstates
+
+# User-specific files (MonoDevelop/Xamarin Studio)
+*.userprefs
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+build/
+bld/
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+
+# Visual Studio cache/options directory
+.vs/
+.vscode/
+.idea/
+
+# VSPSCC files
+*.vspscc
+
+# NuGet Packages
+*.nupkg
+packages/*
+**/nuget/*
+
+# Others
+Thumbs.db
+[Dd]esktop.ini
+*.cache
+*.pidb
+*.resharper
+_ReSharper*
+*.suo
+*.pdb
+*.dll (但如果你有特定 lib/ 下的 DLL 要 commit，可排除如 !lib/*.dll)
+*.exe
+*.config (除非是 app.config，在 bin/ 下的忽略)
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+```
+
+- **自訂調整**：如果你確認 lib/ 或 Library/ 下的 DLL 需要 commit，加一行 `!**/lib/*.dll` 和 `!**/Library/*.dll` 來排除忽略。
+- 放到 repo 根目錄，然後 `git add .gitignore`。
+
+### Git commit message 建議
+保持簡潔、描述性強，解釋為什麼加這些檔。英文或中文都可，既然你的 query 是中文，建議用中文。
+
+- **建議 message**： "新增必要的第三方 DLL 依賴檔，以修復 clone 後缺少檔案導致 build 失敗的問題"
+- 或英文： "Add required third-party DLL dependencies to fix build issues after cloning"
+
+步驟：
+1. Unstage 不必要檔： `git restore --staged TY_AXM25_DOE/SharedLibraries/**/bin/**` （用模式或逐個）。
+2. Add .gitignore。
+3. `git add` 必要檔和 .gitignore。
+4. `git commit -m "你的 message"`。
+5. Test clone 到新資料夾，確認能 build。
+
+如果有特定檔案不確定，告訴我更多專案細節，我可以再細調！
 
 ---
-
-**主旨**：前端元件與後端硬體連動修改報告與驗證確認
-
-**Dear [主管姓名]**，
-
-我已完成「前端元件與後端硬體連動」的第二階段任務，針對自動化流程（從位置 A 夾取物品、移動到 B 拍照、移動到 C 放置並報警）更新了以下腳本：
-
-1. **MachineComponent.cs**：
-   - 新增 `Safety_DoorSensor`, `Safety_EmergencyStop`, `Upper_In_Sensor`, `Upper_Out_Sensor`（`InputControl`），`Gripper`（`Cylinder`），`Safety_Buzzer`, `Safety_GreenLight`, `Safety_YellowLight`, `Safety_RedLight`（`OutputControl`），對應更新後的 `IOTable.csv`。
-   - 移除舊的無關元件（如 `robot_PickCable_2In2Out_Cylinder` 等），確保與 DIO 頁面和紅綠燈需求一致。
-
-2. **AXM25Machine.cs**：
-   - 添加 `CapturePhoto` 方法，實現位置 B 的相機拍照功能，整合 `CCDLightModule` 初始化。
-   - 移除不必要的 `StateMachine_Clamp` 初始化，簡化為僅使用 `StateMachine_Robot`。
-
-3. **StateMachine_Robot.cs**：
-   - 重新設計狀態機，實現新流程：`WaitObjectAtA`（檢查 `Upper_In_Sensor`）、`MoveToPickPos`、`PickObject`（控制 `Gripper`）、`MoveToPhotoPos`、`TakePhoto`（調用 `CapturePhoto`）、`MoveToPlacePos`、`PlaceObject`、`ActivateBuzzer`（觸發 `Safety_Buzzer` 並等待 `Upper_Out_Sensor` 清空）、`MoveToHome`。
-   - 整合紅綠燈（`Safety_GreenLight` 正常、`Safety_YellowLight` 操作中、`Safety_RedLight` 錯誤）。
-   - 移除舊狀態（如 `WaitShellReady`, `Insert` 等）及對 `StateMachine_Clamp` 的依賴。
-
-4. **StateMachine_Clamp.cs**：
-   - 因新流程僅需單一夾爪（`Gripper`），已移除此檔案的調用，建議從專案中移除。
 
 **驗證方式**：
 1. **檢查 IOTable.csv**：
