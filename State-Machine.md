@@ -122,3 +122,5 @@ Remove unnecessary build artifacts and temporary files
 - Ensures a leaner project structure without affecting build or execution
 ```
 
+我在我的Windows環境建了一個`clean.bat`檔，其內容是`del  SharedLibraries/mtd-share-lib-mtdcv/bin/Debug/MtdLibrary.pdb`
+但為何我在cmd執行`clean.bat`檔時，他給出了以下的錯誤:「無效的參數 - "mtd-share-lib-mtdcv".」?
