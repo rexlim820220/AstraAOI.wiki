@@ -128,48 +128,30 @@ https://github.com/user-attachments/assets/c6ed5e8d-fe29-453e-a3d3-cbd378b46698
 
 ![_BEEDACCA-FDA2-4196-85CB-DBE024232FFB_](uploads/d517c6d8b2a8e797ea23e2370bac4adf/_BEEDACCA-FDA2-4196-85CB-DBE024232FFB_.png)
 
-What is a .srt file? Can you convert the following infomation into a .srt file format?
+---
 
 ```
-Start: 
-00:00:00
- Stop: 
-00:00:03.596
- 
+1
+00:00:00,000 --> 00:00:03,596
 在位置 A 夾取物品
 
-Start: 
-00:00:03.7
-  Stop: 
-00:00:08.663
- 
+2
+00:00:03,700 --> 00:00:08,663
 移動至位置 B
 
-Start: 
-00:00:09.153
-  Stop: 
-00:00:11.0
- 
+3
+00:00:09,153 --> 00:00:11,000
 在位置 B 拍照
 
-Start: 
-00:00:11.45
-  Stop: 
-00:00:17.543
- 
+4
+00:00:11,450 --> 00:00:17,543
 移動至位置 C
 
-Start: 
-00:00:19.190
-  Stop: 
-00:00:19.651
- 
+5
+00:00:19,190 --> 00:00:19,651
 在位置 C 放置物品，觸發報警，請人員拿走位置 C 物品
 
-Start: 
-00:00:20.88
-  Stop: 
-00:00:25.124
- 
+6
+00:00:20,880 --> 00:00:25,124
 等待位置 A 物品，在位置 A 夾取物品，重複執行
 ```
