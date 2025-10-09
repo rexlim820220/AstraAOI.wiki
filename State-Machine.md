@@ -1,61 +1,13 @@
-不，我很確定就是`.gitignore`規定太嚴格的問題。因為我有一個可以成功建置執行的原始檔案，但它很龐大。以下是它有，但我這個缺少`BDaq.dll`沒有的一些路徑檔案:
+請問以下的相對路徑如果改掉了，我的改法在Windows執行環境上會不會出錯?
 
 ```
-        TY_AXM25_DOE/.vs/
-        TY_AXM25_DOE/SharedLibraries/AdvMotProject/AdvMotProject.csproj.vspscc
-        TY_AXM25_DOE/SharedLibraries/AdvMotProject/bin/
-        TY_AXM25_DOE/SharedLibraries/AdvMotProject/obj/
-        TY_AXM25_DOE/SharedLibraries/RobotMath/RobotMath.csproj.vspscc
-        TY_AXM25_DOE/SharedLibraries/RobotMath/bin/
-        TY_AXM25_DOE/SharedLibraries/RobotMath/obj/
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-iocontrol/.vs/
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-iocontrol/IoControl.csproj.vspscc
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-iocontrol/bin/
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-iocontrol/obj/
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-motorcontrol/MotorControl.csproj.user
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-motorcontrol/MotorControl.csproj.vspscc
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-motorcontrol/bin/
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-motorcontrol/obj/
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdalignment/MtdAlignment.csproj.vspscc
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdalignment/System.Data.DataSetExtensions.pdb/
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdalignment/bin/
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdalignment/obj/
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcomponent/BarcodeReader/Keyence_SR_SDK/SDK/x86/
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcomponent/MtdComponent.csproj.user
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcomponent/MtdComponent.csproj.vspscc
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcomponent/StyleCop.Cache
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcomponent/System.EnterpriseServices.pdb/
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcomponent/bin/
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcomponent/obj/
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcv/.vs/
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcv/MtdCV.csproj.vspscc
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcv/bin/
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdcv/obj/
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdframework/Microsoft.VisualStudio.HostingProcess.Utilities.Sync.pdb/
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdframework/Microsoft.VisualStudio.HostingProcess.Utilities.pdb/
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdframework/MtdFramework.csproj.vspscc
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdframework/System.Data.DataSetExtensions.pdb/
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdframework/System.EnterpriseServices.pdb/
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdframework/bin/
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdframework/obj/
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdlibrary/.vs/
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdlibrary/MtdLibrary.csproj.vspscc
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdlibrary/bin/
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdlibrary/obj/
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdstatemachine/.vs/
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdstatemachine/MtdStateMachine.csproj.vspscc
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdstatemachine/bin/
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-mtdstatemachine/obj/
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/.vs/
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUITest/bin/
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUITest/obj/
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/RobotUiLibrary.csproj.vspscc
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/bin/
-        TY_AXM25_DOE/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/obj/
-        TY_AXM25_DOE/TY_AXM25_DOE/bin/
-        TY_AXM25_DOE/TY_AXM25_DOE/obj/
-        TY_AXM25_DOE/packages/MathNet.Numerics.4.1.0/MathNet.Numerics.4.1.0.nupkg
-        TY_AXM25_DOE_Para/Para/Number.log
+namespace TY_AXM25_DOE
+{
+    class AXM25Machine : MtdEquipmentBase
+    {
+        private readonly string CONFIG_FILE_PATH = @"D:\TY_AXM25_DOE_Para\Para\config.ini"; // => @"..\TY_AXM25_DOE_Para\Para\config.ini"
+    }
+}
 ```
 
 請你再仔細的想一想，是不識有哪個資料夾或檔案還是需要的?不然，我可能就要在創一個新的branch，把所有的中繼檔案都丟上去來比較。你可以幫我命名該branch的名稱嗎(不會推回master)?這樣的架構是不是非常耦合?
