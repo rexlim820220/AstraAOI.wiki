@@ -128,4 +128,4 @@ https://github.com/user-attachments/assets/c6ed5e8d-fe29-453e-a3d3-cbd378b46698
 
 ![_BEEDACCA-FDA2-4196-85CB-DBE024232FFB_](uploads/d517c6d8b2a8e797ea23e2370bac4adf/_BEEDACCA-FDA2-4196-85CB-DBE024232FFB_.png)
 
-有鑑於目前PositionB、PositionC兩個點的位置是完全一樣的，你覺得我們需要
+有鑑於目前PositionB、PositionC兩個點的位置是完全一樣的，你覺得我們需要更改三個點位嗎?並且，我注意到不能亂改，因為亂改會導致以下錯誤發生:Robot Xml Point Read File Error! The 'PointData' start tag and the 'Coordinate' end tag do not match at line 13, position 4. Line 15, position 7.
