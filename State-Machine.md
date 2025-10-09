@@ -1,36 +1,76 @@
-不好意思，我發現即便你放寬了限制，專案好像還是缺少某些套件，以致建置無法成功。
+### 錯誤分析
+從你提供的錯誤訊息來看，這是一個典型的 **DLL 載入失敗** 問題（`DllNotFoundException`），具體是系統找不到或無法載入 `BioDaq.dll` 檔案。錯誤碼 `HRESULT: 0x8007007E` 表示「指定的模組找不到」，這通常發生在：
+- 依賴 DLL 遺失、損壞，或路徑不對（例如，DLL 不在系統 PATH 中）。
+- 架構不匹配（32-bit vs 64-bit）。
+- 第三方 SDK（如 Advantech DAQNavi）未正確安裝。
 
-這是我在執行時，系統顯示的動態錯誤訊息:
+你的程式碼在 `RealIOCard.cs` 第 22 行呼叫 `IoControl.ReallOCard.CreateDaqDI`，這會觸發 `Automation.BDaq.InstantDiCtrl.InitializeControl()`，進而嘗試載入 Advantech 的 DAQ 驅動程式。從先前 staged 檔案中，我看到你已經有 `Automation.BDaq.dll`（這是 .NET 包裝），但缺少底層的 native DLL `BioDaq.dll`（Advantech 的核心驅動）。
 
-```
+這不是單純的 .gitignore 問題，而是 **Advantech DAQ SDK 的完整安裝** 導致的。Automation.BDaq 是 Advantech 的 DAQNavi SDK 的一部分，用來控制硬體如 PCI-175x 或 USB DAQ 卡（從你的專案看起來是 IO 控制相關）。
 
-System.DIINotFoundException: Unable to load DLL 'BioDaq.dll': The specified module could not be found. (
+### 需要載入的 DLL 和設定檔
+除了你現有的 `Automation.BDaq.dll`（已 commit 到 bin/ 或 lib/），你還需要以下檔案/組件。這些是 Advantech DAQNavi SDK 的必要部分，不能只靠 NuGet 或單一 DLL 解決，因為它依賴 native C++ 庫。
 
-Exception at HRESULT: 0x8007007E)
+#### 1. **必要 DLL（native 層）**
+   - **BioDaq.dll**：核心 DAQ 驅動 DLL，專門用於 InstantDiCtrl（即時數位輸入）。這是錯誤的根源。
+     - 位置：通常安裝後在 `C:\Windows\System32`（64-bit）或 `C:\Windows\SysWOW64`（32-bit）。
+     - 如果你的專案是 64-bit，確保用 64-bit 版本；反之亦然。
+   - **其他相關 DLL**（SDK 通常一起安裝）：
+     - `biodaqutil.dll`：DAq 工具輔助。
+     - `bio<model>.dll`：如 `bio175x.dll`（依你的硬體模型，例如 PCI-1754）。
+     - `DAQNavi.dll` 或其他模組特定 DLL（如果有擴充）。
+   - **建議**：不要手動下載單一 DLL（容易版本不符），而是安裝完整 SDK。從 Advantech 官網下載（見下方步驟）。
 
-於 Automation.BDaq.BDaqApi.AdxDeviceGetLinkageInfo(Int32 deviceParent, Int32 index, Int32& deviceNumber, StringBuilder description, Int32& subDeviceCount)
+#### 2. **設定檔（.config）**
+   - **IoControl.dll.config** 和 **MtdLibrary.dll.config**：從你的 staged 檔案看，這些已經有，但確保它們包含 DAQ 裝置描述（DeviceDescription）。例如，在 `<appSettings>` 中加：
+     ```
+     <add key="DaqDevice" value="PCI-1754,BID#0" />  <!-- 替換成你的硬體描述 -->
+     ```
+     - 這用來在 `BDaqDevice.Open(String deviceDescription, ...)` 中指定裝置。
+   - **Automation.BDaq.dll.config**：如果有，確保指向正確的 BioDaq.dll 路徑（但通常不需要，自訂 DLL 路徑）。
+   - **專案 .csproj**：確認 `<Reference>` 包含 `Automation.BDaq`，並設定 `<CopyLocal>true</CopyLocal>` 以複製到 output 目錄。
+     示例：
+     ```
+     <Reference Include="Automation.BDaq">
+       <HintPath>..\lib\Automation.BDaq.dll</HintPath>
+       <Private>True</Private>
+     </Reference>
+     ```
 
-於 Automation.BDaq.BDaqDevice.Open(String deviceDescription, AccessMode mode, BDaqDevice& device)
+#### 3. **其他環境設定**
+   - **系統 PATH**：確保 Advantech SDK 安裝目錄（如 `C:\Advantech\DAQSDK`）加到系統環境變數 PATH 中。這樣程式才能動態找到 BioDaq.dll。
+   - **註冊 DLL**（如果手動複製）：開啟 CMD 作為管理員，執行：
+     ```
+     regsvr32 C:\Windows\System32\BioDaq.dll
+     ```
+     （64-bit 用 System32；32-bit 用 SysWOW64。）
+   - **硬體驅動**：確保你的 DAQ 卡（如 PCI-175x）已安裝 USB/PCI 驅動（從裝置管理員檢查）。
+   - **.NET Framework**：你的專案用 .NET 4.5.2/4.7.2，確保系統有對應版本（Automation.BDaq 依賴它）。
 
-於 Automation.BDaq.DeviceCtrlBase.InitializeDevice()
+### 解決步驟
+1. **下載並安裝 Advantech DAQNavi SDK**：
+   - 去 Advantech 官網：https://www.advantech.com/en/support/download-search （搜尋 "DAQNavi SDK" 或你的卡模型，如 "PCI-1754"）。
+   - 下載最新版（例如 DAQNavi 3.x），包含驅動、DLL 和範例。
+   - 安裝後，重啟電腦，檢查 `C:\Windows\System32` 是否有 BioDaq.dll。
+   - 如果是舊版 SDK，檢查版本相容（你的 Automation.BDaq 可能是 3.1.x）。
 
-於Automation.BDaq.DeviceCtrlBase.InitializeControl)
+2. **在專案中整合**：
+   - 把 SDK 的 DLL 複製到你的 `lib/` 或 `SharedLibraries/` 資料夾，並 commit（類似先前建議的必要檔案）。
+   - 更新 .gitignore 排除 bin/obj，但保留 lib/ 下的 DLL。
+   - 在程式碼中，檢查 `DeviceInformation` 是否正確（用 DAQNavi 的工具如 "DAQNavi Device Manager" 列出可用裝置）。
 
-於Automation.BDaq. DioCtrlBase.InitializeControl)
+3. **測試與除錯**：
+   - Clean + Rebuild 專案。
+   - 用 Dependency Walker (depends.exe) 或 Process Monitor 檢查 DLL 載入路徑（搜尋 "module not found"）。
+   - 如果是 64-bit 專案，確認平台目標為 x64。
+   - 運行範例程式（SDK 附帶），確認 BioDaq.dll 能載入。
 
-於Automation.BDaq. DiCtrlBase.InitializeControl()
+4. **如果還是失敗**：
+   - 檢查硬體：拔插 DAQ 卡，重裝驅動。
+   - 版本衝突：卸載舊版 SDK，裝新版。
+   - 聯絡 Advantech 支持，提供你的卡模型和錯誤碼。
 
-於Automation.BDaq.InstantDiCtrl.InitializeControl)
-
-於 Automation.BDaq. DeviceCtrlBase.set_SelectedDevice (DeviceInformation value)
-
-In loControl.ReallOCard.CreateDaqDI(String cardName) create a new folder in D:\
-
-\axm\TY_AXM25_DOE\SharedLibraries\mtd-share-lib-iocontrol\IOCard\RealIOCard.cs: line 22
-
-```
-
-我還有哪些設定檔或是dll應該要載入的嗎?
+完成後，clone 到新機器也需安裝 SDK（或提供安裝腳本）。如果提供更多細節（如 DAQ 卡模型或 .csproj 內容），我能給更精確建議！
 
 
 你的問題是因為先前 .gitignore 設定太嚴格，導致 clone 後缺少 DLL 無法 build。現在移除 .gitignore 後，git status 顯示大量檔案被 staged，這些大多是建置產物（build artifacts）、中間檔案或 VS 生成的暫存檔。在 C#/.NET 專案中，標準做法是**不要 commit 建置輸出檔案**（如 bin/ 和 obj/ 下的東西），因為這些可以透過 build 重新生成。只有源碼、專案檔 (.csproj) 和必要的第三方依賴（external DLLs，如果不是用 NuGet 管理）才需要 commit。
