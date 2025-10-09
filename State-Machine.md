@@ -91,3 +91,41 @@ https://github.com/user-attachments/assets/c6ed5e8d-fe29-453e-a3d3-cbd378b46698
 09:37:28.65 [DEBUG: 機械手臂]在位置A夾耳
 09:37:36.19 [DEBUG: 機械手臂] 移動至位置 B
 ```
+
+## Robot (Epson Robot) 初始化
+
+目前的設計是，SharedLibraries會至`<MODEL>_Para\Para\PointPosition\PointPosition_<MODEL>.xml`讀取機器手臂運行的點位。
+
+該點位檔格式如下:
+
+```
+<?xml version="1.0" encoding="utf-8"?>
+<PointPosition_AXM>
+  <PointData PointName="Home" Index="0">
+    <Coordinate>
+      <Position X="25.575" Y="482.025" Z="398.040" U="45.851" V="0.072" W="-179.395" Elbow="1" Hand="1" Wrist="1" J1Flag="0" J4Flag="0" J6Flag="0" />
+    </Coordinate>
+  </PointData>
+  <PointData PointName="PositionA" Index="1">
+    <Coordinate>
+      <Position X="-244.413" Y="345.247" Z="212.230" U="79.309" V="0.072" W="-179.395" Elbow="1" Hand="1" Wrist="1" J1Flag="0" J4Flag="0" J6Flag="0" />
+    </Coordinate>
+  </PointData>
+  <PointData PointName="PositionB" Index="2">
+    <Coordinate>
+      <Position X="-244.413" Y="345.247" Z="192.230" U="79.309" V="0.072" W="-179.395" Elbow="1" Hand="1" Wrist="1" J1Flag="0" J4Flag="0" J6Flag="0" />
+    </Coordinate>
+  </PointData>
+  <PointData PointName="PositionC" Index="2">
+    <Coordinate>
+      <Position X="-244.413" Y="345.247" Z="192.230" U="79.309" V="0.072" W="-179.395" Elbow="1" Hand="1" Wrist="1" J1Flag="0" J4Flag="0" J6Flag="0" />
+    </Coordinate>
+  </PointData>
+</PointPosition_AXM>
+```
+
+如果該檔案遺失，或是檔案內容不正確，執行時就會觸發以下的報警:
+
+![_BEEDACCA-FDA2-4196-85CB-DBE024232FFB_](uploads/d517c6d8b2a8e797ea23e2370bac4adf/_BEEDACCA-FDA2-4196-85CB-DBE024232FFB_.png)
+
+有鑑於目前PositionB、PositionC兩個點的位置是完全一樣的，你覺得我們需要
