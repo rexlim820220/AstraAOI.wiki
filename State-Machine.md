@@ -184,3 +184,4 @@ R0301 | Robot | FATAL | MASTER | Robot Connect Timeout | Robot 連線逾時 | Ro
 R0302 | Robot | FATAL | MASTER | Robot Control Error | Robot 控制異常 | Robot 控制異常 | Robot 控制異常 | NA | 1.確認手臂移動路徑中有無任何障礙物;2.檢查手臂有無任何異狀;3.重啟RC程式與機台程式 | F | F
 
 
+0.0? 不不不, 你是在物品放下去, 手臂移去取料的時候, 通知人員去位置C拿走物品, 沒有中斷自動流程
