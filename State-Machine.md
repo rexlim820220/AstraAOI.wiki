@@ -42,8 +42,8 @@
 
 以下是更新後的 `StateMachine_Robot.cs` 和新增的 `StateMachine_Buzzer.cs`，兩者位於 `AutoProcess` 命名空間。
 
-<xaiArtifact artifact_id="3a26b3f4-b945-446a-b9e9-6054b877aa5d" artifact_version_id="a6142d30-e437-42ce-94d3-7a72e7bf4344" title="StateMachine_Robot.cs" contentType="text/csharp">
-
+```
+// StateMachine_Robot.cs
 using System;
 using System.Threading;
 using System.Windows.Forms;
@@ -500,11 +500,10 @@ namespace AutoProcess
         }
     }
 }
+```
 
-</xaiArtifact>
-
-<xaiArtifact artifact_id="46b17814-5f41-40de-98b6-566da0806337" artifact_version_id="e062bfe2-46b0-4b27-8784-ad89432ede0d" title="StateMachine_Buzzer.cs" contentType="text/csharp">
-
+```
+// StateMachine_Buzzer.cs
 using System;
 using System.Threading;
 
@@ -652,8 +651,7 @@ namespace AutoProcess
     }
 }
 
-</xaiArtifact>
-
+```
 ---
 
 ### 程式碼說明
