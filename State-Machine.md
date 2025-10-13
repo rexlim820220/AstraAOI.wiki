@@ -1,274 +1,268 @@
-感謝你提供的專案結構和錯誤訊息！你的問題涉及 `ShareLibraries/RobotUiLibrary` 子專案無法建置，錯誤訊息為：
+在將修改後並且建置成功的專案給主管看過之後，主管針對`TY_AXM25_DOE/AutoProcess/StateMachine/StateMachine_Robot.cs`這支程式的內容提出了一些需要我修改的地方:
 
 ```
-類型 'XmlWriter' 定義在未參考的組件中。您必須加入組件 'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' 的參考。
-```
 
-你也確認了 `RobotUiLibrary` 的專案參考已包含 `System.Xml`，並想知道是否需要重新建置整個解決方案（`TY_AXM25_DOE`），還是僅針對 `ShareLibraries/RobotUiLibrary` 進行建置即可。以下我將分析錯誤原因、解決方案，並回答你的建置問題，同時考慮你提供的專案結構和上下文（例如，之前的路徑問題）。
-
----
-
-### 1. 錯誤分析
-
-#### 錯誤原因
-錯誤訊息表明 `RobotUiLibrary` 中的程式碼使用了 `XmlWriter`（位於 `System.Xml` 命名空間），但編譯器認為 `System.Xml` 組件未被正確參考，儘管你在專案屬性中確認 `System.Xml` 已包含。可能的問題包括：
-
-1. **參考版本不匹配**：
-   - 錯誤要求 `System.Xml, Version=4.0.0.0`，但你的專案可能參考了不同版本（例如，.NET Framework 4.8 或其他版本）。
-   - Visual Studio 有時會因專案設定或 NuGet 包衝突，無法正確解析 `System.Xml`。
-
-2. **專案檔案（.csproj）問題**：
-   - `RobotUiLibrary` 的 `.csproj` 檔案可能未正確包含 `System.Xml` 的參考，或參考路徑損壞。
-   - 若使用了舊版 `.csproj` 格式（而非 SDK 風格），可能需要手動檢查 `<Reference>` 標籤。
-
-3. **建置環境問題**：
-   - 若你在不同的機器或環境建置，`System.Xml` 的 GAC（Global Assembly Cache）或參考路徑可能不一致。
-   - 若 `RobotUiLibrary` 被其他專案（如 `TY_AXM25_DOE`）引用，依賴項解析可能失敗。
-
-4. **程式碼問題**：
-   - `XmlWriter` 可能在程式碼中未正確引入 `System.Xml` 命名空間（`using System.Xml;`）。
-   - 若 `RobotUiLibrary` 使用了第三方庫（如 `MtdLibrary` 或 `RobotMath`），這些庫可能間接要求 `System.Xml`，導致依賴衝突。
-
-5. **專案結構與依賴**：
-   - `RobotUiLibrary` 引用了 `MtdLibrary` 和 `RobotMath`，若這些子專案的 `.csproj` 設定不一致（例如，目標框架不同），可能導致參考解析問題。
-   - 解決方案包含 11 個子專案，複雜的依賴關係可能導致建置順序錯誤。
-
-#### 確認現有參考
-你提供的 `RobotUiLibrary` 參考清單顯示已包含：
-- `System.Xml`
-- `System.Xml.Linq`
-- `System`, `System.Core`, `System.Windows.Forms` 等
-
-這表示 `System.Xml` 應已存在，但編譯器仍報錯，可能是版本不匹配或 `.csproj` 配置問題。
-
----
-
-### 2. 解決方案
-
-以下是逐步解決 `XmlWriter` 錯誤的建議：
-
-#### 步驟 1：確認命名空間
-- 確保使用 `XmlWriter` 的程式碼檔案已引入 `System.Xml`：
-  ```csharp
-  using System.Xml;
-  ```
-- **檢查**：在 `RobotUiLibrary` 中搜尋 `XmlWriter` 的使用處，確認是否有遺漏 `using System.Xml;`。
-- **範例**：
-  ```csharp
-  using System.Xml;
-
-  namespace RobotUiLibrary
-  {
-      public class SomeClass
-      {
-          public void WriteXml()
-          {
-              using (XmlWriter writer = XmlWriter.Create("output.xml"))
-              {
-                  writer.WriteStartElement("Root");
-                  writer.WriteEndElement();
-              }
-          }
-      }
-  }
-  ```
-
-#### 步驟 2：檢查 `.csproj` 檔案
-- 打開 `RobotUiLibrary.csproj`（位於 `ShareLibraries/RobotUiLibrary`），檢查 `<Reference>` 標籤：
-  ```xml
-  <Reference Include="System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  ```
-- 若未找到或版本不同，添加或更新：
-  ```xml
-  <ItemGroup>
-    <Reference Include="System.Xml" />
-  </ItemGroup>
-  ```
-- **注意**：
-  - 若使用 SDK 風格的 `.csproj`（新版格式），通常只需 `<Reference Include="System.Xml" />`，因為 .NET Framework 會自動解析正確版本。
-  - 若 `RobotUiLibrary` 的目標框架與其他專案不同（例如，.NET Framework 4.5 vs. 4.8），可能導致版本衝突。
-
-#### 步驟 3：清理並重建
-- **僅針對 `RobotUiLibrary`**：
-  - 在 Visual Studio 中，右鍵 `RobotUiLibrary` > 建置（Build）。
-  - 若成功，則問題局限於 `RobotUiLibrary`，無需重建整個解決方案。
-- **若失敗，清理並重建解決方案**：
-  - 在 Visual Studio 中：建置 > 清理解決方案（Build > Clean Solution）。
-  - 然後：建置 > 重建解決方案（Build > Rebuild Solution）。
-  - **原因**：`RobotUiLibrary` 被其他專案（如 `TY_AXM25_DOE`）引用，若依賴項（如 `MtdLibrary`）有舊的建置快取，可能導致錯誤。
-
-#### 步驟 4：檢查目標框架
-- 確保 `RobotUiLibrary` 和其他子專案（特別是 `MtdLibrary`, `RobotMath`）使用相同的 .NET Framework 版本：
-  - 右鍵 `RobotUiLibrary` > 屬性 > 應用程式 > 目標框架（例如，.NET Framework 4.8）。
-  - 檢查解決方案中所有專案的 `.csproj`：
-    ```xml
-    <PropertyGroup>
-      <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
-    </PropertyGroup>
-    ```
-- 若版本不一致，統一為相同版本（例如，4.8）。
-
-#### 步驟 5：檢查 NuGet 包或 GAC
-- 若 `System.Xml` 來自 NuGet 包，確認是否意外引用了不同版本：
-  - 右鍵 `RobotUiLibrary` > 管理 NuGet 套件 > 檢查是否安裝了 `System.Xml` 或相關包。
-  - 若有，移除並依賴 .NET Framework 的內建 `System.Xml`。
-- 檢查 GAC 是否有正確版本：
-  - 開啟命令提示字元，執行：
-    ```
-    gacutil -l System.Xml
-    ```
-  - 確認是否存在 `System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089`。
-
-#### 步驟 6：確認依賴專案
-- `RobotUiLibrary` 引用了 `MtdLibrary` 和 `RobotMath`，檢查它們是否也正確參考 `System.Xml`。
-- 若 `MtdLibrary` 或 `RobotMath` 使用了 `XmlWriter`，確保它們的 `.csproj` 包含：
-  ```xml
-  <Reference Include="System.Xml" />
-  ```
-
-#### 步驟 7：測試建置
-- 先嘗試建置 `RobotUiLibrary` 單獨專案：
-  - Visual Studio：右鍵 `RobotUiLibrary` > 建置。
-- 若失敗，重建整個解決方案以確保依賴項一致：
-  - Visual Studio：建置 > 重建解決方案。
-
----
-
-### 3. 是否需要重建整個解決方案？
-
-**結論**：**先嘗試僅建置 `RobotUiLibrary`，若失敗則重建整個解決方案**。
-
-#### 原因
-- **僅建置 `RobotUiLibrary`**：
-  - 若錯誤僅出現在 `RobotUiLibrary`（例如，遺漏 `using System.Xml` 或 `.csproj` 參考問題），單獨建置可快速驗證修正。
-  - 你的錯誤明確指向 `RobotUiLibrary` 中的 `XmlWriter`，因此問題可能局限於此專案。
-- **重建整個解決方案**：
-  - 若 `RobotUiLibrary` 的依賴專案（如 `MtdLibrary`, `RobotMath`）有快取問題或版本衝突，單獨建置可能無法解決。
-  - 解決方案包含 11 個子專案，`TY_AXM25_DOE` 可能依賴 `RobotUiLibrary` 的輸出，重建解決方案可確保所有依賴項一致。
-  - 你的上下文提到 `ErrorTable.csv` 和 `config.ini` 的路徑問題，這些可能影響 `MtdFramework` 或其他子專案的初始化，重建可確保所有檔案路徑正確。
-
-#### 推薦流程
-1. **先修正 `RobotUiLibrary`**：
-   - 確認 `using System.Xml;` 已添加。
-   - 檢查 `RobotUiLibrary.csproj` 是否包含 `<Reference Include="System.Xml" />`。
-   - 右鍵 `RobotUiLibrary` > 建置。
-2. **若失敗，清理並重建解決方案**：
-   - 建置 > 清理解決方案。
-   - 建置 > 重建解決方案。
-3. **檢查依賴項**：
-   - 若仍報錯，檢查 `MtdLibrary` 和 `RobotMath` 的 `.csproj` 和程式碼，確保無間接 `System.Xml` 衝突。
-
----
-
-### 4. 與路徑問題的關聯
-
-你的前一個問題提到 `config.ini` 和 `ErrorTable.csv` 的路徑錯誤，特別是 `System.IO.FileNotFoundException` 指向 `ErrorTable.csv`。這可能與 `System.Xml` 錯誤間接相關，因為：
-- `MtdFramework.ErrTable`（在 `MtdFramework` 子專案）讀取 `ErrorTable.csv`，可能在 `MtdEquipmentBase.InitialEquipment` 中觸發。
-- 若 `RobotUiLibrary` 的 `XmlWriter` 用於解析 `PointPosition_AXM.xml` 或其他 XML 檔案，路徑錯誤可能導致初始化失敗，進而影響 `MtdFramework` 的執行。
-
-**建議**：
-- 確保 `ErrorTable.csv`、`config.ini` 和 `PointPosition_AXM.xml` 已移動到專案目錄（如 `TY_AXM25_DOE\Para`），並設置「複製到輸出目錄」。
-- 更新 `AXM25Machine.cs` 和 `ErrTable.cs` 的路徑：
-  ```csharp
-  // AXM25Machine.cs
-  private readonly string CONFIG_FILE_PATH = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"Para\config.ini");
-
-  // ErrTable.cs（假設）
-  string errorTablePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"Para\ErrorTable.csv");
-  ```
-
----
-
-### 5. 比較 CONFIG_FILE_PATH（補充）
-
-你的前一個問題提到想比較新舊 `CONFIG_FILE_PATH`，已建議使用 `mainForm.txtLog`。若需進一步與 `System.Xml` 相關的日誌，確保 `RobotUiLibrary` 的 XML 檔案（如 `PointPosition_AXM.xml`）也使用正確路徑：
-```csharp
-string pointPositionPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"Para\PointPosition\PointPosition_AXM.xml");
-mainForm.txtLog.AppendText($"{DateTime.Now:yyyy-MM-dd HH:mm:ss}: PointPosition Path: {pointPositionPath}\r\n");
-```
-
-若 `RobotUiLibrary` 使用 `XmlWriter` 寫入 XML，添加日誌：
-```csharp
-using System.Xml;
-
-public class RobotUiClass
+namespace AutoProcess
 {
-    public void WriteXml(string filePath, TY_AXM25Form mainForm)
+    class StateMachine_Robot : ThreadStateMachine
     {
-        mainForm.txtLog.AppendText($"{DateTime.Now:yyyy-MM-dd HH:mm:ss}: Writing XML to: {filePath}\r\n");
-        using (XmlWriter writer = XmlWriter.Create(filePath))
+        ThreadCommunicationVar threadCommunicationVar = null;
+        MachineComponent machineComponent = null;
+        FloatingMessage windowMsg = null;
+        TY_AXM25Form mainForm = null;
+        AXM25Machine equipment = null;
+        EpsonRobot epsonRobot = null;
+        RobotSpeed robotSpeed = null;
+        string errorMsg = "";
+        public StateMachine_Robot(string name, AlarmState alarm, int alarmID,
+            TY_AXM25Form mainForm, AXM25Machine equipment)
+            : base(name, alarm, alarmID, mainForm, equipment, mainForm.robotThreadStepRunUI.tbStationState)
         {
-            writer.WriteStartElement("Root");
-            writer.WriteEndElement();
+            this.threadCommunicationVar = equipment.threadCommunicationVar;
+            this.machineComponent = MachineComponent.GetMachineComponent();
+            this.equipment = equipment;
+            this.mainForm = mainForm;
+            // Robot
+            this.epsonRobot = equipment.epsonRobot;
+            this.robotSpeed = new RobotSpeed(30, 30, 30);
+            threadStepRun = new ThreadStepRun(typeof(State_Robot));
+        }
+        enum EnumRobotPos
+        {
+            Home,
+            PositionA,
+            PositionB,
+            PositionC,
+        }
+        public enum State_Robot
+        {
+            Idle,
+            WaitForObjectAtA, // 等待位置 A 物品
+            PickAtA, // 在位置 A 夾取
+            MoveToB, // 移動至位置 B
+            CapturePhoto, // 拍照
+            MoveToC, // 移動至位置 C
+            PlaceAtC, // 在位置 C 放置
+            ActivateBuzzer, // 啟動報警器
+        }
+        State_Robot autoState = State_Robot.Idle;
+        protected override object AutoState
+        {
+            get { return autoState; }
+            set { autoState = (State_Robot)value; }
+        }
+        public enum ErrorState_Robot
+        {
+            None, // 無
+            RobotControlError, // 手臂控制移動異常
+            RobotPickError, // 手臂夾取異常
+            RobotPlaceError, // 手臂放置異常
+        }
+        ErrorState_Robot errorState = ErrorState_Robot.None;
+        protected override object ErrorState
+        {
+            get { return errorState; }
+            set { errorState = (ErrorState_Robot)value; }
+        }
+        public override bool IsReady()
+        {
+            threadStepRun.DisableStepAction();
+            if (!SafetyGoHome())
+            {
+                return ShowMessegeBoxForResetError("手臂回Home失敗");
+            }
+            autoState = State_Robot.WaitForObjectAtA;
+            return true;
+        }
+        protected override void WriteLogWhenAuto(object state, string optionalString)
+        {
+            switch ((State_Robot)state)
+            {
+                case State_Robot.WaitForObjectAtA:
+                    msgLog.MotionLog("機械手臂", Categories.ROBOT, "", "等待位置 A 物品", false);
+                    break;
+                case State_Robot.PickAtA:
+                    msgLog.MotionLog("機械手臂", Categories.ROBOT, "", "在位置 A 夾取物品", false);
+                    break;
+                case State_Robot.MoveToB:
+                    msgLog.MotionLog("機械手臂", Categories.ROBOT, "", "移動至位置 B", false);
+                    break;
+                case State_Robot.CapturePhoto:
+                    msgLog.MotionLog("機械手臂", Categories.ROBOT, "", "在位置 B 拍照", false);
+                    break;
+                case State_Robot.MoveToC:
+                    msgLog.MotionLog("機械手臂", Categories.ROBOT, "", "移動至位置 C", false);
+                    break;
+                case State_Robot.PlaceAtC:
+                    msgLog.MotionLog("機械手臂", Categories.ROBOT, "", "在位置 C 放置物品", false);
+                    break;
+                case State_Robot.ActivateBuzzer:
+                    msgLog.MotionLog("機械手臂", Categories.ROBOT, "", "觸發報警，請人員拿走位置 C 物品", false);
+                    break;
+                default:
+                    break;
+            }
+        }
+        protected override void AutoSequence()
+        {
+            switch (autoState)
+            {
+                case State_Robot.WaitForObjectAtA:
+                    if (machineComponent.LocationA_Sensor.State)
+                    {
+                        GoToNewAutoState(State_Robot.PickAtA);
+                    }
+                    break;
+                case State_Robot.PickAtA:
+                    if (epsonRobot.Fcn04_MoveToPoint(robotSpeed, EpsonRobot.MoveMode.Move, (int)EnumRobotPos.PositionA, 0.0).IsSuccess)
+                    {
+                        if (machineComponent.clamp_PickCable_2In2Out_Cylinder.ActuateOutWithCheck() == Cylinder.ActuateResult.ActuateSucess)
+                        {
+                            Thread.Sleep(500);
+                            GoToNewAutoState(State_Robot.MoveToB);
+                        }
+                        else
+                            GoToErrorState(ErrorState_Robot.RobotPickError);
+                    }
+                    else
+                        GoToErrorState(ErrorState_Robot.RobotControlError);
+                    break;
+                case State_Robot.MoveToB:
+                    if (epsonRobot.Fcn04_MoveToPoint(robotSpeed, EpsonRobot.MoveMode.Go, (int)EnumRobotPos.PositionB, 0.0).IsSuccess)
+                    {
+                        GoToNewAutoState(State_Robot.CapturePhoto);
+                    }
+                    else
+                        GoToErrorState(ErrorState_Robot.RobotControlError);
+                    break;
+                case State_Robot.CapturePhoto:
+                    // 假設 equipment 包含相機控制
+                    equipment.CapturePhoto(); // 呼叫相機拍照方法
+                    Thread.Sleep(500);
+                    GoToNewAutoState(State_Robot.MoveToC);
+                    break;
+                case State_Robot.MoveToC:
+                    if (epsonRobot.Fcn04_MoveToPoint(robotSpeed, EpsonRobot.MoveMode.Go, (int)EnumRobotPos.PositionC, 0.0).IsSuccess)
+                    {
+                        GoToNewAutoState(State_Robot.PlaceAtC);
+                    }
+                    else
+                        GoToErrorState(ErrorState_Robot.RobotControlError);
+                    break;
+                case State_Robot.PlaceAtC:
+                    if (machineComponent.clamp_PickCable_2In2Out_Cylinder.ActuateInWithCheck() == Cylinder.ActuateResult.ActuateSucess)
+                    {
+                        Thread.Sleep(500);
+                        GoToNewAutoState(State_Robot.ActivateBuzzer);
+                    }
+                    else
+                        GoToErrorState(ErrorState_Robot.RobotPlaceError);
+                    break;
+                case State_Robot.ActivateBuzzer:
+                    machineComponent.Safety_Buzzer.WriteState(true);
+                    Thread.Sleep(500);
+                    machineComponent.Safety_Buzzer.WriteState(false);
+                    GoToNewAutoState(State_Robot.WaitForObjectAtA);
+                    break;
+            }
+        }
+        protected override void WriteLogWhenError(object errorState, out ErrInfo errInfo, string optionalString)
+        {
+            switch ((ErrorState_Robot)errorState)
+            {
+                case ErrorState_Robot.RobotControlError:
+                    errInfo = errTable.CreateError("R0302");
+                    break;
+                case ErrorState_Robot.RobotPickError:
+                    errInfo = errTable.CreateError("R0303", errorMsg);
+                    break;
+                case ErrorState_Robot.RobotPlaceError:
+                    errInfo = errTable.CreateError("R0304", errorMsg);
+                    break;
+                default:
+                    errInfo = ErrorInfo.Create(Levels.ERROR, Categories.ROBOT, "流程中找不到ErrorCode",
+                        "Robot 流程找不到" + errorState.ToString() + "的errorCode, 請檢查ErrorTable");
+                    break;
+            }
+        }
+        protected override void ErrorHandle()
+        {
+            switch (errorState)
+            {
+                case ErrorState_Robot.RobotControlError:
+                case ErrorState_Robot.RobotPickError:
+                case ErrorState_Robot.RobotPlaceError:
+                    if (GetErrorMsgDialogResult() == DialogResult.Retry)
+                        GoBackToAutoFromError();
+                    break;
+                default:
+                    break;
+            }
+        }
+        public override void Stop()
+        {
+            if (windowMsg != null)
+            {
+                mainFormBase.Invoke((MethodInvoker)delegate
+                {
+                    windowMsg.Close();
+                    windowMsg.Dispose();
+                    windowMsg = null;
+                });
+            }
+            base.stop_basic();
+        }
+        public bool SafetyGoHome()
+        {
+            RobotPosition currPos = epsonRobot.Position.Clone();
+            int safetyIndex = currPos.GetSafePoint(epsonRobot.GetPointList()).PointIndex;
+            switch (safetyIndex)
+            {
+                case (int)EnumRobotPos.Home:
+                    if (!epsonRobot.Fcn04_MoveToPoint(robotSpeed, EpsonRobot.MoveMode.Go, (int)EnumRobotPos.Home, 0.0).IsSuccess)
+                    {
+                        return false;
+                    }
+                    break;
+                case (int)EnumRobotPos.PositionA:
+                    if (!epsonRobot.Fcn04_MoveToPoint(robotSpeed, EpsonRobot.MoveMode.Move, (int)EnumRobotPos.PositionA, 0.0).IsSuccess)
+                    {
+                        return false;
+                    }
+                    if (!epsonRobot.Fcn04_MoveToPoint(robotSpeed, EpsonRobot.MoveMode.Go, (int)EnumRobotPos.Home, 0.0).IsSuccess)
+                    {
+                        return false;
+                    }
+                    break;
+                case (int)EnumRobotPos.PositionB:
+                    if (!epsonRobot.Fcn04_MoveToPoint(robotSpeed, EpsonRobot.MoveMode.Move, (int)EnumRobotPos.PositionB, 0.0).IsSuccess)
+                    {
+                        return false;
+                    }
+                    if (!epsonRobot.Fcn04_MoveToPoint(robotSpeed, EpsonRobot.MoveMode.Go, (int)EnumRobotPos.Home, 0.0).IsSuccess)
+                    {
+                        return false;
+                    }
+                    break;
+                case (int)EnumRobotPos.PositionC:
+                    if (!epsonRobot.Fcn04_MoveToPoint(robotSpeed, EpsonRobot.MoveMode.Move, (int)EnumRobotPos.PositionC, 0.0).IsSuccess)
+                    {
+                        return false;
+                    }
+                    if (!epsonRobot.Fcn04_MoveToPoint(robotSpeed, EpsonRobot.MoveMode.Go, (int)EnumRobotPos.Home, 0.0).IsSuccess)
+                    {
+                        return false;
+                    }
+                    break;
+            }
+            return true;
         }
     }
 }
 ```
 
----
+1. 首先，他說我在「AutoSequence」的部分，`case State_Robot.ActivateBuzzer`不應該寫在這個state machine內，反之，應該要獨立拉出來。原因是因為，目前的state machine僅操控手臂與夾爪，而報警的部分為獨立事件。藉由拆開兩者，可以在系統觸發示警的同時，手臂進行復位或其他動作；在`case State_Robot.PlaceAtC`的情況下，你應該要先確認Position C是否有物品，有的話，需要報警請人員拿開，沒有的話就不需要報警。這部分我們在IOTable.csv和`TY_AXM25Form.Designer.cs`內有宣告了一個`inputLB_LocationC_Sensor`，當它顯示按下時，你應該要`case State_Robot.PlaceAtC`觸發報警。
 
-### 6. Git Commit Message
+2. 我們的夾具作業是屬於精密作業，所以state machine應該要切得更細。麻煩在SafetyGoHome的 case (int)EnumRobotPos.PositionA前後，新增一個狀態讓「夾爪先移動到A上方，張開夾爪，下移動一段後，夾住物品」；同理，在 case (int)EnumRobotPos.PositionC新增一個狀態讓「夾爪夾住物品後，上移一段時間，確認沒掉後再移動到A」。最後，當物品復位到Home點時，你要確認夾爪是否是緊閉的。如果是張開的，代表可能有物品在手臂上，彼時就不能回到Home點，需要報警處理。
 
-若修正了 `System.Xml` 參考和路徑問題，提交訊息如下：
-
-```
-git commit -m "Fix System.Xml reference issue in RobotUiLibrary
-
-- Added explicit 'using System.Xml' for XmlWriter usage.
-- Updated RobotUiLibrary.csproj to ensure System.Xml reference (Version=4.0.0.0).
-- Moved ErrorTable.csv and config.ini to TY_AXM25_DOE\Para with 'Copy to Output Directory' set.
-- Added path logging for config.ini and PointPosition_AXM.xml to txtLog.
-- Built RobotUiLibrary and entire solution to verify dependency consistency.
-"
-```
-
----
-
-### 7. 測試與驗證
-
-1. **建置 `RobotUiLibrary`**：
-   - 右鍵 `RobotUiLibrary` > 建置，確認是否解決 `System.Xml` 錯誤。
-   - 若失敗，檢查錯誤訊息是否仍指向 `XmlWriter`。
-
-2. **建置解決方案**：
-   - 若單獨建置失敗，執行：建置 > 清理解決方案 > 重建解決方案。
-   - 檢查 `TY_AXM25_DOE` 是否正常運行。
-
-3. **檔案路徑**：
-   - 確保 `Para\config.ini`, `Para\ErrorTable.csv`, `Para\PointPosition\PointPosition_AXM.xml` 存在於 `bin\Debug\Para`。
-   - 檢查 `txtLog` 是否記錄正確路徑。
-
-4. **XML 解析**：
-   - 若 `RobotUiLibrary` 使用 `XmlWriter` 寫入 `PointPosition_AXM.xml`，測試寫入是否成功：
-     ```csharp
-     string xmlPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"Para\PointPosition\test_output.xml");
-     mainForm.txtLog.AppendText($"{DateTime.Now:yyyy-MM-dd HH:mm:ss}: Testing XML write to: {xmlPath}\r\n");
-     using (XmlWriter writer = XmlWriter.Create(xmlPath))
-     {
-         writer.WriteStartElement("Test");
-         writer.WriteEndElement();
-     }
-     ```
-
----
-
-### 8. 注意事項
-
-1. **目標框架一致性**：
-   - 確保所有子專案（`RobotUiLibrary`, `MtdLibrary`, `RobotMath`, `TY_AXM25_DOE` 等）使用相同 .NET Framework 版本（例如，4.8）。
-
-2. **依賴項檢查**：
-   - 若 `MtdLibrary` 或 `RobotMath` 使用 `System.Xml`，檢查其 `.csproj` 是否包含正確參考。
-
-3. **路徑問題**：
-   - 你的專案結構（`D:\新增資料夾\AXM2實驗\AXM2實驗\TY_AXM25_DOE\TY_AXM25_DOE`）較複雜，確保所有檔案路徑（如 `ErrorTable.csv`）與 `AppDomain.CurrentDomain.BaseDirectory` 對齊。
-
-4. **未來 CCD DLL**：
-   - 你之前提到註解了 `CapturePhoto`，若 `RobotUiLibrary` 涉及相機相關 XML 處理，確保未來 DLL 整合時無衝突。
-
-若仍有錯誤（例如，新的 `System.Xml` 相關錯誤或路徑問題），請分享：
-- 使用 `XmlWriter` 的具體程式碼（在 `RobotUiLibrary` 中）。
-- `RobotUiLibrary.csproj` 的 `<Reference>` 部分。
-- 完整的建置錯誤訊息。
-
-目前建議先修正 `RobotUiLibrary` 的 `System.Xml` 參考並單獨建置，若失敗則重建整個解決方案，並確保所有檔案路徑正確！
+請你先不要生成任何程式代碼，先根據我給你的資料，在你的理解後，生成一段問句給主管確認修改方向，越詳細越好，確定沒問題後，我們在開始動工。
