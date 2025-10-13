@@ -1,6 +1,1 @@
-嚴重性	程式碼	說明	專案	檔案	行	隱藏項目狀態
-錯誤	CS0012	類型 'XmlWriter' 定義在未參考的組件中。您必須加入組件 'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' 的參考。	RobotUiLibrary	D:\axm\TY_AXM25_DOE\SharedLibraries\mtd-share-lib-robotuilibrary\RobotUiLibrary\RobotUiLibrary\EpsonRobot.cs	1330	作用中
-錯誤	CS0012	類型 'XmlWriter' 定義在未參考的組件中。您必須加入組件 'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' 的參考。	RobotUiLibrary	D:\axm\TY_AXM25_DOE\SharedLibraries\mtd-share-lib-robotuilibrary\RobotUiLibrary\RobotUiLibrary\EpsonRobot.cs	1354	作用中
-錯誤	CS0012	類型 'XmlWriter' 定義在未參考的組件中。您必須加入組件 'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' 的參考。	RobotUiLibrary	D:\axm\TY_AXM25_DOE\SharedLibraries\mtd-share-lib-robotuilibrary\RobotUiLibrary\RobotUiLibrary\EpsonRobot.cs	1383	作用中
-錯誤	CS0012	類型 'XmlReader' 定義在未參考的組件中。您必須加入組件 'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' 的參考。	RobotUiLibrary	D:\axm\TY_AXM25_DOE\SharedLibraries\mtd-share-lib-robotuilibrary\RobotUiLibrary\RobotUiLibrary\EpsonRobot.cs	1311	作用中
-錯誤	CS0012	類型 'XmlReader' 定義在未參考的組件中。您必須加入組件 'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' 的參考。	RobotUiLibrary	D:\axm\TY_AXM25_DOE\SharedLibraries\mtd-share-lib-robotuilibrary\RobotUiLibrary\RobotUiLibrary\EpsonRobot.cs	1479	作用中
+類型 'XmlWriter' 定義在未參考的組件中。您必須加入組件 'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' 的參考。	RobotUiLibrary
