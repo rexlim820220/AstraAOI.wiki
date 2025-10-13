@@ -1,5 +1,5 @@
-<xaiArtifact artifact_id="46b17814-5f41-40de-98b6-566da0806337" artifact_version_id="409d111d-5f30-45ec-89fe-99ce22609ad4" title="StateMachine_Buzzer.cs" contentType="text/csharp">
-
+```
+//StateMachine_Buzzer.cs
 using System;
 using System.Threading;
 using MtdLibrary.MqttComm;
@@ -153,7 +153,7 @@ namespace AutoProcess
         }
     }
 }
-</xaiArtifact>
+```
 
 ---
 
