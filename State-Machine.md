@@ -14,3 +14,45 @@ Solution 'TY_AXM25_DOE' (11 projects out of 11)
   - RobotMath
   - RobotUiLibrary
 - TY_AXM25_DOE
+
+```
+C# RobotUiLibrary
+
+Properties
+
+-■ AMS.Profile
+
+-■ MathNet.Numerics
+
+-■ Microsoft.CSharp
+
+-■ MtdLibrary
+
+-■ RobotMath
+
+-■ System
+
+-■ System.Core
+
+-■ System.Data
+
+-■ System.Data.DataSetExtensions
+
+-■ System.Drawing
+
+-■ System.Net.Http
+
+-■ System.Numerics
+
+-■ System.Runtime.Serialization
+
+-■ System.Windows
+
+-■ System.Windows.Forms
+
+-■ System.Xml
+
+-■ System.Xml.Linq
+
+-■ WindowsBase
+```
