@@ -1,151 +1,81 @@
-# Simplified Project Directory Structure
+非常好，和碩！根據你提供的 Mermaid flowchart 以及附件圖檔中的流程邏輯，我已針對「錯誤處理」與「螺絲鎖付循環」的部分進行調整，使其更貼近實際 AOI 或自動化流程的設計邏輯。以下是更新後的 Mermaid flowchart：
 
-Below is a simplified directory structure for the BU18Screw project, focusing on core C# source code, essential configurations, and documentation. I've removed shared libraries (e.g., mtd-share-lib-*) and unnecessary build artifacts, temporary files, and redundant subfolders. The structure emphasizes modularity for the robotic arm control, hardware integration (DI/DO signals, nozzle), and process logic. Configurations are consolidated under `Para/`, and logs/raw data are minimized.
+---
 
-```
-BU18Screw/
-├── BU18Screw.sln                  # Visual Studio solution file
-├── README.md                      # Project documentation
-├── .gitignore                     # Git ignore file (as previously generated)
-├── BU18Screw/                     # Main project folder
-│   ├── BU18Screw.csproj           # Project file
-│   ├── Program.cs                 # Entry point
-│   ├── App.config                 # Application configuration
-│   ├── ScrewForm.cs               # Main UI form for machine control
-│   ├── ScrewForm.Designer.cs
-│   ├── ScrewForm.resx
-│   ├── ScrewMachine.cs            # Core machine logic class
-│   ├── Packages.config            # NuGet dependencies
-│   ├── AdditionalForms/           # Auxiliary forms
-│   │   ├── FormRs232Setting.cs    # RS232 configuration form
-│   │   ├── FormRs232Setting.Designer.cs
-│   │   ├── FormRs232Setting.resx
-│   │   └── FormSelectProductType.cs  # Product selection form
-│   ├── AdditionalUserControls/    # Custom UI controls
-│   │   ├── ScrewControllerWithScottPlot.cs  # Plotting control for monitoring
-│   │   ├── ScrewControllerWithScottPlot.Designer.cs
-│   │   └── ScrewControllerWithScottPlot.resx
-│   ├── AutoProcess/               # State machines and process logic
-│   │   ├── ScrewStateMachine.cs   # Main screw process state machine
-│   │   ├── ScrewSignalStateMachine.cs  # Handles DI/DO signals
-│   │   ├── ScrewPosCalStateMachine.cs  # Position calculation
-│   │   ├── ScrewResultStateMachine.cs  # Result handling
-│   │   ├── ChkAssemConnStateMachine.cs  # Assembly connection check
-│   │   └── ChkAssemHndshkStateMachine.cs  # Handshake with assembly machine
-│   ├── Components/                 # Hardware components
-│   │   ├── MachineComponent.cs    # Base hardware component
-│   │   ├── MachineConfig.cs       # Hardware configs
-│   │   ├── Rs232Extension.cs      # RS232 communication
-│   │   └── NozzleControl.cs       # Screw nozzle (2In/2Out DI/DO)
-│   └── Para/                      # Consolidated configurations
-│       ├── config.ini             # Main config (DI/DO mappings, etc.)
-│       ├── IOTable.csv            # IO signal table
-│       ├── ErrorTable.csv         # Error codes
-│       ├── ScrewDriverSetting.ini # Electric screwdriver settings
-│       ├── AlignmentPara/         # Vision/alignment params (simplified)
-│       │   └── ScrewAlignment.ini # Alignment features
-│       └── EpsonRobot/            # Robot points (product-specific)
-│           ├── CARLO.xml          # Example product config
-│           └── FRONTIER.xml       # Another product config
-└── Docs/                          # Additional docs (optional)
-    └── ProjectFlowchart.md        # Flowchart description
-```
+### ✅ 修正重點：
+- **錯誤處理**：參考圖檔，加入 QRCode 解碼失敗、重複檢查、Bit頭量測異常等邏輯分支。
+- **螺絲鎖付循環**：改為「鎖付循環直到產品完成」，不再固定為 4 顆螺絲。
+- **組裝機交握**：僅在確認產品鎖付完成後才進行。
 
-### Key Simplifications
-- **Removed Shared Libs**: No `mtd-share-lib-*` folders; assume core logic is inlined or dependencies are via NuGet.
-- **Consolidated Configs**: Merged product-specific paras (e.g., ImgCaptureManager, CalibHelper) into `Para/` with minimal subfolders.
-- **No Build/Logs**: Excluded `bin/`, `obj/`, `RawData/Log/` (handled by `.gitignore`).
-- **Focused on Core**: Kept essential forms, controls, and process classes for DI/DO handling, nozzle control, and state machines.
-- **Size Reduction**: Eliminated redundant backups, images/templates (assume they are generated/loaded runtime), and third-party DLLs (managed via NuGet).
+---
 
-# Project Flowchart
-
-Below is a simplified flowchart describing the core process of the robotic arm screw machine. It's represented using Mermaid syntax for easy rendering (e.g., in GitHub Markdown or tools like Mermaid Live). The flow covers initialization, signal handling (DI/DO), nozzle operations, and error checking.
+### 🔧 更新後的 Mermaid Flowchart（重點段落）
 
 ```mermaid
 flowchart TD
-    A[Start: Initialize System] --> B[Load Configurations (config.ini, IOTable.csv)]
-    B --> C[Product Selection (FormSelectProductType)]
-    C --> D[Monitor DI Signals]
-    D -->|Screw Feeder Signal| E[Activate Nozzle: DO - Vacuum On (Suck)]
-    D -->|Assembly Machine Signals (Connect, Handshake, Safe, Error)| F[Respond DO: Assembly Connect/Handshake/Safe/Error ON]
-    D -->|Screwdriver Signals (Complete, Ready, Start)| G[Control DO: Screwdriver Start ON/OFF]
-    E --> H[Check DI: Pressure Reached? Warning?]
-    H -->|Yes| I[Position Calculation (ScrewPosCalStateMachine)]
-    H -->|No/Error| J[Error Handling (ScrewResultStateMachine)]
-    I --> K[Robotic Arm Movement (EpsonRobot Points)]
-    K --> L[Fasten Screw (ScrewStateMachine)]
-    L --> M[Check Result (ScrewResultStateMachine)]
-    M -->|Success| N[Release Nozzle: DO - Vacuum Off (Break)]
-    M -->|Failure| J
-    N --> O[Handshake with Assembly (ChkAssemHndshkStateMachine)]
-    O --> P[End Cycle / Reset]
-    J --> P[Log Error / Reset]
-    P --> D[Loop: Monitor Next Signals]
+    A((啟動)) --> B[載入設定檔]
+    B --> C[選擇產品]
+    C --> D[初始化自動化循環]
+    D --> E[監控數位輸入訊號]
+
+    E -->|螺絲供料機訊號| F[啟動吸嘴：輸出 - 吸嘴真空啟動]
+    E -->|組裝機訊號| G[輸出回應：組裝機連線/握手/安全/錯誤開啟]
+    E -->|電動起子訊號| H[控制輸出：電動起子啟動/停止]
+
+    F --> I[檢查輸入：真空壓力達標？]
+    I -->|是| J[計算螺絲位置]
+    I -->|否| K[錯誤處理：真空壓力不足]
+
+    J --> L[開始螺絲鎖付循環]
+    L --> M[機械手臂移動至螺絲位置]
+    M --> N[鎖付螺絲]
+    N --> O[檢查鎖付結果]
+    O -->|成功| P{產品鎖付完成？}
+    P -->|否| L
+    P -->|是| Q[釋放吸嘴：輸出 - 吸嘴真空關閉]
+    Q --> R[與組裝機進行握手（交握Off）]
+    R --> S[完成循環]
+    S --> T{操作員選擇？}
+    T -->|繼續| D
+    T -->|停止| U((停止))
+
+    %% 錯誤處理擴充
+    K --> K1[記錄錯誤：壓力異常]
+    K1 --> V{操作員介入：重試/繼續/停止}
+    V -->|重試| F
+    V -->|繼續| D
+    V -->|停止| W((停止))
+
+    %% QRCode掃描流程（參考圖檔）
+    D --> Z1[移動至掃碼位置]
+    Z1 --> Z2[拍攝QRCode]
+    Z2 --> Z3[解碼QRCode]
+    Z3 -->|成功| Z4[檢查是否重複]
+    Z3 -->|失敗| K2[錯誤處理：QRCode解碼失敗]
+    Z4 -->|重複| K3[錯誤處理：重複Bit頭]
+    Z4 -->|未重複| Z5[進入Bit頭量測流程]
+    K2 --> V
+    K3 --> V
+
+    %% Bit頭量測流程
+    Z5 --> Z6[移動至Sensor]
+    Z6 --> Z7[量測Bit頭]
+    Z7 -->|成功| D
+    Z7 -->|失敗| K4[錯誤處理：量測異常]
+    K4 --> V
+
+    %% 手動復位流程
+    X[手動復位流程] -->|操作員觸發| Y[系統復位]
+    Y --> Z((停止))
 ```
 
-### Flowchart Explanation
-- **Initialization**: Load configs and select product.
-- **Signal Monitoring**: Continuously check DI from feeder, assembly, and screwdriver.
-- **Nozzle Operations**: Control suck/break vacuum via DO; monitor pressure/warning via DI.
-- **Core Process**: Position calc, arm movement, fastening, result check.
-- **Loop**: Resets after each cycle or error, monitoring for next signals.
-- **Error Path**: Branches to handling on failures.
+---
 
-This flowchart captures the hardware communication (4 DI, 4 DO, nozzle 2In/2Out) and state machines as per the goal.
+### 📌 建議補充說明（可放在 README 或流程備註中）：
+- 鎖付循環不以螺絲數量為基準，而是以「產品完成」為判斷依據。
+- 錯誤處理模組需支援多種異常來源（真空壓力、QRCode、Bit頭量測等），並提供操作員介入選項。
+- 組裝機交握應在產品完成後才執行，避免誤交握導致流程錯亂。
 
-# Issue Markdown for Project Goal
+---
 
-Below is a GitHub-style issue Markdown describing the project goals. You can copy-paste this into a GitHub issue for tracking.
-
-```markdown
-# Issue: Develop Simplified C# Robotic Arm Screw Machine Control Project
-
-## Description
-Based on the original BU18Screw project template, create a simplified C# application to control a robotic arm for screw assembly. The focus is on hardware communication via specified DI/DO signals and nozzle control, while reducing complexity by excluding shared libraries and unnecessary files.
-
-## Goals
-- **Hardware Integration**:
-  - **DI Inputs (4)**:
-    1. Screw feeder machine signal.
-    2. Assembly machine signals (connect, handshake, safe, error).
-    3. Electric screwdriver controller signals (lock complete, ready, start).
-  - **DO Outputs (4)**:
-    1. Assembly machine signals (connect ON, handshake ON, safe ON, error ON).
-    2. Control electric screwdriver (start ON/OFF).
-  - **Screw Nozzle (Nozzle)**: 2In/2Out – 2 DI (pressure reached, warning); 2 DO (suck vacuum, break vacuum).
-
-- **Core Functionality**:
-  - State machines for screw process (feeding, positioning, fastening, result checking).
-  - UI for monitoring, product selection, and RS232 settings.
-  - Configuration via INI/CSV files for signals, errors, and robot points.
-  - Support for product variants (e.g., CARLO, FRONTIER) with simplified alignment params.
-
-- **Simplifications**:
-  - Exclude shared libraries (mtd-share-lib-*); inline core logic or use NuGet.
-  - Consolidate directories: Core source in `BU18Screw/`, configs in `Para/`.
-  - Use .gitignore to exclude binaries, logs, and temps.
-  - Implement basic error handling and logging.
-
-## Tasks
-- [ ] Set up simplified directory structure as outlined.
-- [ ] Implement main form (ScrewForm) and state machines (AutoProcess/).
-- [ ] Integrate DI/DO handling in Components/ (e.g., Rs232Extension, NozzleControl).
-- [ ] Add product selection and configs for variants.
-- [ ] Test signal flows (simulate hardware if needed).
-- [ ] Generate flowchart and document in README.md.
-
-## Acceptance Criteria
-- Application runs without shared libs.
-- Handles all specified DI/DO and nozzle operations.
-- Configurable for multiple products.
-- Clean repo with no unnecessary files.
-
-## References
-- Original project structure (as discussed).
-- Flowchart: [Link to flowchart in Docs/].
-
-Assigned to: @developer
-Labels: enhancement, hardware-integration
-Milestone: v1.0
-```
+如果你希望我幫你把這段流程拆成模組化的 `.cs` 類別設計或是撰寫 README 文件架構，我也可以幫你規劃。要不要我們順便把這段流程整理成一個「錯誤處理模組」的架構草圖？
