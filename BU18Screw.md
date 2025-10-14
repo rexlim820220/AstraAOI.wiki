@@ -1,97 +1,25 @@
+好的，我正持續的將新的修改加入專案。以下是我為這個專案新增的內容，除了`README.md`和`.gitignore`之外，他分別對應到了`BU18Screw_Para/Para/`的基本設定檔:
+
 ```
-Below is a `.gitignore` file tailored for the BU18Screw Robotic Arm Control Project, designed to exclude unnecessary binary, temporary, and build-related files while keeping essential source code, configurations, and documentation. This assumes a C# project using Visual Studio, with the structure you described.
-
-```gitignore
-# Visual Studio files
-*.suo
-*.user
-*.userosscache
-*.sln.docstates
-*.csproj.DotSettings
-*.vs/
-
-# Build output directories
-bin/
-obj/
-
-# NuGet packages
-packages/
-
-# Temporary files
-*.cache
-*.log
-*.tmp
-*.bak
-*.swp
-
-# Dependency directories (if not managed by NuGet)
-mtd-share-lib-*/bin/
-mtd-share-lib-*/obj/
-
-# Specific project directories with temporary or generated data
-BU18Screw_Para/RawData/Log/*
-BU18Screw_Para/CyberClone/*.log
-BU18Screw_Para/CyberClone/*.tmp
-
-# Compiled binaries and DLLs
-*.exe
-*.dll
-*.pdb
-*.mdb
-
-# Visual Studio Code and other IDEs
-.vscode/
-.idea/
-*.code-workspace
-
-# OS-specific files
-Thumbs.db
-.DS_Store
-
-# Backup files
-*~
-*.backup
-
-# Keep essential configuration files
-!BU18Screw_Para/Para/config.ini
-!BU18Screw_Para/AlignmentPara/
-!BU18Screw_Para/CalibHelperPara/
-!BU18Screw_Para/ImgCaptureManager_CameraInHand/
-
-# Keep source code, scripts, and documentation
-*.cs
-*.csproj
-*.sln
-*.md
-*.txt
-*.ini
-*.xml
-*.json
+  (use "git restore --staged <file>..." to unstage)
+        modified:   .gitignore
+        new file:   BU18Screw_Para/Para/AlignmentData.ini
+        new file:   BU18Screw_Para/Para/ErrorTable.csv
+        new file:   BU18Screw_Para/Para/IOTable.csv
+        new file:   BU18Screw_Para/Para/ScrewDriverSetting.ini
+        new file:   BU18Screw_Para/Para/config.ini
+        modified:   README.md
 ```
 
-### Explanation
-- **Visual Studio Files**: Ignores user-specific settings (`.suo`, `.user`), solution cache, and `.vs/` folder.
-- **Build Outputs**: Excludes `bin/` and `obj/` directories where compiled binaries and intermediate files are stored.
-- **NuGet Packages**: Ignores `packages/` since they are restored automatically via NuGet.
-- **Temporary Files**: Excludes logs, caches, and temporary files (`.log`, `.tmp`, etc.).
-- **Project-Specific Exclusions**: Ignores runtime logs in `BU18Screw_Para/RawData/Log/` and temporary CyberClone files, while preserving critical configuration folders like `AlignmentPara/`, `CalibHelperPara/`, and `ImgCaptureManager_CameraInHand/`.
-- **Binaries and Debug Files**: Ignores `.exe`, `.dll`, `.pdb`, and `.mdb` files to avoid committing compiled outputs.
-- **OS and Editor Files**: Excludes macOS/Windows-specific files (e.g., `.DS_Store`, `Thumbs.db`) and IDE-specific files (e.g., `.vscode/`, `.idea/`).
-- **Preserved Files**: Explicitly includes essential configuration files (e.g., `config.ini`, `.xml`, `.json`) and source code (`.cs`, `.csproj`, `.sln`).
+請在確認無誤後，幫我生成一個對應的git comment。
 
-### Usage
-1. Create a file named `.gitignore` in the root of your repository.
-2. Copy the above content into it.
-3. Commit the `.gitignore` file:
-   ```
-   git add .gitignore
-   git commit -m "Add .gitignore for BU18Screw project"
-   ```
-4. Remove already-tracked files that should be ignored:
-   ```
-   git rm -r --cached bin/ obj/ packages/ BU18Screw_Para/RawData/Log/
-   git commit -m "Remove ignored files from git tracking"
-   ```
+另外，根據你早上幫我畫出來的流程圖，主管在看了之後，給了我以下的建議:
 
-This `.gitignore` ensures a clean repository by excluding unnecessary files while retaining critical source and configuration files. Let me know if you need adjustments for specific cases!
-```
+1. 復位是一個專門的流程, 不是自動化流程的一部分
+2. 錯誤處理不應該接到復位
+3. 鎖付流程沒看到鎖多顆螺絲(在這個專案中，總共有4顆螺絲要鎖)
+
+自動化流程, 基本上會有一個循環, 有錯誤會根據錯誤情況讓人員選擇重試/繼續/停止
+通常初步規劃上會先針對自動流程本身做規劃, 錯誤處理會針對邏輯上的錯誤(EX: 吸螺絲真空值未到)
+
+一般流程圖會以實心圓當開始(只有一個), 空心圓內套實心圓當停止(會有多個)
