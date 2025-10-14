@@ -75,5 +75,3 @@ flowchart TD
 
 另外多螺絲鎖付的重點不是"4顆螺絲", 而是"循環", 確認產品已經鎖完, 你才能通知組裝機(對組裝機交握Off)
 
-<img width="811" height="448" alt="{41F3DF9A-5D4C-4D3E-972F-A50C658CC330}" src="https://github.com/user-attachments/assets/d016779a-b9e1-4647-a988-2e2cde4fa3b1" />
-
