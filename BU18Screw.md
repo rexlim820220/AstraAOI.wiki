@@ -71,13 +71,5 @@ flowchart TD
 
 更新後的流程圖已翻譯成流暢的中文，方便後續會議討論。請審閱並提供進一步意見。
 
-謝謝！
+<img width="475" height="758" alt="Process-ChangeScrewHead drawio" src="https://github.com/user-attachments/assets/4625a993-d191-4fcd-8b39-e63df7e1f4a5" />
 
----
-
-### 補充說明
-- 如果您需要將這段說明轉為更正式的報告格式（例如 Word 或 PDF），我可以幫忙生成。
-- 如果主管有其他具體要求（例如新增某個特定步驟或調整某部分流程），請提供細節，我可以進一步修改流程圖或說明內容。
-- 您也可以將上述 Mermaid 程式碼直接貼到支援 Mermaid 的平台（如 GitHub 或 Mermaid Live Editor）上，生成圖形化的流程圖，方便展示。
-
-請確認流程圖和說明是否符合需求！
