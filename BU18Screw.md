@@ -1,71 +1,284 @@
-### Git Commit Message
+很好，謝謝你提供更新後的流程圖。我相信在我們的努力之下，汗水終會開花結果的。
 
-Based on the changes you listed, here's a concise and descriptive Git commit message that reflects the updates to the project, including the new configuration files in `BU18Screw_Para/Para/` and modifications to `.gitignore` and `README.md`:
+現在，我們要回到主程式架構了。我在源專案中，陸續建置了以下的檔案。其中，根據我們`.gitignore`的規則，以下是顯示要加進repo內的檔案:
 
-```bash
-git commit -m "Add core configuration files and update project documentation
-
-- Added configuration files in BU18Screw_Para/Para/: AlignmentData.ini, ErrorTable.csv, IOTable.csv, ScrewDriverSetting.ini, config.ini
-- Updated .gitignore to ensure proper exclusion of temporary and binary files
-- Updated README.md with simplified project structure and details"
+```
+PS D:\BU18Screw_20250905\BU18Screw> git status .
+On branch 1-dev-screw-project
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        BU18Screw.fg
+        BU18Screw.obj
+        BU18Screw.prgfg
+        BU18Screw.sprj
+        BU18Screw.vis
+        BU18Screw.wsp
+        BU18Screw/AdditionalForm/
+        BU18Screw/AdditionalUserControl/
+        BU18Screw/AdditionalUserInterface/
+        BU18Screw/AutoProcess/
+        BU18Screw/CaliHelper/
+        BU18Screw/Components/
+        BU18Screw/MessageBox/
+        BU18Screw/OpenTK.dll.config
+        BU18Screw/Properties/
+        BU18Screw/ScrewForm.Designer.cs
+        BU18Screw/ScrewForm.cs
+        BU18Screw/ScrewForm.resx
+        BU18Screw/ScrewInfoCarlo.cs
+        BU18Screw/ScrewMachine.cs
+        BU18Screw/packages.config
+        DigitalTwin.obj
+        DigitalTwin.prg
+        FRONTIER.pts
+        ForceMethods.obj
+        ForceMethods.prg
+        IOLabels.dat
+        Main.obj
+        Main.prg
+        SharedLibraries/AdvMotProject/AdvMotProject.csproj.vspscc
+        SharedLibraries/AdvMotProject/ErrorMsg.cs
+        SharedLibraries/AdvMotProject/Properties/
+        SharedLibraries/MtdEditor.Library.VisionAlignment/AlignmentLog.cs
+        SharedLibraries/MtdEditor.Library.VisionAlignment/Controller/
+        SharedLibraries/MtdEditor.Library.VisionAlignment/Data/
+        SharedLibraries/MtdEditor.Library.VisionAlignment/EnumType/
+        SharedLibraries/MtdEditor.Library.VisionAlignment/ExecutePython/
+        SharedLibraries/MtdEditor.Library.VisionAlignment/ImgProcForCalib/
+        SharedLibraries/MtdEditor.Library.VisionAlignment/MtdVisionAlignment.csproj.vspscc
+        SharedLibraries/MtdEditor.Library.VisionAlignment/Properties/
+        SharedLibraries/MtdEditor.Library.VisionAlignment/PythonTool/
+        SharedLibraries/MtdEditor.Library.VisionAlignment/UserController/
+        SharedLibraries/MtdEditor.Library.VisionAlignment/app.config
+        SharedLibraries/MtdEditor.Library.VisionAlignment/packages.config
+        SharedLibraries/MtdElectricCylinder/AutoInitialElecCylinder.cs
+        SharedLibraries/MtdElectricCylinder/Controller/
+        SharedLibraries/MtdElectricCylinder/ElecCylinderFactory.cs
+        SharedLibraries/MtdElectricCylinder/ElecCylinderTool.cs
+        SharedLibraries/MtdElectricCylinder/Modbus/
+        SharedLibraries/MtdElectricCylinder/MtdElectricCylinder.csproj.vspscc
+        SharedLibraries/MtdElectricCylinder/Properties/
+        SharedLibraries/MtdElectricCylinder/UserInterface/
+        SharedLibraries/MtdElectricGripper/AutoInitialGripper.cs
+        SharedLibraries/MtdElectricGripper/Controller/
+        SharedLibraries/MtdElectricGripper/GripperFactory.cs
+        SharedLibraries/MtdElectricGripper/GripperTool.cs
+        SharedLibraries/MtdElectricGripper/Modbus/
+        SharedLibraries/MtdElectricGripper/MtdElectricGripper.csproj.vspscc
+        SharedLibraries/MtdElectricGripper/Properties/
+        SharedLibraries/MtdElectricGripper/Resources/
+        SharedLibraries/MtdElectricGripper/UserInterface/
+        SharedLibraries/MtdLibrary.Data/AppConfiguration.cs
+        SharedLibraries/MtdLibrary.Data/Attributes/
+        SharedLibraries/MtdLibrary.Data/BasicAndSystem/
+        SharedLibraries/MtdLibrary.Data/Error/
+        SharedLibraries/MtdLibrary.Data/Hradware/
+        SharedLibraries/MtdLibrary.Data/MqttData/
+        SharedLibraries/MtdLibrary.Data/MtdLibrary.Data.csproj.vspscc
+        SharedLibraries/MtdLibrary.Data/Properties/
+        SharedLibraries/MtdLibrary.Data/packages.config
+        SharedLibraries/MtdLibrary.DisplayControl.Base/BaseControls/
+        SharedLibraries/MtdLibrary.DisplayControl.Base/BaseCtlControl.cs
+        SharedLibraries/MtdLibrary.DisplayControl.Base/Language.cs
+        SharedLibraries/MtdLibrary.DisplayControl.Base/MtdConform.Designer.cs
+        SharedLibraries/MtdLibrary.DisplayControl.Base/MtdConform.cs
+        SharedLibraries/MtdLibrary.DisplayControl.Base/MtdConform.resx
+        SharedLibraries/MtdLibrary.DisplayControl.Base/MtdLibrary.DisplayControl.Base.csproj.vspscc
+        SharedLibraries/MtdLibrary.DisplayControl.Base/MtdResourceManager.cs
+        SharedLibraries/MtdLibrary.DisplayControl.Base/MtdUserControlBase.Designer.cs
+        SharedLibraries/MtdLibrary.DisplayControl.Base/MtdUserControlBase.cs
+        SharedLibraries/MtdLibrary.DisplayControl.Base/MtdUserControlBase.resx
+        SharedLibraries/MtdLibrary.DisplayControl.Base/MtdViewFormBase.Designer.cs
+        SharedLibraries/MtdLibrary.DisplayControl.Base/MtdViewFormBase.cs
+        SharedLibraries/MtdLibrary.DisplayControl.Base/MtdViewFormBase.resx
+        SharedLibraries/MtdLibrary.DisplayControl.Base/Properties/
+        SharedLibraries/MtdLibrary.DisplayControl.Base/UserInterfaceTool.cs
+        SharedLibraries/MtdLibrary.MqttComm/CyberCloneClientController.cs
+        SharedLibraries/MtdLibrary.MqttComm/CyberCloneUpload/
+        SharedLibraries/MtdLibrary.MqttComm/MqttClientPool.cs
+        SharedLibraries/MtdLibrary.MqttComm/MtdLibrary.MqttComm.csproj.vspscc
+        SharedLibraries/MtdLibrary.MqttComm/Properties/
+        SharedLibraries/MtdLibrary.MqttComm/XmlAndSettingCreater.cs
+        SharedLibraries/MtdLibrary.MqttComm/XmlValidator.cs
+        SharedLibraries/MtdLibrary.MqttComm/packages.config
+        SharedLibraries/MtdLibrary.Tool/ExceptionLog.cs
+        SharedLibraries/MtdLibrary.Tool/Extensions/
+        SharedLibraries/MtdLibrary.Tool/Ini/
+        SharedLibraries/MtdLibrary.Tool/IpProcessTool.cs
+        SharedLibraries/MtdLibrary.Tool/MtdLibrary.Tool.csproj.vspscc
+        SharedLibraries/MtdLibrary.Tool/MtdXmlObject.cs
+        SharedLibraries/MtdLibrary.Tool/Properties/
+        SharedLibraries/MtdLibrary.Tool/TCPSocket/
+        SharedLibraries/MtdLibrary.Tool/packages.config
+        SharedLibraries/MtdMotionTableControl/AutoInitialMotionTable.cs
+        SharedLibraries/MtdMotionTableControl/Controller/
+        SharedLibraries/MtdMotionTableControl/MotionTableFactory.cs
+        SharedLibraries/MtdMotionTableControl/MtdMotionTableControl.csproj.vspscc
+        SharedLibraries/MtdMotionTableControl/Properties/
+        SharedLibraries/MtdMotionTableControl/UserInterface/
+        SharedLibraries/MtdMotorControl/AutoInitialMotor.cs
+        SharedLibraries/MtdMotorControl/Controller/
+        SharedLibraries/MtdMotorControl/MotionCard/
+        SharedLibraries/MtdMotorControl/MotorFactory.cs
+        SharedLibraries/MtdMotorControl/MtdMotorControl.csproj.vspscc
+        SharedLibraries/MtdMotorControl/Properties/
+        SharedLibraries/MtdMotorControl/Resources/
+        SharedLibraries/MtdMotorControl/UserInterface/
+        SharedLibraries/MtdSharedLibraries.sln
+        SharedLibraries/MtdSharedLibraries.vssscc
+        SharedLibraries/RobotMath/BasicAlgorithm.cs
+        SharedLibraries/RobotMath/DistanceReference.cs
+        SharedLibraries/RobotMath/ImagePos.cs
+        SharedLibraries/RobotMath/Properties/
+        SharedLibraries/RobotMath/RobotMath.csproj.vspscc
+        SharedLibraries/RobotMath/RobotMotionMath.cs
+        SharedLibraries/RobotMath/RobotPositionBase.cs
+        SharedLibraries/RobotMath/Vector2.cs
+        SharedLibraries/RobotMath/Vector3.cs
+        SharedLibraries/RobotMath/packages.config
+        SharedLibraries/mtd-share-lib-iocontrol/DigitalTwinDoTcp.cs
+        SharedLibraries/mtd-share-lib-iocontrol/IOCard/
+        SharedLibraries/mtd-share-lib-iocontrol/IOCardCollection.cs
+        SharedLibraries/mtd-share-lib-iocontrol/IOControl.cs
+        SharedLibraries/mtd-share-lib-iocontrol/IOTable.cs
+        SharedLibraries/mtd-share-lib-iocontrol/InputLabel.Designer.cs
+        SharedLibraries/mtd-share-lib-iocontrol/InputLabel.cs
+        SharedLibraries/mtd-share-lib-iocontrol/InputLabel.resx
+        SharedLibraries/mtd-share-lib-iocontrol/IoControl.csproj.vspscc
+        SharedLibraries/mtd-share-lib-iocontrol/OutputButton.Designer.cs
+        SharedLibraries/mtd-share-lib-iocontrol/OutputButton.cs
+        SharedLibraries/mtd-share-lib-iocontrol/OutputButton.resx
+        SharedLibraries/mtd-share-lib-iocontrol/OutputCheckBox.Designer.cs
+        SharedLibraries/mtd-share-lib-iocontrol/OutputCheckBox.cs
+        SharedLibraries/mtd-share-lib-iocontrol/OutputCheckBox.resx
+        SharedLibraries/mtd-share-lib-iocontrol/Properties/
+        SharedLibraries/mtd-share-lib-iocontrol/VirtualIO/
+        SharedLibraries/mtd-share-lib-iocontrol/app.config
+        SharedLibraries/mtd-share-lib-motorcontrol/
+        SharedLibraries/mtd-share-lib-mtdcomponent/BarcodeReader/
+        SharedLibraries/mtd-share-lib-mtdcomponent/ColorLight.cs
+        SharedLibraries/mtd-share-lib-mtdcomponent/Conveyor.cs
+        SharedLibraries/mtd-share-lib-mtdcomponent/Cylinder/
+        SharedLibraries/mtd-share-lib-mtdcomponent/DigitalTwinProcClient/
+        SharedLibraries/mtd-share-lib-mtdcomponent/FailRegion.cs
+        SharedLibraries/mtd-share-lib-mtdcomponent/FitbitLog.cs
+        SharedLibraries/mtd-share-lib-mtdcomponent/ForceSensor/
+        SharedLibraries/mtd-share-lib-mtdcomponent/IO_Component.cs
+        SharedLibraries/mtd-share-lib-mtdcomponent/MtdButton.Designer.cs
+        SharedLibraries/mtd-share-lib-mtdcomponent/MtdButton.cs
+        SharedLibraries/mtd-share-lib-mtdcomponent/MtdButton.resx
+        SharedLibraries/mtd-share-lib-mtdcomponent/MtdComponent.csproj.vspscc
+        SharedLibraries/mtd-share-lib-mtdcomponent/MtdErrorMsgLabel.Designer.cs
+        SharedLibraries/mtd-share-lib-mtdcomponent/MtdErrorMsgLabel.cs
+        SharedLibraries/mtd-share-lib-mtdcomponent/Nozzle/
+        SharedLibraries/mtd-share-lib-mtdcomponent/PressureSensor/
+        SharedLibraries/mtd-share-lib-mtdcomponent/Properties/
+        SharedLibraries/mtd-share-lib-mtdcomponent/RS232.cs
+        SharedLibraries/mtd-share-lib-mtdcomponent/RS232/
+        SharedLibraries/mtd-share-lib-mtdcomponent/Resources/
+        SharedLibraries/mtd-share-lib-mtdcomponent/RobotIO.cs
+        SharedLibraries/mtd-share-lib-mtdcomponent/SafetySensor.cs
+        SharedLibraries/mtd-share-lib-mtdcomponent/ThreadCommunicationControl.Designer.cs
+        SharedLibraries/mtd-share-lib-mtdcomponent/ThreadCommunicationControl.cs
+        SharedLibraries/mtd-share-lib-mtdcomponent/ThreadCommunicationControl.resx
+        SharedLibraries/mtd-share-lib-mtdcomponent/pingme.txt
+        SharedLibraries/mtd-share-lib-mtdcv/App.config
+        SharedLibraries/mtd-share-lib-mtdcv/AutoInitial/
+        SharedLibraries/mtd-share-lib-mtdcv/BasicFunctions/
+        SharedLibraries/mtd-share-lib-mtdcv/CCD_Light/
+        SharedLibraries/mtd-share-lib-mtdcv/CombinationUse/
+        SharedLibraries/mtd-share-lib-mtdcv/Component.cs
+        SharedLibraries/mtd-share-lib-mtdcv/MsgAnalysis.cs
+        SharedLibraries/mtd-share-lib-mtdcv/MtdCV-README.docx
+        SharedLibraries/mtd-share-lib-mtdcv/MtdCV.csproj.vspscc
+        SharedLibraries/mtd-share-lib-mtdcv/NIViewer/
+        SharedLibraries/mtd-share-lib-mtdcv/ProcessSessionBuilder/
+        SharedLibraries/mtd-share-lib-mtdcv/Properties/
+        SharedLibraries/mtd-share-lib-mtdcv/Resources/
+        SharedLibraries/mtd-share-lib-mtdcv/packages.config
+        SharedLibraries/mtd-share-lib-mtdframework/App.config
+        SharedLibraries/mtd-share-lib-mtdframework/ErrorHandle/
+        SharedLibraries/mtd-share-lib-mtdframework/Language.cs
+        SharedLibraries/mtd-share-lib-mtdframework/MachineLamp/
+        SharedLibraries/mtd-share-lib-mtdframework/MtdEquipmentBase.cs
+        SharedLibraries/mtd-share-lib-mtdframework/MtdFormBase.Designer.cs
+        SharedLibraries/mtd-share-lib-mtdframework/MtdFormBase.cs
+        SharedLibraries/mtd-share-lib-mtdframework/MtdFormBase.resx
+        SharedLibraries/mtd-share-lib-mtdframework/MtdFramework.csproj.vspscc
+        SharedLibraries/mtd-share-lib-mtdframework/MtdOpForm.Designer.cs
+        SharedLibraries/mtd-share-lib-mtdframework/MtdOpForm.cs
+        SharedLibraries/mtd-share-lib-mtdframework/MtdOpForm.resx
+        SharedLibraries/mtd-share-lib-mtdframework/MtdUserControlBase.Designer.cs
+        SharedLibraries/mtd-share-lib-mtdframework/MtdUserControlBase.cs
+        SharedLibraries/mtd-share-lib-mtdframework/PhysicalButton/
+        SharedLibraries/mtd-share-lib-mtdframework/Properties/
+        SharedLibraries/mtd-share-lib-mtdframework/Resources/
+        SharedLibraries/mtd-share-lib-mtdframework/SystemStateCheck/
+        SharedLibraries/mtd-share-lib-mtdframework/backUp/
+        SharedLibraries/mtd-share-lib-mtdframework/iconResource/
+        SharedLibraries/mtd-share-lib-mtdframework/pingme.txt
+        SharedLibraries/mtd-share-lib-mtdlibrary/AppConfiguration.cs
+        SharedLibraries/mtd-share-lib-mtdlibrary/Athority/
+        SharedLibraries/mtd-share-lib-mtdlibrary/AutoInitial/
+        SharedLibraries/mtd-share-lib-mtdlibrary/BasicForm/
+        SharedLibraries/mtd-share-lib-mtdlibrary/CPK/
+        SharedLibraries/mtd-share-lib-mtdlibrary/ConfigBase.cs
+        SharedLibraries/mtd-share-lib-mtdlibrary/Coordinates.cs
+        SharedLibraries/mtd-share-lib-mtdlibrary/DataProcessing/
+        SharedLibraries/mtd-share-lib-mtdlibrary/DateDayNight.cs
+        SharedLibraries/mtd-share-lib-mtdlibrary/ErrorInfo.cs
+        SharedLibraries/mtd-share-lib-mtdlibrary/ExceptionLog.cs
+        SharedLibraries/mtd-share-lib-mtdlibrary/Extensions/
+        SharedLibraries/mtd-share-lib-mtdlibrary/InvokeAction.cs
+        SharedLibraries/mtd-share-lib-mtdlibrary/IpProcessTool.cs
+        SharedLibraries/mtd-share-lib-mtdlibrary/Judge/
+        SharedLibraries/mtd-share-lib-mtdlibrary/MathMethods/
+        SharedLibraries/mtd-share-lib-mtdlibrary/Message/
+        SharedLibraries/mtd-share-lib-mtdlibrary/MessageLog.cs
+        SharedLibraries/mtd-share-lib-mtdlibrary/MtdInterface/
+        SharedLibraries/mtd-share-lib-mtdlibrary/MtdLibrary.csproj.vspscc
+        SharedLibraries/mtd-share-lib-mtdlibrary/Properties/
+        SharedLibraries/mtd-share-lib-mtdlibrary/Resources/
+        SharedLibraries/mtd-share-lib-mtdlibrary/TCPSocket/
+        SharedLibraries/mtd-share-lib-mtdlibrary/TimeoutCnt.cs
+        SharedLibraries/mtd-share-lib-mtdlibrary/app.config
+        SharedLibraries/mtd-share-lib-mtdstatemachine/App.config
+        SharedLibraries/mtd-share-lib-mtdstatemachine/Base/
+        SharedLibraries/mtd-share-lib-mtdstatemachine/MtdStateMachine.csproj.vspscc
+        SharedLibraries/mtd-share-lib-mtdstatemachine/Properties/
+        SharedLibraries/mtd-share-lib-mtdstatemachine/Resources/
+        SharedLibraries/mtd-share-lib-robotuilibrary/EpsonRCCode/
+        SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUITest/
+        SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/AutoInitial/
+        SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/EpsonRobot.cs
+        SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/FTP/
+        SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/ForceRelaxSelectionForm.Designer.cs
+        SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/ForceRelaxSelectionForm.cs
+        SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/ForceRelaxSelectionForm.resx
+        SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/NachiRobot.cs
+        SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/Properties/
+        SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/Resources/
+        SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/RobotBase.cs
+        SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/RobotPositionAdjusterUI.Designer.cs
+        SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/RobotPositionAdjusterUI.cs
+        SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/RobotPositionAdjusterUI.resx
+        SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/RobotPositionTuner.cs
+        SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/RobotPositionTunerUI.Designer.cs
+        SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/RobotPositionTunerUI.cs
+        SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/RobotPositionTunerUI.resx
+        SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/RobotProperty.cs
+        SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/RobotSetting.cs
+        SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/RobotUIControl.Designer.cs
+        SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/RobotUIControl.cs
+        SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/RobotUIControl.resx
+        SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/RobotUiLibrary.csproj.vspscc
+        SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/RoutePlanner/
+        SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/TcpIPCommunication.cs
+        SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/VirtualRobot.cs
+        SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/packages.config
+        UserErrors.dat
+        command.txt
+        robot1.pts
 ```
 
-This message follows standard Git conventions: a short summary line followed by bullet points detailing the changes. You can use it directly with `git commit` after staging the files.
-
-### Updated Flowchart with Supervisor Feedback
-
-Based on your supervisor's feedback, I've revised the flowchart to address the following points:
-1. **Reset as a Separate Process**: Moved reset outside the main automation loop, triggered manually or after specific conditions.
-2. **Error Handling**: Disconnected error handling from reset; now errors lead to user intervention (retry/continue/stop).
-3. **Multiple Screws**: Explicitly included a loop to handle locking 4 screws per cycle.
-4. **Flowchart Symbols**: Used a solid circle for the start (single entry) and a double circle (hollow with solid inner circle) for multiple stop points.
-5. **Error Handling Logic**: Focused on logical errors (e.g., vacuum pressure failure) with user choices for retry, continue, or stop.
-
-Below is the updated flowchart in Mermaid syntax, reflecting the automation loop, multiple screw handling, and revised error process:
-
-```mermaid
-flowchart TD
-    A((Start)) --> B[Load Configurations (config.ini, IOTable.csv)]
-    B --> C[Product Selection]
-    C --> D[Initialize Automation Cycle]
-    D --> E[Monitor DI Signals]
-    E -->|Screw Feeder Signal| F[Activate Nozzle: DO - Vacuum On (Suck)]
-    E -->|Assembly Machine Signals| G[Respond DO: Assembly Connect/Handshake/Safe/Error ON]
-    E -->|Screwdriver Signals| H[Control DO: Screwdriver Start ON/OFF]
-    F --> I[Check DI: Pressure Reached? Warning?]
-    I -->|Yes| J[Position Calculation]
-    I -->|No/Error| K[Error Handling: Log Logical Error (e.g., Vacuum Failure)]
-    J --> L[Start Screw Lock Loop (4 Screws)]
-    L -->|For Each Screw| M[Robotic Arm Movement]
-    M --> N[Fasten Screw]
-    N --> O[Check Result]
-    O -->|Success| P{Screws Complete?}
-    P -->|No| L
-    P -->|Yes| Q[Release Nozzle: DO - Vacuum Off (Break)]
-    Q --> R[Handshake with Assembly]
-    R --> S[Cycle Complete]
-    S --> T{User Action?}
-    T -->|Continue| D
-    T -->|Stop| U((Stop))
-    K --> V{User Intervention: Retry/Continue/Stop}
-    V -->|Retry| F
-    V -->|Continue| D
-    V -->|Stop| W((Stop))
-    X[Manual Reset Process] -->|User Trigger| Y[Reset System]
-    Y --> Z((Stop))
-```
-
-### Flowchart Explanation
-- **Start/Stop Symbols**: Solid circle (`A((Start))`) for the single start point; double circle (e.g., `U((Stop))`, `W((Stop))`, `Z((Stop))`) for multiple stop points.
-- **Automation Loop**: The main cycle loops from `D` (Initialize Cycle) back via user choice (`T{User Action?}`) for continue, or stops (`U`).
-- **Multiple Screws**: Added a loop (`L` to `P`) to handle 4 screws, checking completion after each screw.
-- **Error Handling**: Errors (e.g., vacuum failure) go to `K`, then prompt user for retry (`F`), continue (`D`), or stop (`W`), avoiding direct reset.
-- **Reset Process**: Separated as a manual process (`X` to `Y` to `Z`), not part of the automation loop.
-- **DI/DO and Nozzle**: Retained handling for 4 DI (feeder, assembly, screwdriver), 4 DO (assembly, screwdriver), and nozzle (2In/2Out) as specified.
-
-### Additional Notes
-- **Configuration Files**: The new files (`AlignmentData.ini`, `ErrorTable.csv`, etc.) are assumed to support the flowchart by defining DI/DO mappings, error codes, and screwdriver settings. Ensure these are referenced in `ScrewMachine.cs` or related classes.
-- **Implementation Tip**: Update `ScrewStateMachine.cs` to include the 4-screw loop logic and `ScrewResultStateMachine.cs` to handle user intervention choices (retry/continue/stop).
-- **Testing**: Simulate DI signals (e.g., via a test harness) to validate the loop and error paths before hardware integration.
-
-If you need further refinements to the flowchart, code snippets for specific classes, or another commit message for future changes, let me know!
+但我不知道哪些是應該要加入，哪些是應該要被屏除在外。請你幫我根據屬性類型，生成一連串的`git add ...`和`git commit -m ...`，來讓這個專案的內容越來越詳實。
