@@ -1004,3 +1004,212 @@ git commit -m "Fix runtime IOTable errors and improve GUI initialization
    - 若 `Cylinder` 或 `OutputControl` 的 `State` 和 `WriteState` 行為與硬體不符（例如需要實際 I/O 卡操作），請提供 API 詳細資訊。
 
 若 `IOTable.csv` 格式不同或仍有其他執行時錯誤（例如硬體初始化失敗），請分享檔案內容或詳細錯誤訊息，我會進一步優化！你的程式現在應能正確初始化 GUI 並執行自動化流程！
+
+```
+PS D:\Source_code> git status
+On branch 1-dev-screw-project
+Changes not staged for commit:
+  (use "git add/rm <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   BU18Screw/BU18Screw/AdditionalUserInterface/ImgProcUserInterface/ImgCaptureManager.cs
+        modified:   BU18Screw/BU18Screw/App.config
+        modified:   BU18Screw/BU18Screw/AutoProcess/ScrewInfo.cs
+        modified:   BU18Screw/BU18Screw/AutoProcess/ScrewStateMachine.cs
+        modified:   BU18Screw/BU18Screw/AutoProcess/ThreadCommunicationVar.cs
+        modified:   BU18Screw/BU18Screw/BU18Screw.csproj
+        modified:   BU18Screw/BU18Screw/Components/MachineComponent.cs
+        modified:   BU18Screw/BU18Screw/Components/WebServiceFunc.cs
+        modified:   BU18Screw/BU18Screw/Properties/AssemblyInfo.cs
+        modified:   BU18Screw/BU18Screw/ScrewForm.Designer.cs
+        modified:   BU18Screw/BU18Screw/ScrewForm.cs
+        modified:   BU18Screw/BU18Screw/ScrewMachine.cs
+        modified:   BU18Screw/SharedLibraries/AdvMotProject/AdvMotProject.csproj
+        modified:   BU18Screw/SharedLibraries/AdvMotProject/bin/Debug/AdvMotAPI.dll
+        modified:   BU18Screw/SharedLibraries/AdvMotProject/bin/Debug/AdvMotProject.dll
+        modified:   BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/AlignmentLog.cs
+        modified:   BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/Controller/AbsEyeCalib.cs
+        modified:   BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/Controller/EyeInHandAlignment.cs
+        deleted:    BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/Controller/HandEyeCalibPythonManager.cs
+        deleted:    BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/UserController/HandEye/AutoCalibUI/AutoEyeInHandCalib.cs
+        deleted:    BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/UserController/HandEye/AutoCalibUI/AutoEyeInHandCalib.designer.cs
+        deleted:    BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/UserController/HandEye/AutoCalibUI/AutoEyeInHandCalib.resx
+        deleted:    BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/UserController/HandEye/AutoCalibUI/AutoEyeToHandCalib.Designer.cs
+        deleted:    BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/UserController/HandEye/AutoCalibUI/AutoEyeToHandCalib.cs
+        deleted:    BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/UserController/HandEye/AutoCalibUI/AutoEyeToHandCalib.resx
+        deleted:    BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/UserController/HandEye/EyeInHand/CoordinateAlign.7z
+        modified:   BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/app.config
+        modified:   BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/bin/Debug/MtdVisionAlignment.dll
+        modified:   BU18Screw/SharedLibraries/MtdElectricCylinder/Controller/ElecCylinderController.cs
+        modified:   BU18Screw/SharedLibraries/MtdElectricCylinder/MtdElectricCylinder.csproj
+        modified:   BU18Screw/SharedLibraries/MtdElectricGripper/Controller/GripperController.cs
+        modified:   BU18Screw/SharedLibraries/MtdElectricGripper/MtdElectricGripper.csproj
+        modified:   BU18Screw/SharedLibraries/MtdLibrary.Data/MtdLibrary.Data.csproj
+        modified:   BU18Screw/SharedLibraries/MtdLibrary.Data/bin/Debug/MtdLibrary.Data.dll
+        modified:   BU18Screw/SharedLibraries/MtdLibrary.DisplayControl.Base/MtdConform.cs
+        modified:   BU18Screw/SharedLibraries/MtdLibrary.DisplayControl.Base/MtdLibrary.DisplayControl.Base.csproj
+        modified:   BU18Screw/SharedLibraries/MtdLibrary.DisplayControl.Base/bin/Debug/MtdLibrary.DisplayControl.Base.dll
+        modified:   BU18Screw/SharedLibraries/MtdLibrary.MqttComm/MtdLibrary.MqttComm.csproj
+        modified:   BU18Screw/SharedLibraries/MtdLibrary.MqttComm/bin/Debug/MtdLibrary.MqttComm.dll
+        modified:   BU18Screw/SharedLibraries/MtdLibrary.Tool/ExceptionLog.cs
+        deleted:    BU18Screw/SharedLibraries/MtdLibrary.Tool/Extensions/RS232/MtdRs232Controller.cs
+        deleted:    BU18Screw/SharedLibraries/MtdLibrary.Tool/Extensions/RS232/MtdRs232Extension.cs
+        deleted:    BU18Screw/SharedLibraries/MtdLibrary.Tool/Extensions/RS232/Rs232SettingUI.Designer.cs
+        deleted:    BU18Screw/SharedLibraries/MtdLibrary.Tool/Extensions/RS232/Rs232SettingUI.cs
+        deleted:    BU18Screw/SharedLibraries/MtdLibrary.Tool/Extensions/RS232/Rs232SettingUI.resx
+        modified:   BU18Screw/SharedLibraries/MtdLibrary.Tool/Ini/IniProcess.cs
+        modified:   BU18Screw/SharedLibraries/MtdLibrary.Tool/MtdLibrary.Tool.csproj
+        modified:   BU18Screw/SharedLibraries/MtdLibrary.Tool/bin/Debug/MtdLibrary.Tool.dll
+        modified:   BU18Screw/SharedLibraries/MtdLibrary.Tool/packages.config
+        modified:   BU18Screw/SharedLibraries/MtdMotionTableControl/MtdMotionTableControl.csproj
+        modified:   BU18Screw/SharedLibraries/MtdMotorControl/AutoInitialMotor.cs
+        modified:   BU18Screw/SharedLibraries/MtdMotorControl/Controller/MotorController.cs
+        modified:   BU18Screw/SharedLibraries/MtdMotorControl/Controller/SyncMotorSetting.cs
+        modified:   BU18Screw/SharedLibraries/MtdMotorControl/MotionCard/IGroupMotionCard.cs
+        modified:   BU18Screw/SharedLibraries/MtdMotorControl/MotionCard/VCMotionCard.cs
+        modified:   BU18Screw/SharedLibraries/MtdMotorControl/MotionCard/VirtualCard.cs
+        modified:   BU18Screw/SharedLibraries/MtdMotorControl/MotorFactory.cs
+        modified:   BU18Screw/SharedLibraries/MtdMotorControl/MtdMotorControl.csproj
+        modified:   BU18Screw/SharedLibraries/MtdMotorControl/Properties/AssemblyInfo.cs
+        modified:   BU18Screw/SharedLibraries/MtdMotorControl/UserInterface/FormGrpMotorSpdSetting.cs
+        modified:   BU18Screw/SharedLibraries/MtdMotorControl/UserInterface/FormMotorGroup.cs
+        modified:   BU18Screw/SharedLibraries/MtdMotorControl/UserInterface/FormMotorPoint.Designer.cs
+        modified:   BU18Screw/SharedLibraries/MtdMotorControl/UserInterface/FormMotorPoint.cs
+        modified:   BU18Screw/SharedLibraries/MtdMotorControl/UserInterface/FormMotorSetting.Designer.cs
+        modified:   BU18Screw/SharedLibraries/MtdMotorControl/UserInterface/FormMotorSetting.cs
+        modified:   BU18Screw/SharedLibraries/MtdMotorControl/UserInterface/Language.cs
+        modified:   BU18Screw/SharedLibraries/MtdMotorControl/UserInterface/MotorUI_Group.cs
+        modified:   BU18Screw/SharedLibraries/MtdMotorControl/UserInterface/VirtualUI/VirtualMotorUI.cs
+        modified:   BU18Screw/SharedLibraries/MtdMotorControl/bin/Debug/MtdMotorControl.dll
+        modified:   BU18Screw/SharedLibraries/MtdSharedLibraries.sln
+        modified:   BU18Screw/SharedLibraries/RobotMath/RobotMath.csproj
+        modified:   BU18Screw/SharedLibraries/RobotMath/RobotPositionBase.cs
+        modified:   BU18Screw/SharedLibraries/RobotMath/bin/Debug/RobotMath.dll
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-iocontrol/IOCard/IOCard.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-iocontrol/IOCard/IOCard_EtherCAT.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-iocontrol/IOCard/RealIOCard.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-iocontrol/IOCard/VirtualIOCard.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-iocontrol/IOCardCollection.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-iocontrol/IOControl.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-iocontrol/IOTable.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-iocontrol/InputLabel.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-iocontrol/IoControl.csproj
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-iocontrol/OutputCheckBox.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-iocontrol/Properties/Resources.Designer.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-iocontrol/Properties/Settings.Designer.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-iocontrol/VirtualIO/VirtualDioForm.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-iocontrol/VirtualIO/VirtualDioModel.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-iocontrol/VirtualIO/VirtualPresenter.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-iocontrol/app.config
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-iocontrol/bin/Debug/IoControl.dll
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdcomponent/BarcodeReader/AutoInitial/AutoInitialBarcodeReader.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdcomponent/MtdComponent.csproj
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdcomponent/bin/Debug/MtdComponent.dll
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/App.config
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/AutoInitial/AutoInitialCCD.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/BasicFunctions/DataMatrix/DataMatrixReader.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/BasicFunctions/MultiPatternMatch/ImgProcessMultiPatternMatch.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/BasicFunctions/MultiPatternMatch/MultiPatternMatch.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/BasicFunctions/PatternMatch/ImgProcessPatternMatch.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/BasicFunctions/PatternMatch/PatternMatcher.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/BasicFunctions/QRCode/QrCodeReader.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/BasicFunctions/SharedMultiPatternMatch/SharedMultiPatternMatch.cs
+        deleted:    BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/BasicFunctions/ZBarFunction.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/CCD_Light/CCD/CameraBase.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/CCD_Light/CCD/CameraFunction_UI.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/CCD_Light/CCD/HikCamera.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/CCD_Light/CCD/PylonCamera_V61.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/CCD_Light/CCD/PylonCamera_V62.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/CCD_Light/CCD/VirtualCamera.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/CCD_Light/CcdExpTimeUI.designer.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/MtdCV.csproj
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/bin/Debug/MtdCV.dll
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/packages.config
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdframework/App.config
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdframework/ErrorHandle/AlarmState.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdframework/MtdEquipmentBase.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdframework/MtdFormBase.Designer.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdframework/MtdFormBase.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdframework/MtdOpForm.Designer.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdframework/MtdOpForm.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdframework/MtdOpForm.resx
+        deleted:    BU18Screw/SharedLibraries/mtd-share-lib-mtdframework/MtdUserControlBase.Designer.cs
+        deleted:    BU18Screw/SharedLibraries/mtd-share-lib-mtdframework/MtdUserControlBase.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdframework/PhysicalButton/PhysicalButton.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdframework/SystemStateCheck/SystemChcek.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdframework/bin/Debug/MtdFramework.dll
+        deleted:    BU18Screw/SharedLibraries/mtd-share-lib-mtdlibrary/AppConfiguration.cs
+        deleted:    BU18Screw/SharedLibraries/mtd-share-lib-mtdlibrary/DataProcessing/IniCommon.cs
+        deleted:    BU18Screw/SharedLibraries/mtd-share-lib-mtdlibrary/DataProcessing/IniProcess.cs
+        deleted:    BU18Screw/SharedLibraries/mtd-share-lib-mtdlibrary/ExceptionLog.cs
+        deleted:    BU18Screw/SharedLibraries/mtd-share-lib-mtdlibrary/Extensions/DataExtensions.cs
+        deleted:    BU18Screw/SharedLibraries/mtd-share-lib-mtdlibrary/Extensions/MtdTaskExtensions.cs
+        deleted:    BU18Screw/SharedLibraries/mtd-share-lib-mtdlibrary/Extensions/SymbolExtensions.cs
+        deleted:    BU18Screw/SharedLibraries/mtd-share-lib-mtdlibrary/IpProcessTool.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdlibrary/MtdInterface/IDIO.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdlibrary/MtdLibrary.csproj
+        deleted:    BU18Screw/SharedLibraries/mtd-share-lib-mtdlibrary/TCPSocket/AsyncTCPSocket.cs
+        deleted:    BU18Screw/SharedLibraries/mtd-share-lib-mtdlibrary/TCPSocket/ITCPSocket.cs
+        deleted:    BU18Screw/SharedLibraries/mtd-share-lib-mtdlibrary/TCPSocket/SyncTCPSocket.cs
+        deleted:    BU18Screw/SharedLibraries/mtd-share-lib-mtdlibrary/TCPSocket/TCPSocketServer.cs
+        deleted:    BU18Screw/SharedLibraries/mtd-share-lib-mtdlibrary/TCPSocket/TCPSocketSetting.cs
+        deleted:    BU18Screw/SharedLibraries/mtd-share-lib-mtdlibrary/TCPSocket/TcpStateObject.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdlibrary/app.config
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdlibrary/bin/Debug/MtdLibrary.dll
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdstatemachine/App.config
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdstatemachine/Base/ThreadStateMachine.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdstatemachine/bin/Debug/MtdStateMachine.dll
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/EpsonRCCode/DigitalTwin.prg
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/EpsonRCCode/ForceMethods.prg
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/EpsonRCCode/Main.prg
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/EpsonRCCode/PathCheck.prg
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/EpsonRCCode/PositionFile.prg
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/AutoInitial/AutoInitialRobot.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/EpsonRobot.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/NachiRobot.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/RobotBase.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/RobotProperty.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/RobotSetting.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/RobotUIControl.Designer.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/RobotUIControl.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/RobotUiLibrary.csproj
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/RoutePlanner/PointNodeCreator.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/TcpIPCommunication.cs
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/bin/Debug/RobotUiLibrary.dll
+        modified:   BU18Screw_Para/Para/ErrorTable.csv
+        modified:   BU18Screw_Para/Para/IOTable.csv
+        modified:   BU18Screw_Para/Para/config.ini
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        BU18Screw/BU18Screw/Components/MtdXmlParser.cs
+        BU18Screw/BU18Screw/ScrewForm_AI5.cs
+        BU18Screw/SharedLibraries/Example.7z
+        BU18Screw/SharedLibraries/MtdElectricCylinder/app.config
+        BU18Screw/SharedLibraries/MtdElectricGripper/app.config
+        BU18Screw/SharedLibraries/MtdLibrary.Data/app.config
+        BU18Screw/SharedLibraries/MtdLibrary.DisplayControl.Base/app.config
+        BU18Screw/SharedLibraries/MtdLibrary.MqttComm/app.config
+        BU18Screw/SharedLibraries/MtdLibrary.Tool/MtdMessageBox.cs
+        BU18Screw/SharedLibraries/MtdLibrary.Tool/NLog.config
+        BU18Screw/SharedLibraries/MtdLibrary.Tool/app.config
+        BU18Screw/SharedLibraries/MtdMotionTableControl/app.config
+        BU18Screw/SharedLibraries/MtdMotorControl/app.config
+        BU18Screw/SharedLibraries/RobotMath/app.config
+        BU18Screw/SharedLibraries/mtd-share-lib-iocontrol/DigitalTwinDoTcp.cs
+        BU18Screw/SharedLibraries/mtd-share-lib-iocontrol/IOCard/DigitalTwinDiServer.cs
+        BU18Screw/SharedLibraries/mtd-share-lib-motorcontrol/
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdalignment/
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdalignment2/
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcomponent/RS232.cs
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcomponent/app.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/CCD_Light/CCD/UsbCamera.cs
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/MtdCV-README.docx
+        BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/app.config
+        BU18Screw_Para/AlignmentPara/
+        BU18Screw_Para/CalibHelperPara/
+        BU18Screw_Para/CyberClone/
+        BU18Screw_Para/ImgCaptureManager_CameraInHand/
+        BU18Screw_Para/Para/Components/
+        BU18Screw_Para/Para/EpsonRobot/
+        BU18Screw_Para/Para/ScrewInfo.xml
+```
