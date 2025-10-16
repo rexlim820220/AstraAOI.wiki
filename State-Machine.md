@@ -98,17 +98,241 @@ git commit -m "feat(component): Implement new MachineComponent logic and WebServ
 git add BU18Screw/SharedLibraries/mtd-share-lib-motorcontrol/
 git add BU18Screw/SharedLibraries/mtd-share-lib-mtdalignment/
 
-# 提交
-git commit -m "feat(library): Add new Shared Libraries for Motor Control (mtd-share-lib-motorcontrol) and Vision Alignment (mtd-share-lib-mtdalignment)"
-```
+好的，我已經把所有的修改都給推上去了。我確認一下，以下的修改都是屬於編譯產生的中間檔案，不用推進git repo，對嗎?
 
 ```
-# 加入所有專案參數/配置檔案
-git add BU18Screw_Para/CalibHelperPara/
-git add BU18Screw_Para/CyberClone/
-git add BU18Screw_Para/Para/Components/
-git add BU18Screw_Para/Para/EpsonRobot/
+  (use "git add <file>..." to include in what will be committed)
+        BU18Screw/BU18Screw/bin/
+        BU18Screw/BU18Screw/obj/
+        BU18Screw/SharedLibraries/AdvMotProject/obj/
+        BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/bin/Debug/IoControl.dll.config
+        BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/bin/Debug/MQTTnet.Extensions.ManagedClient.xml
+        BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/bin/Debug/MQTTnet.xml
+        BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/bin/Debug/MathNet.Numerics.xml
+        BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/bin/Debug/MtdCV.dll.config
+        BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/bin/Debug/MtdComponent.dll.config
+        BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/bin/Debug/MtdFramework.dll.config
+        BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/bin/Debug/MtdLibrary.Data.dll.config
+        BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/bin/Debug/MtdLibrary.DisplayControl.Base.dll.config
+        BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/bin/Debug/MtdLibrary.MqttComm.dll.config
+        BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/bin/Debug/MtdLibrary.Tool.dll.config
+        BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/bin/Debug/MtdLibrary.dll.config
+        BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/bin/Debug/MtdMotorControl.dll.config
+        BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/bin/Debug/MtdVisionAlignment.dll.config
+        BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/bin/Debug/NLog.config
+        BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/bin/Debug/Newtonsoft.Json.xml
+        BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/bin/Debug/OpenCvSharp.xml
+        BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/bin/Debug/RobotMath.dll.config
+        BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/obj/
+        BU18Screw/SharedLibraries/MtdElectricCylinder/bin/
+        BU18Screw/SharedLibraries/MtdElectricCylinder/obj/
+        BU18Screw/SharedLibraries/MtdElectricGripper/bin/
+        BU18Screw/SharedLibraries/MtdElectricGripper/obj/
+        BU18Screw/SharedLibraries/MtdLibrary.Data/bin/Debug/MQTTnet.Extensions.ManagedClient.xml
+        BU18Screw/SharedLibraries/MtdLibrary.Data/bin/Debug/MQTTnet.xml
+        BU18Screw/SharedLibraries/MtdLibrary.Data/bin/Debug/MtdLibrary.Data.dll.config
+        BU18Screw/SharedLibraries/MtdLibrary.Data/bin/Debug/MtdLibrary.Tool.dll.config
+        BU18Screw/SharedLibraries/MtdLibrary.Data/bin/Debug/NLog.config
+        BU18Screw/SharedLibraries/MtdLibrary.Data/bin/Debug/Newtonsoft.Json.xml
+        BU18Screw/SharedLibraries/MtdLibrary.Data/obj/
+        BU18Screw/SharedLibraries/MtdLibrary.DisplayControl.Base/bin/Debug/MQTTnet.Extensions.ManagedClient.xml
+        BU18Screw/SharedLibraries/MtdLibrary.DisplayControl.Base/bin/Debug/MQTTnet.xml
+        BU18Screw/SharedLibraries/MtdLibrary.DisplayControl.Base/bin/Debug/MtdLibrary.Data.dll.config
+        BU18Screw/SharedLibraries/MtdLibrary.DisplayControl.Base/bin/Debug/MtdLibrary.DisplayControl.Base.dll.config
+        BU18Screw/SharedLibraries/MtdLibrary.DisplayControl.Base/bin/Debug/MtdLibrary.Tool.dll.config
+        BU18Screw/SharedLibraries/MtdLibrary.DisplayControl.Base/bin/Debug/NLog.config
+        BU18Screw/SharedLibraries/MtdLibrary.DisplayControl.Base/bin/Debug/Newtonsoft.Json.xml
+        BU18Screw/SharedLibraries/MtdLibrary.DisplayControl.Base/obj/
+        BU18Screw/SharedLibraries/MtdLibrary.MqttComm/bin/Debug/MQTTnet.Extensions.ManagedClient.xml
+        BU18Screw/SharedLibraries/MtdLibrary.MqttComm/bin/Debug/MQTTnet.xml
+        BU18Screw/SharedLibraries/MtdLibrary.MqttComm/bin/Debug/MtdLibrary.Data.dll.config
+        BU18Screw/SharedLibraries/MtdLibrary.MqttComm/bin/Debug/MtdLibrary.MqttComm.dll.config
+        BU18Screw/SharedLibraries/MtdLibrary.MqttComm/bin/Debug/MtdLibrary.Tool.dll.config
+        BU18Screw/SharedLibraries/MtdLibrary.MqttComm/bin/Debug/NLog.config
+        BU18Screw/SharedLibraries/MtdLibrary.MqttComm/bin/Debug/Newtonsoft.Json.xml
+        BU18Screw/SharedLibraries/MtdLibrary.MqttComm/obj/
+        BU18Screw/SharedLibraries/MtdLibrary.Tool/bin/Debug/MQTTnet.Extensions.ManagedClient.xml
+        BU18Screw/SharedLibraries/MtdLibrary.Tool/bin/Debug/MQTTnet.xml
+        BU18Screw/SharedLibraries/MtdLibrary.Tool/bin/Debug/Microsoft.Extensions.Configuration.Abstractions.xml
+        BU18Screw/SharedLibraries/MtdLibrary.Tool/bin/Debug/Microsoft.Extensions.Configuration.Binder.xml
+        BU18Screw/SharedLibraries/MtdLibrary.Tool/bin/Debug/Microsoft.Extensions.Configuration.xml
+        BU18Screw/SharedLibraries/MtdLibrary.Tool/bin/Debug/Microsoft.Extensions.DependencyInjection.Abstractions.xml
+        BU18Screw/SharedLibraries/MtdLibrary.Tool/bin/Debug/Microsoft.Extensions.Logging.Abstractions.xml
+        BU18Screw/SharedLibraries/MtdLibrary.Tool/bin/Debug/Microsoft.Extensions.Logging.xml
+        BU18Screw/SharedLibraries/MtdLibrary.Tool/bin/Debug/Microsoft.Extensions.Options.xml
+        BU18Screw/SharedLibraries/MtdLibrary.Tool/bin/Debug/Microsoft.Extensions.Primitives.xml
+        BU18Screw/SharedLibraries/MtdLibrary.Tool/bin/Debug/MtdLibrary.Tool.dll.config
+        BU18Screw/SharedLibraries/MtdLibrary.Tool/bin/Debug/NLog.Extensions.Logging.xml
+        BU18Screw/SharedLibraries/MtdLibrary.Tool/bin/Debug/NLog.config
+        BU18Screw/SharedLibraries/MtdLibrary.Tool/bin/Debug/NLog.xml
+        BU18Screw/SharedLibraries/MtdLibrary.Tool/bin/Debug/NModbus.xml
+        BU18Screw/SharedLibraries/MtdLibrary.Tool/bin/Debug/NModbus4.xml
+        BU18Screw/SharedLibraries/MtdLibrary.Tool/bin/Debug/Newtonsoft.Json.xml
+        BU18Screw/SharedLibraries/MtdLibrary.Tool/bin/Debug/System.Buffers.xml
+        BU18Screw/SharedLibraries/MtdLibrary.Tool/bin/Debug/System.Memory.xml
+        BU18Screw/SharedLibraries/MtdLibrary.Tool/bin/Debug/System.Numerics.Vectors.xml
+        BU18Screw/SharedLibraries/MtdLibrary.Tool/bin/Debug/System.Runtime.CompilerServices.Unsafe.xml
+        BU18Screw/SharedLibraries/MtdLibrary.Tool/obj/
+        BU18Screw/SharedLibraries/MtdMotionTableControl/bin/
+        BU18Screw/SharedLibraries/MtdMotionTableControl/obj/
+        BU18Screw/SharedLibraries/MtdMotorControl/bin/Debug/MQTTnet.Extensions.ManagedClient.xml
+        BU18Screw/SharedLibraries/MtdMotorControl/bin/Debug/MQTTnet.xml
+        BU18Screw/SharedLibraries/MtdMotorControl/bin/Debug/MtdLibrary.Data.dll.config
+        BU18Screw/SharedLibraries/MtdMotorControl/bin/Debug/MtdLibrary.DisplayControl.Base.dll.config
+        BU18Screw/SharedLibraries/MtdMotorControl/bin/Debug/MtdLibrary.Tool.dll.config
+        BU18Screw/SharedLibraries/MtdMotorControl/bin/Debug/MtdMotorControl.dll.config
+        BU18Screw/SharedLibraries/MtdMotorControl/bin/Debug/NLog.config
+        BU18Screw/SharedLibraries/MtdMotorControl/bin/Debug/Newtonsoft.Json.xml
+        BU18Screw/SharedLibraries/MtdMotorControl/obj/
+        BU18Screw/SharedLibraries/RobotMath/bin/Debug/MQTTnet.Extensions.ManagedClient.xml
+        BU18Screw/SharedLibraries/RobotMath/bin/Debug/MQTTnet.xml
+        BU18Screw/SharedLibraries/RobotMath/bin/Debug/MathNet.Numerics.xml
+        BU18Screw/SharedLibraries/RobotMath/bin/Debug/MtdLibrary.Data.dll.config
+        BU18Screw/SharedLibraries/RobotMath/bin/Debug/MtdLibrary.MqttComm.dll.config
+        BU18Screw/SharedLibraries/RobotMath/bin/Debug/MtdLibrary.Tool.dll.config
+        BU18Screw/SharedLibraries/RobotMath/bin/Debug/MtdLibrary.dll.config
+        BU18Screw/SharedLibraries/RobotMath/bin/Debug/NLog.config
+        BU18Screw/SharedLibraries/RobotMath/bin/Debug/Newtonsoft.Json.xml
+        BU18Screw/SharedLibraries/RobotMath/bin/Debug/RobotMath.dll.config
+        BU18Screw/SharedLibraries/RobotMath/obj/
+        BU18Screw/SharedLibraries/mtd-share-lib-iocontrol/bin/Debug/IoControl.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-iocontrol/bin/Debug/MQTTnet.Extensions.ManagedClient.xml
+        BU18Screw/SharedLibraries/mtd-share-lib-iocontrol/bin/Debug/MQTTnet.xml
+        BU18Screw/SharedLibraries/mtd-share-lib-iocontrol/bin/Debug/MtdLibrary.Data.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-iocontrol/bin/Debug/MtdLibrary.MqttComm.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-iocontrol/bin/Debug/MtdLibrary.Tool.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-iocontrol/bin/Debug/MtdLibrary.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-iocontrol/bin/Debug/NLog.config
+        BU18Screw/SharedLibraries/mtd-share-lib-iocontrol/bin/Debug/Newtonsoft.Json.xml
+        BU18Screw/SharedLibraries/mtd-share-lib-iocontrol/bin/VirtualIO/
+        BU18Screw/SharedLibraries/mtd-share-lib-iocontrol/obj/
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcomponent/bin/Debug/IoControl.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcomponent/bin/Debug/MQTTnet.Extensions.ManagedClient.xml
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcomponent/bin/Debug/MQTTnet.xml
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcomponent/bin/Debug/MtdComponent.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcomponent/bin/Debug/MtdLibrary.Data.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcomponent/bin/Debug/MtdLibrary.MqttComm.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcomponent/bin/Debug/MtdLibrary.Tool.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcomponent/bin/Debug/MtdLibrary.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcomponent/bin/Debug/NLog.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcomponent/bin/Debug/Newtonsoft.Json.xml
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcomponent/bin/VirtualIO/
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcomponent/obj/
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/bin/Debug/IoControl.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/bin/Debug/MQTTnet.Extensions.ManagedClient.xml
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/bin/Debug/MQTTnet.xml
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/bin/Debug/MathNet.Numerics.xml
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/bin/Debug/MtdCV.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/bin/Debug/MtdComponent.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/bin/Debug/MtdFramework.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/bin/Debug/MtdLibrary.Data.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/bin/Debug/MtdLibrary.DisplayControl.Base.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/bin/Debug/MtdLibrary.MqttComm.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/bin/Debug/MtdLibrary.Tool.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/bin/Debug/MtdLibrary.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/bin/Debug/MtdMotorControl.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/bin/Debug/NLog.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/bin/Debug/Newtonsoft.Json.xml
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/bin/Debug/OpenCvSharp.Extensions.xml
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/bin/Debug/OpenCvSharp.xml
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/obj/
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdframework/bin/Debug/IoControl.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdframework/bin/Debug/MQTTnet.Extensions.ManagedClient.xml
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdframework/bin/Debug/MQTTnet.xml
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdframework/bin/Debug/MtdComponent.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdframework/bin/Debug/MtdFramework.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdframework/bin/Debug/MtdLibrary.Data.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdframework/bin/Debug/MtdLibrary.DisplayControl.Base.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdframework/bin/Debug/MtdLibrary.MqttComm.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdframework/bin/Debug/MtdLibrary.Tool.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdframework/bin/Debug/MtdLibrary.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdframework/bin/Debug/MtdMotorControl.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdframework/bin/Debug/NLog.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdframework/bin/Debug/Newtonsoft.Json.xml
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdframework/obj/
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdlibrary/bin/Debug/MQTTnet.Extensions.ManagedClient.xml
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdlibrary/bin/Debug/MQTTnet.xml
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdlibrary/bin/Debug/MtdLibrary.Data.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdlibrary/bin/Debug/MtdLibrary.MqttComm.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdlibrary/bin/Debug/MtdLibrary.Tool.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdlibrary/bin/Debug/MtdLibrary.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdlibrary/bin/Debug/NLog.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdlibrary/bin/Debug/Newtonsoft.Json.xml
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdlibrary/obj/
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdstatemachine/bin/Debug/IoControl.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdstatemachine/bin/Debug/MQTTnet.Extensions.ManagedClient.xml
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdstatemachine/bin/Debug/MQTTnet.xml
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdstatemachine/bin/Debug/MtdComponent.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdstatemachine/bin/Debug/MtdFramework.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdstatemachine/bin/Debug/MtdLibrary.Data.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdstatemachine/bin/Debug/MtdLibrary.DisplayControl.Base.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdstatemachine/bin/Debug/MtdLibrary.MqttComm.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdstatemachine/bin/Debug/MtdLibrary.Tool.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdstatemachine/bin/Debug/MtdLibrary.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdstatemachine/bin/Debug/MtdMotorControl.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdstatemachine/bin/Debug/MtdStateMachine.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdstatemachine/bin/Debug/NLog.config
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdstatemachine/bin/Debug/Newtonsoft.Json.xml
+        BU18Screw/SharedLibraries/mtd-share-lib-mtdstatemachine/obj/
+        BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/bin/Debug/MQTTnet.Extensions.ManagedClient.xml
+        BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/bin/Debug/MQTTnet.xml
+        BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/bin/Debug/MathNet.Numerics.xml
+        BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/bin/Debug/MtdLibrary.Data.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/bin/Debug/MtdLibrary.DisplayControl.Base.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/bin/Debug/MtdLibrary.MqttComm.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/bin/Debug/MtdLibrary.Tool.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/bin/Debug/MtdLibrary.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/bin/Debug/NLog.config
+        BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/bin/Debug/Newtonsoft.Json.xml
+        BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/bin/Debug/RobotMath.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/bin/Debug/RobotUiLibrary.dll.config
+        BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/obj/
 
-# 提交
-git commit -m "chore(config): Add initial project parameters including CalibHelper, CyberClone, Component INI, and Epson Robot points"
+nothing added to commit but untracked files present (use "git add" to track)
+PS D:\Source_code> tree /F     BU18Screw/SharedLibraries/mtd-share-lib-mtdstatemachine/obj/
+列出磁碟區 新增磁碟區 的資料夾 PATH
+磁碟區序號為 9C13-CF64
+D:\SOURCE_CODE\BU18SCREW\SHAREDLIBRARIES\MTD-SHARE-LIB-MTDSTATEMACHINE\OBJ
+├─Debug
+│  │  .NETFramework,Version=v4.5.2.AssemblyAttributes.cs
+│  │  .NETFramework,Version=v4.7.2.AssemblyAttributes.cs
+│  │  AutoProcess.ThreadStepRunUI.resources
+│  │  DesignTimeResolveAssemblyReferencesInput.cache
+│  │  MtdStateMachine.csproj.AssemblyReference.cache
+│  │  MtdStateMachine.csproj.CopyComplete
+│  │  MtdStateMachine.csproj.CoreCompileInputs.cache
+│  │  MtdStateMachine.csproj.FileListAbsolute.txt
+│  │  MtdStateMachine.csproj.GenerateResource.cache
+│  │  MtdStateMachine.dll
+│  │  MtdStateMachine.pdb
+│  │  MtdStateMachine.Properties.Resources.resources
+│  │  MtdStateMachine.Resources.ThreadStepRunUI.en-US.resources
+│  │  MtdStateMachine.Resources.ThreadStepRunUI.zh-TW.resources
+│  │
+│  ├─en-US
+│  │      MtdStateMachine.resources.dll
+│  │
+│  ├─TempPE
+│  │      Properties.Resources.Designer.cs.dll
+│  │
+│  └─zh-TW
+│          MtdStateMachine.resources.dll
+│
+├─Release
+│  │  .NETFramework,Version=v4.7.2.AssemblyAttributes.cs
+│  │  build.force
+│  │
+│  └─TempPE
+│          Properties.Resources.Designer.cs.dll
+│
+└─VirtualIO
+    │  .NETFramework,Version=v4.7.2.AssemblyAttributes.cs
+    │  DesignTimeResolveAssemblyReferencesInput.cache
+    │  MtdStateMachine.csproj.FileListAbsolute.txt
+    │
+    ├─en-US
+    ├─TempPE
+    │      Properties.Resources.Designer.cs.dll
+    │
+    └─zh-TW
 ```
