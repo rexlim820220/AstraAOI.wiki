@@ -1,42 +1,44 @@
 ```
-# 加入主要應用程式檔案和自動流程邏輯
-git add BU18Screw/BU18Screw/App.config
-git add BU18Screw/BU18Screw/AutoProcess/ScrewInfo.cs
-git add BU18Screw/BU18Screw/AutoProcess/ScrewStateMachine.cs
-git add BU18Screw/BU18Screw/AutoProcess/ThreadCommunicationVar.cs
-git add BU18Screw/BU18Screw/BU18Screw.csproj
-git add BU18Screw/BU18Screw/ScrewForm.Designer.cs
-git add BU18Screw/BU18Screw/ScrewForm.cs
-git add BU18Screw/BU18Screw/ScrewMachine.cs
+# 加入視覺/影像處理相關檔案
+git add BU18Screw/BU18Screw/AdditionalUserInterface/ImgProcUserInterface/ImgCaptureManager.cs
+git add BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/
+git add BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/
+git add BU18Screw/SharedLibraries/mtd-share-lib-mtdcomponent/RS232.cs # 可能是Barcode Reader相關
+git add BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/CCD_Light/CCD/UsbCamera.cs # Untracked 新增的相機驅動
+git add BU18Screw_Para/AlignmentPara/
+git add BU18Screw_Para/ImgCaptureManager_CameraInHand/
 
-# 加入 Untracked 的重要配置檔案
-git add BU18Screw_Para/Para/ScrewInfo.xml
-git add BU18Screw_Para/Para/config.ini
+# 提交 (特別提到刪除了自動校準和Python相關檔案)
+git commit -m "feat(vision): Setup basic image capture and update Eye-in-Hand alignment logic, removing old auto-calib/python files"
+```
+
+```
+# 加入機器人程式與數學庫
+git add BU18Screw/SharedLibraries/RobotMath/
+git add BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/
 
 # 提交
-git commit -m "feat(core): Implement basic structure and state machine for screw robot prototype"
+git commit -m "feat(robot): Update RobotMath library and Epson RC program files for prototype motion"
 ```
 
 ```
-# 加入馬達/運動控制相關函式庫
-git add BU18Screw/SharedLibraries/AdvMotProject/AdvMotProject.csproj
-git add BU18Screw/SharedLibraries/AdvMotProject/bin/Debug/AdvMotAPI.dll
-git add BU18Screw/SharedLibraries/AdvMotProject/bin/Debug/AdvMotProject.dll
-git add BU18Screw/SharedLibraries/MtdElectricCylinder/Controller/ElecCylinderController.cs
-git add BU18Screw/SharedLibraries/MtdElectricCylinder/MtdElectricCylinder.csproj
-git add BU18Screw/SharedLibraries/MtdElectricCylinder/app.config # Untracked
-git add BU18Screw/SharedLibraries/MtdElectricGripper/Controller/GripperController.cs
-git add BU18Screw/SharedLibraries/MtdElectricGripper/MtdElectricGripper.csproj
-git add BU18Screw/SharedLibraries/MtdElectricGripper/app.config # Untracked
-git add BU18Screw/SharedLibraries/MtdMotorControl/
-git add BU18Screw/SharedLibraries/MtdMotionTableControl/
-git add BU18Screw/SharedLibraries/mtd-share-lib-iocontrol/
-git add BU18Screw/SharedLibraries/mtd-share-lib-mtdcomponent/
+# 加入框架/工具/日誌/通訊等基礎設施相關檔案
+git add BU18Screw/BU18Screw/Properties/AssemblyInfo.cs
+git add BU18Screw/BU18Screw/Components/MtdXmlParser.cs # Untracked
+git add BU18Screw/SharedLibraries/MtdLibrary.Data/
+git add BU18Screw/SharedLibraries/MtdLibrary.DisplayControl.Base/
+git add BU18Screw/SharedLibraries/MtdLibrary.MqttComm/
+git add BU18Screw/SharedLibraries/MtdLibrary.Tool/
+git add BU18Screw/SharedLibraries/mtd-share-lib-mtdframework/
+git add BU18Screw/SharedLibraries/mtd-share-lib-mtdlibrary/
+git add BU18Screw/SharedLibraries/mtd-share-lib-mtdstatemachine/
+git add BU18Screw/SharedLibraries/MtdSharedLibraries.sln
+git add BU18Screw_Para/Para/ErrorTable.csv
+git add BU18Screw_Para/Para/IOTable.csv
 
 # 提交
-git commit -m "refactor(motion): Update core motion, motor, IO control, and component libraries"
+git commit -m "chore(framework): General framework cleanup, updating base forms, error/IO tables, and removing deprecated libraries (TCP/RS232)"
 ```
-
 
 ---
 
